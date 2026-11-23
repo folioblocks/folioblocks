@@ -393,7 +393,6 @@ if (! function_exists('fbks_get_dashboard_block_versions')) {
 	function fbks_get_dashboard_block_versions()
 	{
 		$block_directories = array(
-			'background-video-block',
 			'before-after-block',
 			'carousel-gallery-block',
 			'filmstrip-gallery-block',
@@ -485,19 +484,6 @@ function fbks_render_settings_page()
 					<div class="fbks-blocks-grid">
 						<h3><?php esc_html_e('Available Blocks:', 'folioblocks'); ?></h3>
 						<div class="fbks-blocks-list">
-							<div class="fbks-block-item">
-								<div class="fbks-block-icon">
-									<svg viewBox="0 0 1247.24 1247.24" width="36" height="36" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-										<path fillRule="evenodd" d="M180 180H1067C1115 180 1155 220 1155 268V979C1155 1027 1115 1067 1067 1067H180C132 1067 92 1027 92 979V268C92 220 132 180 180 180ZM180 230C150 230 124 256 124 286V961C124 991 150 1017 180 1017H1067C1097 1017 1123 991 1123 961V286C1123 256 1097 230 1067 230H180Z" />
-										<path d="m414,329.78717l420,0c21,0 38,17 38,38s-17,38 -38,38l-420,0c-21,0 -38,-17 -38,-38s17,-38 38,-38z" />
-										<path d="m517.44678,547l0,153c0,17 18,28 33,21l180,-90c15,-7 16,-28 1,-36l-180,-90c-15,-8 -34,4 -34,21l0,21z" />
-										<path d="m414,810.82983l420,0c21,0 38,17 38,38s-17,38 -38,38l-420,0c-21,0 -38,-17 -38,-38s17,-38 38,-38z" />
-									</svg>
-								</div>
-								<span><?php esc_html_e('Background Video Block', 'folioblocks'); ?></span>
-								<?php fbks_render_dashboard_block_meta('background-video-block', $fbks_block_versions); ?>
-								<a href="https://folioblocks.com/blocks/background-video-block/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Demo', 'folioblocks'); ?></a>
-							</div>
 							<div class="fbks-block-item">
 								<div class="fbks-block-icon">
 									<svg viewBox="-74.12 -75.95 1247.24 1247.24" width="38" height="38" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

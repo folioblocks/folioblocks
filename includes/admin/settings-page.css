@@ -1527,7 +1527,7 @@
 
 .fbks-blocks-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 10px;
 	margin-top: 14px;
 }
@@ -2002,6 +2002,10 @@
 }
 
 @media (max-width: 782px) {
+	.fbks-blocks-list {
+		grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	}
+
 	.fbks-wrap {
 		padding: 12px;
 	}

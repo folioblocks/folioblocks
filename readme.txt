@@ -23,7 +23,6 @@ The free version includes the core gallery and media blocks. **FolioBlocks Pro**
 
 = Included Blocks =
 
-* **Background Video Block** - Add an autoplaying, responsive background video with overlay content on top
 * **Before & After Block** – Compare two images with an interactive slider
 * **Loupe Block** - Highlight fine details with an elegant magnifying zoom effect
 * **Carousel Gallery Block** – Smooth, swipe-friendly horizontal image slider
@@ -134,8 +133,10 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 == Changelog ==
 
 = 1.6.0 =
+* Background Video Block is retired: hidden from the inserter and removed from the Dashboard listings. Existing blocks remain editable and continue working in 1.6.0. It will be removed completely in 1.7.0. Rebuild existing sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
+
 * Video lightboxes in image galleries: Image Block and all six photo galleries can open provider-hosted or self-hosted videos from image thumbnails. Includes toolbar editing, configurable play icons, overlay play buttons, and mixed image/video navigation.
-* Global Block Defaults: Shared starting settings for image, video, gallery, Background Video, Before & After, Loupe, and Proofing blocks. Includes autosaving, resets, conditional controls, and Customized badges. Defaults apply to new content while preserving existing blocks.
+* Global Block Defaults: Shared starting settings for image, video, gallery, Before & After, Loupe, and Proofing blocks. Includes autosaving, resets, conditional controls, and Customized badges. Defaults apply to new content while preserving existing blocks.
 * Expanded Proofing Gallery: Optional client star ratings and filtering, Simple/Advanced color flags, retained gallery palettes, and improved feedback controls. Session reports now support sorting and clearer ratings, flags, and enabled-feedback columns.
 * Carousel Gallery Block now supports user defined custom heigh values and includes a new option to set scroll direction for Autoplay. 
 * Media metadata tools: Import and inspect embedded ratings, color classes, labels, and EXIF information. Includes editable Media Library values, palette presets, access controls, and scanning existing images without modifying their files. These tools are restricted to Business and Agency plans.

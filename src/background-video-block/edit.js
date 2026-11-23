@@ -599,6 +599,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 )}
             </ResponsiveLayoutInspector>
 			<InspectorControls>
+				<Notice status="warning" isDismissible={false}>
+					{__(
+						"Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.",
+						"folioblocks",
+					)}
+				</Notice>
 				<PanelBody
 					title={__("Sizing & Focal Point", "folioblocks")}
 					initialOpen={true}

@@ -8,21 +8,6 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 	{
 		return array(
 			array(
-				'title' => __('Background Video Block', 'folioblocks'),
-				'rows'  => array(
-					array('feature' => __('Support for Self-Hosted & Vimeo Videos', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Place any blocks on top of the video (headings, text, buttons, galleries)', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Adjustable video position (X / Y)', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Adjustable video position (X / Y) for Tablet & Mobile', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-					array('feature' => __('Loop Video', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Disable Video on Mobile', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Backup Poster Image', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Custom Block Height on Desktop', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Custom Block Height on Tablet & Mobile', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-					array('feature' => __('Page-level Disable Right-Click support', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-				),
-			),
-			array(
 				'title' => __('Before & After Block', 'folioblocks'),
 				'rows'  => array(
 					array('feature' => __('Set Image Resolution', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),

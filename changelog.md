@@ -4,6 +4,11 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-11-23
+### Deprecated
+- Retired Background Video Block: hidden from the inserter and removed from Dashboard block listings, the Free vs Pro comparison, and Global Block Defaults on the Settings page. Existing blocks remain registered, editable, and functional throughout 1.6.0.
+- Added an editor warning announcing complete removal in 1.7.0. Users should rebuild existing sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
+
 ## [1.6.0] - 2026-11-17
 ### Fixed
 - Fixed Carousel Gallery autoplay previews in the block editor. Each carousel starts independently when autoplay is enabled, including when playback controls are visible. Rows of narrow images continue advancing when several images fit in view.

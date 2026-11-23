@@ -713,6 +713,8 @@ function fbks_block_defaults_are_customized($key, $raw) {
 function fbks_render_block_defaults_panels() {
     $saved = get_option('fbks_block_defaults', []);
     foreach (fbks_get_block_defaults_schema() as $key => $schema) {
+        // Retired in 1.6.0; retain the schema and stored defaults for compatibility.
+        if ('background_video' === $key) { continue; }
         if ('proofing' === $key && !fbks_can_use_proofing_sessions()) { continue; }
         $values = fbks_sanitize_block_defaults($key, $saved[$key] ?? []);
         ?>

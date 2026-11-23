@@ -46,6 +46,7 @@
 		"disableMobile": { "type": "boolean", "default": false }
 	},
 	"supports": {
+		"inserter": false,
 		"interactivity": true,
 		"html": false,
 		"anchor": false,
