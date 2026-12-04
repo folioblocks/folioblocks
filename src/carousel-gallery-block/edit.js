@@ -1,3 +1,6 @@
+import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
+import blockMetadata from './block.json';
+import { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
 /**
  * Carousel Gallery Block
  * Edit JS
@@ -23,11 +26,11 @@ import { decodeEntities } from '@wordpress/html-entities';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect, useCallback, useRef, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
-import { IconCarouselGallery, IconPBSpinner } from '../pb-helpers/icons';
-import { getExifAttributesFromMedia } from '../pb-helpers/exifMetadata';
-import { getImageSizeOptions } from '../pb-helpers/imageSizeOptions';
-import { imageProFeatureNotice } from '../pb-helpers/imageProFeatureNotices';
-import { resolveLegacyGalleryGaps } from '../pb-helpers/galleryGap';
+import { IconCarouselGallery, IconPBSpinner } from '../fbks-helpers/icons';
+import { getExifAttributesFromMedia } from '../fbks-helpers/exifMetadata';
+import { getImageSizeOptions } from '../fbks-helpers/imageSizeOptions';
+import { imageProFeatureNotice } from '../fbks-helpers/imageProFeatureNotices';
+import { resolveLegacyGalleryGaps } from '../fbks-helpers/galleryGap';
 import './editor.scss';
 
 const getImageClickAction = ( {
@@ -53,7 +56,9 @@ const getImageClickAction = ( {
 
 const getImageClickAttributes = ( value ) => {
 	switch ( value ) {
-		case 'lightbox':
+		case 'video_lightbox':
+            return { imageClickAction: 'video_lightbox', imageClickTarget: 'icon', linkIconDisplay: 'hover', lightbox: true, enableLightbox: true, lightboxZoom: false, enableDownload: false, enableWooCommerce: false };
+        case 'lightbox':
 			return {
 				imageClickAction: 'lightbox',
 				lightbox: true,
@@ -135,10 +140,18 @@ const getImageClickHelp = ( value ) => {
 };
 
 export default function Edit( { clientId, attributes, setAttributes } ) {
+    useGlobalBlockDefaults(clientId, blockMetadata.name, attributes, setAttributes, blockMetadata.attributes);
 	const ALLOWED_BLOCKS = [ 'folioblocks/pb-image-block' ];
 	const [ isLoading, setIsLoading ] = useState( false );
 
 	const { carouselHeight, preview, lightbox, lightboxCaption } = attributes;
+	const customHeightStyles = applyFilters(
+		'folioBlocks.carouselGallery.customHeightStyles',
+		null,
+		attributes
+	);
+	const hasCustomHeight = !! customHeightStyles;
+	const reverseAutoplay = attributes.autoplayDirection === 'right';
 
 	// Block Preview Image
 	if ( preview ) {
@@ -166,10 +179,20 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 		}
 	}, [ window.folioBlocksData?.hasWooCommerce ] );
 
+	const responsiveViewport = useSelect(
+		( select ) => select( blockEditorStore ).getSelectedBlockStyleState?.( clientId )?.viewport,
+		[ clientId ]
+	);
+	const previewHeight = {
+		'@tablet': 'var(--pb-carousel-height-tablet)',
+		'@mobile': 'var(--pb-carousel-height-mobile)',
+	}[ responsiveViewport ];
 	const blockProps = useBlockProps( {
 		'data-carousel-height': carouselHeight, // optional debug aid
 		'data-in-carousel': true, // optional debug aid
 		style: {
+			...customHeightStyles,
+			'--pb-carousel-height-active': hasCustomHeight ? previewHeight : undefined,
 			'--pb-gallery-gap-desktop': `${ responsiveGaps.gap }px`,
 			'--pb-gallery-gap-tablet': `${ responsiveGaps.tabletGap }px`,
 			'--pb-gallery-gap-mobile': `${ responsiveGaps.mobileGap }px`,
@@ -262,7 +285,9 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 	const { ref: innerRef, ...restInnerBlocksProps } = useInnerBlocksProps(
 		{
 			className: 'pb-carousel-gallery',
-			style: { '--pb-carousel-height': `${ carouselHeight || 400 }px` },
+			style: hasCustomHeight
+				? undefined
+				: { '--pb-carousel-height': `${ carouselHeight || 400 }px` },
 		},
 		{
 			allowedBlocks: ALLOWED_BLOCKS,
@@ -319,7 +344,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 	}, [ innerBlocks.length, isLoading, attributes.align ] );
 
 	useEffect( () => {
-		if ( ! Number.isFinite( containerWidth ) || containerWidth <= 0 ) {
+		if ( hasCustomHeight || ! Number.isFinite( containerWidth ) || containerWidth <= 0 ) {
 			return;
 		}
 
@@ -340,7 +365,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 			}, 100 );
 			return () => clearTimeout( timeout );
 		}
-	}, [ containerWidth, attributes.verticalOnMobile ] );
+	}, [ containerWidth, attributes.verticalOnMobile, hasCustomHeight ] );
 
 	// Determine if this block or one of its children is selected
 	const isBlockOrChildSelected = useSelect(
@@ -393,8 +418,20 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 	}, [ innerBlocks ] );
 
 	// Carousel navigation state and handlers
-	const [ currentSlide, setCurrentSlide ] = useState( 0 );
+	const autoplayStart = attributes.autoplay && reverseAutoplay && ! attributes.loopSlides
+		? Math.max( 0, innerBlocks.length - 1 )
+		: 0;
+	const [ currentSlide, setCurrentSlide ] = useState( autoplayStart );
+	useEffect( () => {
+		setCurrentSlide( autoplayStart );
+	}, [ autoplayStart ] );
 	const [ isPlaying, setIsPlaying ] = useState( false );
+	const canAutoplay = attributes.autoplay && innerBlocks.length > 1;
+
+	// Start each editor preview when autoplay becomes available.
+	useEffect( () => {
+		setIsPlaying( Boolean( canAutoplay ) );
+	}, [ canAutoplay ] );
 
 	const goToPrevSlide = () => {
 		setCurrentSlide( ( prev ) => Math.max( 0, prev - 1 ) );
@@ -487,42 +524,42 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 
 	// Autoplay effect: advance slide automatically if isPlaying and autoplay are true
 	useEffect( () => {
-		if ( ! attributes.autoplay || ! isPlaying ) {
+		if ( ! canAutoplay || ! isPlaying || isLoading ) {
 			return;
 		}
 
-		const interval = setInterval(
+		const timer = setTimeout(
 			() => {
-				setCurrentSlide( ( prev ) => {
-					if ( prev + 1 < innerBlocks.length ) {
-						return prev + 1;
-					}
-					return 0; // Jump back to the first slide instead of stopping
-				} );
+				const next = currentSlide + ( reverseAutoplay ? -1 : 1 );
+				if ( next >= 0 && next < innerBlocks.length ) {
+					setCurrentSlide( next );
+				} else if ( attributes.loopSlides && innerBlocks.length > 1 ) {
+					setCurrentSlide( reverseAutoplay ? innerBlocks.length - 1 : 0 );
+				} else {
+					setIsPlaying( false );
+				}
 			},
 			( attributes.autoplaySpeed || 3 ) * 1000
 		);
 
-		return () => clearInterval( interval );
+		return () => clearTimeout( timer );
 	}, [
 		isPlaying,
 		attributes.autoplaySpeed,
-		attributes.autoplay,
+		canAutoplay,
+		isLoading,
+		attributes.loopSlides,
+		currentSlide,
+		reverseAutoplay,
 		innerBlocks.length,
 	] );
-
-	// Automatically start playback when autoplay is enabled and controls are hidden
-	useEffect( () => {
-		// Only auto-start if autoplay is on, controls are off, and it's not already playing
-		if ( attributes.autoplay && ! attributes.showControls && ! isPlaying ) {
-			setIsPlaying( true );
-		}
-	}, [ attributes.autoplay, attributes.showControls ] );
 
 	// Listen for scroll events to update currentSlide
 	useEffect( () => {
 		const container = containerRef.current;
-		if ( ! container ) {
+		// During playback the timer owns the slide index. A narrow slide near
+		// an edge may never reach the center of the track.
+		if ( ! container || isPlaying || isLoading ) {
 			return;
 		}
 
@@ -578,7 +615,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 				clearTimeout( scrollTimeout );
 			}
 		};
-	}, [] );
+	}, [ isPlaying, isLoading, innerBlocks.length ] );
 
 	applyFilters( 'folioBlocks.carouselGallery.editorEnhancements', null, {
 		clientId,
@@ -639,6 +676,18 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
+			<ResponsiveLayoutInspector clientId={ clientId }>
+				{ applyFilters(
+					'folioBlocks.carouselGallery.customHeight.inspector',
+					null,
+					{ clientId, attributes, setAttributes }
+				) }
+				{applyFilters(
+					"folioBlocks.carouselGallery.responsiveGapControl.inspector",
+					null,
+					{ clientId, attributes, setAttributes },
+				)}
+			</ResponsiveLayoutInspector>
 			<InspectorControls>
 				<PanelBody
 					title={ __( 'Carousel Gallery Settings', 'folioblocks' ) }
@@ -669,36 +718,42 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					/>
 					<SelectControl
 						label={ __(
-							'Image Orientation (Mobile)',
+							'Carousel Height',
 							'folioblocks'
 						) }
 						value={
-							attributes.verticalOnMobile
-								? 'vertical'
-								: 'horizontal'
+							hasCustomHeight
+								? 'custom'
+								: attributes.verticalOnMobile ? 'vertical' : 'horizontal'
 						}
-						options={ [
-							{
-								label: __( 'Horizontal Images', 'folioblocks' ),
-								value: 'horizontal',
-							},
-							{
-								label: __( 'Vertical Images', 'folioblocks' ),
-								value: 'vertical',
-							},
-						] }
+						options={ applyFilters(
+							'folioBlocks.carouselGallery.heightOptions',
+							[
+								{ label: __( 'Automatic', 'folioblocks' ), value: 'horizontal' },
+								{
+									label: __( 'Vertical Priority on Mobile', 'folioblocks' ),
+									value: 'vertical',
+								},
+							]
+						) }
 						onChange={ ( val ) =>
 							setAttributes( {
-								verticalOnMobile: val === 'vertical',
+								customHeightEnabled: val === 'custom',
+								...( val !== 'custom' && { verticalOnMobile: val === 'vertical' } ),
 							} )
 						}
 						help={ __(
-							'Affects layout on mobile only. Switch ONLY when all images are vertical in orientation.',
+							'Choose how the carousel height is set.',
 							'folioblocks'
 						) }
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 					/>
+					{ applyFilters(
+						'folioBlocks.carouselGallery.customHeight',
+						null,
+						{ attributes, setAttributes }
+					) }
 					{ applyFilters(
 						'folioBlocks.carouselGallery.responsiveGapControl',
 						imageProFeatureNotice( 'responsiveGaps' ),

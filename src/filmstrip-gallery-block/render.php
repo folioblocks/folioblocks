@@ -116,7 +116,7 @@ if ( $fbks_can_use_premium ) {
 		: 'add_to_cart';
 
 	$fbks_woo_hover_info = ! empty( $attributes['wooProductPriceOnHover'] );
-	$fbks_overlay_content = isset( $attributes['overlayContent'] ) && in_array( $attributes['overlayContent'], [ 'title', 'caption', 'product', 'exif', 'social' ], true )
+	$fbks_overlay_content = isset( $attributes['overlayContent'] ) && in_array( $attributes['overlayContent'], [ 'title', 'caption', 'product', 'exif', 'social', 'video_play' ], true )
 		? $attributes['overlayContent']
 		: ( $fbks_woo_hover_info ? 'product' : 'title' );
 	$fbks_social_sources = function_exists( 'fbks_normalize_social_share_sources' )
@@ -431,6 +431,7 @@ if ( is_array( $fbks_inner_blocks ) && ! empty( $fbks_inner_blocks ) ) {
 			'enableWooCommerce' => ! empty( $fbks_image_attrs['enableWooCommerce'] ),
 			'imageClickAction' => isset( $fbks_image_attrs['imageClickAction'] ) ? (string) $fbks_image_attrs['imageClickAction'] : '',
 			'overrideGalleryClickSettings' => ! empty( $fbks_image_attrs['overrideGalleryClickSettings'] ),
+            'videoLightboxUrl' => esc_url_raw( $fbks_image_attrs['videoLightboxUrl'] ?? '', [ 'http', 'https' ] ),
 			'imageClickTarget' => isset( $fbks_image_attrs['imageClickTarget'] ) ? (string) $fbks_image_attrs['imageClickTarget'] : 'icon',
 			'enableDownload'   => ! empty( $fbks_image_attrs['enableDownload'] ),
 			'downloadOnHover'  => isset( $fbks_image_attrs['downloadOnHover'] ) ? (bool) $fbks_image_attrs['downloadOnHover'] : true,
@@ -450,6 +451,8 @@ if ( is_array( $fbks_inner_blocks ) && ! empty( $fbks_inner_blocks ) ) {
 			'lightbox'         => ! empty( $fbks_image_attrs['lightbox'] ) || ! empty( $fbks_image_attrs['enableLightbox'] ),
 			'lightboxTheme'    => isset( $fbks_image_attrs['lightboxTheme'] ) ? (string) $fbks_image_attrs['lightboxTheme'] : 'inherit',
 			'lightboxContent'  => isset( $fbks_image_attrs['lightboxContent'] ) ? (string) $fbks_image_attrs['lightboxContent'] : '',
+            'lightboxZoom' => !empty( $fbks_image_attrs['lightboxZoom'] ),
+            'lightboxCounter' => !empty( $fbks_image_attrs['lightboxCounter'] ),
 			'enableLightboxSocialSharing' => ! empty( $fbks_image_attrs['enableLightboxSocialSharing'] ),
 				'exifCamera'      => isset( $fbks_image_attrs['exifCamera'] ) ? (string) $fbks_image_attrs['exifCamera'] : '',
 				'exifFocalLength' => isset( $fbks_image_attrs['exifFocalLength'] ) ? (string) $fbks_image_attrs['exifFocalLength'] : '',
@@ -730,6 +733,9 @@ if ( $fbks_can_use_premium ) {
 }
 
 $fbks_wrapper_args = [
+    'data-wp-interactive' => 'folioblocks/filmstrip',
+    'data-wp-watch' => 'callbacks.initialize',
+    'data-wp-key' => wp_unique_id( 'fbks-filmstrip-' ) . '-' . md5( wp_json_encode( [ get_the_ID(), $attributes, $content ] ) ),
 	'class' => 'pb-filmstrip-gallery is-' . $fbks_position . ' is-theme-' . $fbks_color_mode,
 ];
 if ( $fbks_can_use_premium ) {
@@ -797,10 +803,10 @@ if ( false === $fbks_data_json ) {
 	$fbks_data_json = '{"settings":{},"images":[]}';
 }
 ?>
-<div <?php echo wp_kses( $fbks_wrapper_attributes, [ 'div' => [] ] ); ?>>
-	<script type="application/json" class="pb-filmstrip-gallery-data"><?php echo $fbks_data_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></script>
+<div <?php echo $fbks_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes each attribute value. ?> data-fbks-filmstrip="<?php echo esc_attr( $fbks_data_json ); ?>">
 
-	<div class="pb-filmstrip-gallery-preview is-<?php echo esc_attr( $fbks_position ); ?>">
+	<dialog class="pb-image-lightbox-host" aria-label="<?php esc_attr_e( 'Image lightbox', 'folioblocks' ); ?>"></dialog>
+	<div <?php if ( $fbks_can_use_premium ) : ?>data-wp-watch="callbacks.premium"<?php endif; ?> class="pb-filmstrip-gallery-preview is-<?php echo esc_attr( $fbks_position ); ?>">
 		<div class="pb-filmstrip-gallery-main <?php echo $fbks_enable_download ? 'has-download' : ''; ?>">
 			<?php if ( $fbks_has_multiple_images ) : ?>
 				<button
@@ -835,7 +841,6 @@ if ( false === $fbks_data_json ) {
 									height="16"
 									fill="currentColor"
 									aria-hidden="true"
-									style="display:none;"
 								>
 									<path d="M8 5v14l11-7z"></path>
 								</svg>
@@ -1020,7 +1025,7 @@ if ( false === $fbks_data_json ) {
 					/>
 					</a>
 				<?php if ( $fbks_can_use_premium && $fbks_show_gallery_watermark ) : ?>
-					<span class="pb-watermark-overlay" style="<?php echo esc_attr( $fbks_watermark_style ); ?>"<?php echo wp_kses_data( $fbks_watermark_data_attrs ); ?> aria-hidden="true"></span>
+					<span class="pb-watermark-overlay" style="<?php echo esc_attr( $fbks_watermark_style ); ?>"<?php echo $fbks_watermark_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fbks_get_watermark_overlay_data_attrs() escapes each attribute value. ?> aria-hidden="true"></span>
 				<?php endif; ?>
 				<div
 					class="pb-image-block-title-container"

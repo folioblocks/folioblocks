@@ -4,6 +4,172 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-11-23
+### Deprecated
+- Retired Background Video Block: hidden from the inserter and removed from Dashboard block listings, the Free vs Pro comparison, and Global Block Defaults on the Settings page. Existing blocks remain registered, editable, and functional throughout 1.6.0.
+- Added an editor warning announcing complete removal in 1.7.0. Users should rebuild existing sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
+
+## [1.6.0] - 2026-11-17
+### Fixed
+- Fixed Carousel Gallery autoplay previews in the block editor. Each carousel starts independently when autoplay is enabled, including when playback controls are visible. Rows of narrow images continue advancing when several images fit in view.
+
+## [1.6.0] - 2026-11-15
+### Fixed
+- Bug in Video Gallery Block filtering.
+
+## [1.6.0] - 2026-11-04
+### Added
+- Added responsive Custom Height to Carousel Gallery on all Pro plans. Set desktop, tablet, and mobile heights in px or vh from the block settings or responsive design mode.
+- Added autoplay direction to Carousel Gallery on all Pro plans. Left and Right describe how the images move, as shown in the block settings and Global Block Defaults. Left is the default. Right starts on the last slide when looping is off and wraps backward from the first slide when looping is on.
+
+### Changed
+- Renamed Image Orientation (Mobile) to Carousel Height, with Automatic and Vertical Priority on Mobile as presets. Updated Carousel Global Block Defaults with the height presets, device heights, and autoplay direction.
+- Moved FolioBlocks Metadata on the Edit Media screen into a WordPress meta box that can be collapsed, reordered, or hidden through Screen Options.
+
+### Fixed
+- Fixed social sharing icons and labels on visible Carousel Gallery loop copies so they respond to clicks.
+- Fixed Filmstrip Gallery showing the image title in the editor when the social sharing overlay was selected.
+- Fixed Filmstrip Gallery showing letter placeholders instead of social sharing icons on the frontend.
+- Fixed Carousel Gallery hover overlays becoming unresponsive when looping between the first and last slides in either direction.
+- Fixed zero shutter speeds in the Media Library by retrying the EXIF lookup using ExposureTime and ShutterSpeedValue. Previously imported zero values are corrected when read without rescanning the library.
+
+## [1.6.0] - 2026-11-03
+### Added
+- Added a Customized badge to the Page/Post Defaults card when its settings differ from plugin defaults. The badge updates after autosaving and clears when all settings are restored to their defaults.
+
+### Changed
+- Updated Customized badges to muted amber with warm brown text to distinguish changed settings from the settings page's blue tones.
+
+## [1.6.0] - 2026-10-28
+### Added
+- Added a Refresh button to Image Block to retrieve the latest title, caption, alternative text, and EXIF data from the Media Library without changing the image or its settings.
+
+### Changed
+- Placed Sync and Refresh side by side beneath EXIF data, with Sync as the primary action and shared helper text explaining both directions. Buttons appear immediately while Media Library editing permissions are checked and enable once permission is confirmed.
+
+## [1.6.0] - 2026-10-27
+### Added
+- Added Play Video in Lightbox to Image Block and Carousel, Filmstrip, Grid, Justified, Modular, and Masonry galleries. Images remain the thumbnails, with individual video URLs supporting existing video providers and self-hosted videos.
+- Added a Video URL field, an inline self-hosted video media selector, and an Image Block toolbar action for setting video links. Clearing the URL removes the video. Galleries share behavior and appearance while each image retains its own video source and optional overrides.
+- Added Icon/Thumbnail targeting, On Hover/Always play icons, and Show Video Play Button overlay content across all image overlay styles. Independent play icons and overlay play buttons can be used together, with icon colors under Click Styles.
+- Extended the image lightbox with mixed image/video navigation, video appearance and content controls, gallery counters, and playback cleanup when changing slides, closing the lightbox, or leaving the page. Image zoom is excluded from video slides.
+
+### Changed
+- Updated Image Block and photo gallery Global Block Defaults to match the reviewed editor controls, including WooCommerce options, consistent labels and ordering, Icon/Thumbnail targets, icon display selectors, and conditional lightbox controls. Play Video in Lightbox appears immediately before WooCommerce.
+- Moved icon colors into conditional Image/Gallery Click Styles sections and overlay colors and gradients into Image/Gallery Hover Styles sections. Empty style headings hide with their controls. Video Block and Video Gallery defaults now have Video Hover Styles and Gallery Hover Styles sections, with corrected hover style labels in both block editors.
+- Kept video URLs local to individual images and omitted Image Counter and font family/weight/style controls from Image Block global defaults. Gallery counters remain available, video zoom is disabled, and switching away from video behavior resets play-button overlay defaults.
+- Renamed the shared helper folder from pb-helpers to fbks-helpers and removed pb- from block folder names, updating imports, registration paths, premium packaging rules, release checks, tests, and documentation. Existing registered block names and saved-content compatibility are preserved.
+- Renamed admin interface CSS classes and related preview variables from pb- to fbks-, updating matching PHP markup and JavaScript across the dashboard, settings, Pro settings, and proofing administration pages.
+
+### Fixed
+- Fixed Image Block crashing when enabling a secondary lightbox because LinkTargetControls referenced an undefined props variable.
+- Removed the unsupported __next40pxDefaultSize prop from the Image Caption textarea to prevent React DOM warnings.
+- Changed YouTube and DailyMotion editor previews to direct provider iframes, avoiding WordPress's same-origin SandBox flags and document rewrites associated with the reported Safari errors. Video dimension metadata lookup is retained.
+- Fixed video lightbox width and centering so videos, titles, and captions use the available content width. Native video controls keep the lightbox open, and video slides restore visible lightbox controls after navigating from an image with hidden controls.
+- Fixed Filmstrip lightbox proxies to retain individual video sources and per-image zoom/counter overrides, and ensured missing or unsafe video URLs do not create video lightbox triggers.
+- Fixed the Image Block toolbar popover remaining above the media modal when selecting a self-hosted video, and corrected dashboard block version lookups after the folder renames.
+
+## [1.6.0] - 2026-10-26
+### Added
+- Expanded Global Block Defaults to Image, Video, Carousel, Filmstrip, Modular, Video Gallery, Grid, Justified, and Masonry blocks. Cards follow their editor controls, with relevant resolution, responsive layout, playback, click, lightbox, overlay, filtering, and style settings, autosaving, and per-block resets.
+- Added Proofing Gallery defaults for Business and Agency plans, including gallery type, feedback options, advanced flag palettes, Save & Submit settings, appearance, and button styles. Client email, password, and nested-gallery settings remain local to each gallery. New galleries retain a copy of their selected advanced flag palette.
+- Added persistent Customized badges to card headers, visible when cards are open or closed. Badges clear after resetting or restoring plugin defaults, and equivalent hex/RGB colors do not count as changes.
+
+### Changed
+- Expanded System Info and its copyable support report with effective Global Settings and customized Global Block Defaults, including plugin-default comparisons. Client credentials, watermark image URLs, and unknown stored fields are excluded.
+- Renamed the section Global Block Defaults, sorted its cards alphabetically, and clarified standalone use in the section description.
+- Rebuilt Image and Video defaults around their editor control schemes, with feature section headings, conditional controls, gradient/color pickers, and named shadow styles. Earlier saved defaults are normalized to the updated controls.
+- Added matching section headings and separators to Before & After, Background Video, and Loupe cards, aligned helper text with editor controls, and enlarged the Before & After icon for visual consistency.
+- Added Resolution to standalone Image defaults and Thumbnail Resolution to standalone Video defaults, including registered custom image sizes.
+- Used matching Desktop, Tablet, and Mobile sliders for Justified row-height defaults. Earlier empty tablet/mobile values initialize from desktop; explicit custom values are preserved.
+- Apply Image and Video defaults only to newly inserted top-level blocks. Gallery defaults apply to new, empty galleries; existing or populated content and photo galleries nested in Proofing retain their settings. Empty Modular starter rows and stacks remain eligible.
+- Kept Lazy Load and Disable Right-Click in Page/Post Settings instead of duplicating them in gallery default cards. Conditional style headings and dividers hide alongside their controls when disabled.
+
+### Fixed
+- Registered Carousel autoplay speed so the existing editor control and global default persist correctly, including fractional seconds.
+- Fixed Video Block front-end thumbnails always using full size. Thumbnails now honor their selected or inherited resolution and fall back to the full-size image when the requested size is unavailable.
+
+## [1.6.0] - 2026-10-22
+### Added
+- Added Background Video block defaults for source, playback, mobile visibility, responsive height/focal points, and overlay settings, with a per-block reset. Block default cards display three per row on wide screens.
+- Added a Block Defaults section below General Settings for all paid plans, starting with Before & After slider/label defaults and Loupe magnification, shape, and theme defaults. Settings autosave and apply only to newly inserted, unconfigured blocks; existing content retains its saved values.
+
+### Changed
+- Added color pickers to block defaults, including opacity for Before & After label backgrounds, with strict server-side color validation.
+- Restricted Media Metadata settings, Media Library tools, imports, scanning, and REST exposure to Business and Agency plans. Existing stored metadata is preserved.
+- Removed the separate Image ID column from Proofing Sessions reports; the image ID now appears in parentheses beside the image name.
+- Proofing Sessions reports omit feedback columns and summary counts disabled in the matching gallery. New sessions retain these options for historical reports.
+- Added sortable Heart, Client Rating, Flag, and Comment headings to Proofing Sessions reports. The first click brings matching feedback or the highest ratings to the top; clicking again reverses the order.
+- Updated Proofing Sessions reports to display client ratings as five stars with a numeric value and flags as palette-colored swatches with their saved labels, including visible white swatches.
+
+### Fixed
+- Adapted FolioBlocks metadata fields to the media chooser sidebar with stacked labels and single-column EXIF controls, preserving the wider Media Library attachment layout.
+- Fixed Before & After label placement when switching orientation by mapping Left/Right to Top/Bottom and back while preserving Center.
+- Added a fallback to the matching gallery's retained palette for older sessions without saved palette definitions. Flags whose palette is no longer available display a color-class label instead of an internal identifier.
+
+## [1.6.0] - 2026-10-21
+### Added
+- Added optional Proofing Gallery client star ratings with a compact draggable star picker, drag-to-zero clearing, keyboard controls, and a Done button. Ratings are restored with saved sessions and local drafts and appear in Client Rating reports. Stars remain disabled by default for existing galleries.
+- Added a compact, unnumbered star filter for exact one-to-five-star ratings. Clicking or dragging selects a rating; dragging to zero returns to All Images.
+- Added Simple and Advanced Proofing Gallery flags. Advanced starts with the global default palette and lets authors select another available palette. Each gallery retains its selected colors and labels independently of later global changes and the Enable Color Classes setting.
+- Added extended flag support to editor previews, client pickers, filters, saved selections, and session reports, with palette-label tooltips on flag swatches.
+- Added WordPress 7.2 responsive editing integration for Grid Gallery Columns; Masonry Gallery Columns and Gap; Justified Gallery Row Height and Gap; Modular and Carousel Gallery Gap; and Video Gallery Columns and Gap. Nested galleries inside Proofing Gallery expose the same controls.
+- Added Background Video responsive Height, Focal Point X, and Focal Point Y controls in a single Sizing & Focal Point panel.
+
+### Changed
+- Refined the Proofing Gallery filter bar with feedback-group dividers, tighter flag spacing, filled heart and comment selections, and consistently filled palette-colored flags with an underline marking the selected flag. The selected heart uses the same red as the gallery control.
+- Positioned Stars at the bottom left and Comments at the bottom right when all proofing controls are enabled. Galleries without Stars retain their existing control positions.
+- Grouped flag settings beneath Enable Flag, using inline Simple/Advanced radio controls and an Advanced palette selector.
+- Grouped responsive gallery controls in one Layout panel using a shared inspector helper, with explanatory text for Columns and Gap controls.
+- Kept responsive edits synchronized with the original FolioBlocks controls and existing saved attributes, limits, and Pro availability. FolioBlocks continues to use its existing breakpoints; theme-defined breakpoints and native style-state storage are not adopted by this integration.
+- Retained the original responsive device controls for normal editing and older WordPress versions.
+
+### Fixed
+- Fixed an Interactivity API scope error during Proofing Gallery initialization and saved flag restoration.
+- Fixed Proofing Gallery password prompts for logged-in administrators who can edit the protected page, while preserving visitor password protection.
+- Fixed flag picker sizing, image-edge insets, and editor positioning so the editor picker opens to the left of the flag icon, matching the front end.
+- Added contrasting edges to pale and white flag filters so they remain visible.
+- Removed the star picker's focus border on mouse opening while retaining keyboard focus indicators.
+- Fixed Background Video previews being hidden in the editor by shared styles that waited for a playback class set only by the front-end player. Preserved front-end fallback poster behavior.
+
+## [1.6.0] - 2026-10-19
+### Changed
+- Updated all FolioBlocks blocks for Gutenberg's Interactivity API full-page client-side navigation: Background Video, Before & After, Loupe, Image, Video, Grid, Justified, Masonry, Modular, Filmstrip, Carousel, Video Gallery, and Proofing Gallery, including the nested Image Row and Image Stack blocks.
+- Scoped frontend initialization, event listeners, timers, observers, and pending requests to mounted blocks so galleries initialize when navigating between pages and clean up when leaving.
+- Bumped each updated block's minor version, including Image Row and Image Stack.
+
+### Fixed
+- Fixed galleries remaining hidden after client-side navigation and ensured lightboxes, playback, autoplay, filters, and page/post media protection settings follow the active page.
+- Fixed header dropdown interactions over Before & After and Background Video blocks, and Carousel loop glitches during rapid navigation.
+- Fixed Proofing Gallery control namespaces, filter reflow, draft restoration, presence tracking cleanup, and stale save responses after navigation.
+
+## [1.6.0] - 2026-10-08
+### Changed
+- Standardized gallery SVG markup for WordPress icon sanitization and synchronized artwork across SVG files, shared icon helpers, and block definitions.
+- Normalized gallery icon proportions and artwork coverage, including Carousel, Filmstrip, and Proofing Gallery icons.
+- Updated block rendering to output already-escaped wrapper, link, randomization, and watermark attributes without passing bare attribute fragments through `wp_kses()`, in preparation for upcoming WordPress sanitizer changes.
+- Moved initial Carousel and Filmstrip play/pause icon visibility into CSS so it survives sanitization when galleries are nested inside Background Video.
+
+### Added
+- Registered eight FolioBlocks Pro gallery icons in a FolioBlocks collection for the WordPress core Icon block, excluding Image Stack, Image Row, and the FolioBlocks logo.
+
+### Fixed
+- Fixed Filmstrip Gallery initialization when nested inside Background Video by storing gallery data in an escaped HTML data attribute instead of a script element that parent-block sanitization removes. Retained support for the previous script-based data format.
+
+## [1.6.0] - 2026-09-11
+### Changed
+- Rebuilt the Global Settings page with a responsive two-column layout of collapsed, expandable section cards. Expanded cards span the full settings area and remember their open state for each user and site in the current browser.
+- Added per-section Global Settings autosaving with visible save status and sequential requests, while retaining the original form submission as a no-JavaScript fallback.
+- Simplified Watermark settings by showing the new-watermark editor immediately for empty libraries and placing it behind an Add New Watermark action when saved watermarks already exist.
+- Added an explicit Save Watermark action for new watermark drafts; existing watermark changes continue to autosave.
+- Added a manual refresh control to the FolioBlocks dashboard news feed.
+- Refreshed the dashboard block grid with smaller neutral cards, compact version and demo metadata, and removed the transient Updated badge system.
+- Added a shared media-classification foundation that extracts and stores embedded JPEG/XMP ratings, Photo Mechanic color classes, labels, and supported EXIF data separately from editable Media Library values.
+- Added autosaved Media Metadata Global Settings for upload imports, Media Library visibility and editing roles, star ratings, and editable Capture One, Custom, Getty, Lightroom & Bridge, and Photo Mechanic color-class palettes.
+- Added automatic metadata importing for new JPEG uploads and a resumable, batched Scan Existing Media action for existing Media Library images without modifying image files or overwriting editable Library values.
+- Added Media Library attachment fields for viewing and editing Media Ratings, palette-derived Media Color Classes, and camera EXIF details alongside their read-only embedded originals, with compact section reset actions and Global Settings visibility and role controls.
+- Added authenticated, read-only WordPress REST API exposure for stored FolioBlocks attachment metadata.
+
 ## [1.5.2] - 2026-10-07
 ### Updated 
 - Minor bug fixes and improvements

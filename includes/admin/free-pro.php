@@ -8,21 +8,6 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 	{
 		return array(
 			array(
-				'title' => __('Background Video Block', 'folioblocks'),
-				'rows'  => array(
-					array('feature' => __('Support for Self-Hosted & Vimeo Videos', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Place any blocks on top of the video (headings, text, buttons, galleries)', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Adjustable video position (X / Y)', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Adjustable video position (X / Y) for Tablet & Mobile', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-					array('feature' => __('Loop Video', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Disable Video on Mobile', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Backup Poster Image', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Custom Block Height on Desktop', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
-					array('feature' => __('Set Custom Block Height on Tablet & Mobile', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-					array('feature' => __('Page-level Disable Right-Click support', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-				),
-			),
-			array(
 				'title' => __('Before & After Block', 'folioblocks'),
 				'rows'  => array(
 					array('feature' => __('Set Image Resolution', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
@@ -49,7 +34,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('Autoplay Carousel', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Loop Carousel Slides', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Carousel Playback Controls: With custom styling controls', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Gallery Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -80,7 +65,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('Multiple Layout Options', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Light Mode & Dark Mode Styles', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Randomize Image Order', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Gallery Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -106,6 +91,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('List View Thumbnails', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Gallery Transforms: Instantly switch between FolioBlocks photo galleries', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Randomize Image Order', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -132,7 +118,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('Block Transforms: Between compatible image blocks', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('EXIF Metadata Support: EXIF fields displayed in the Image Block inspector', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Metadata Synchronization: Sync Image Metadata back to the WordPress Media Library', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Image Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Image Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -161,7 +147,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('Remove Image Gap', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Responsive Gap Controls (Desktop/Tablet/Mobile)', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Randomize Image Order', 'folioblocks'), 'free' => '❌', 'pro' => '✅'),
-					array('feature' => __('Gallery Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -207,7 +193,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('Remove Image Gap', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Responsive Gap Controls (Desktop/Tablet/Mobile)', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Randomize Image Order', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Gallery Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '✅', 'pro' => '✅'),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -235,7 +221,7 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 					array('feature' => __('List View Thumbnails', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Responsive Gap Controls (Desktop/Tablet/Mobile)', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Randomize Image Order', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Gallery Click Actions: Link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -259,17 +245,19 @@ if (! function_exists('fbks_get_free_pro_sections')) {
 				'pro_business' => '✅',
 				'pro_agency' => '✅',
 				'rows'  => array(
-					array('feature' => __('Private Client Proofing Gallerries', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Private Client Proofing Galleries', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Password Protection by default for security & privacy', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Switch between Grid, Justified, or Masonry layouts', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Client Proofing Tools: Hearts, Color Flags, and Image Comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Filter Proofing Galleries by selected liked images, commented images, and/or flag colors', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Light & Dark Proofing UI Modes: For the filter bar, flags, and comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Client Proofing Tools: Hearts, Star Ratings, Color Flags, and Image Comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Client Star Ratings: Optional 1–5-star ratings with saved progress and rating filters', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Advanced Color Flags: Choose a color palette for each gallery, with retained colors and labels', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Filter images by client likes, star ratings, flag colors, and comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Light & Dark Proofing UI Modes: For filters, ratings, flags, and comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Proofing Status in Page/Post Lists: See when a client is actively proofing a gallery from the admin dashboard', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Save & Continue Option: Allows clients to save their progress and continue later', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Alignment & Style Controls for Save & Continue and Submit buttons', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Receive email notifications when proofing sessions are submitted by clients', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
-					array('feature' => __('Submitted Proofing session reports availble in Admin Dashboard', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
+					array('feature' => __('Submitted Proofing Reports: Review and sort client likes, ratings, flags, and comments', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Export Submitted Proofing session reports as PDF', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Watermark Overlays: Display custom watermarks on gallery images and lightbox images', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
 					array('feature' => __('Page-level Disable Right-Click support', 'folioblocks'), 'free' => '❌', 'pro' => '✅', 'free_unavailable' => true),
@@ -360,7 +348,7 @@ if (! function_exists('fbks_render_free_pro_plan_header')) {
 	function fbks_render_free_pro_plan_header($label, $short_label)
 	{
 		printf(
-			'<th><span class="pb-comparison-plan-label">%1$s</span><span class="pb-comparison-plan-label-short" aria-hidden="true">%2$s</span></th>',
+			'<th><span class="fbks-comparison-plan-label">%1$s</span><span class="fbks-comparison-plan-label-short" aria-hidden="true">%2$s</span></th>',
 			esc_html($label),
 			esc_html($short_label)
 		);
@@ -372,20 +360,20 @@ if (! function_exists('fbks_render_free_pro_page')) {
 	{
 		$sections = fbks_get_free_pro_sections();
 ?>
-		<div class="pb-wrap">
-			<div class="pb-settings-header">
-				<img src="<?php echo esc_url(plugin_dir_url(__DIR__) . '/icons/pb-brand-icon.svg'); ?>" alt="<?php echo esc_attr__('FolioBlocks', 'folioblocks'); ?>" class="pb-settings-logo" />
+		<div class="fbks-wrap" data-plugin-version="<?php echo esc_attr(sprintf(__('Version %s', 'folioblocks'), FBKS_VERSION)); ?>">
+			<div class="fbks-settings-header">
+				<img src="<?php echo esc_url(plugin_dir_url(__DIR__) . '/icons/pb-brand-icon.svg'); ?>" alt="<?php echo esc_attr__('FolioBlocks', 'folioblocks'); ?>" class="fbks-settings-logo" />
 				<h1><?php esc_html_e('FolioBlocks', 'folioblocks'); ?> - <?php esc_html_e('Free vs Pro', 'folioblocks'); ?></h1>
 			</div>
 
 			<div class="settings-container">
 				<div class="settings-left">
-					<div class="pb-dashboard-box">
+					<div class="fbks-dashboard-box">
 						<h2><?php esc_html_e('Compare Features', 'folioblocks'); ?></h2>
 						<p><?php esc_html_e('Compare the features to find the best option for your website.', 'folioblocks'); ?></p>
 
 						<?php foreach ($sections as $section) : ?>
-							<table class="pb-comparison-table">
+							<table class="fbks-comparison-table">
 								<thead>
 									<tr>
 										<th><?php echo esc_html($section['title']); ?></th>
@@ -412,7 +400,7 @@ if (! function_exists('fbks_render_free_pro_page')) {
 				</div>
 
 				<div class="settings-right">
-					<div class="pb-dashboard-box">
+					<div class="fbks-dashboard-box">
 						<h2><?php esc_html_e('Unlock Pro', 'folioblocks'); ?></h2>
 						<p><?php esc_html_e('Upgrade to Pro to unlock all of these features.', 'folioblocks'); ?></p>
 						<p class="buy-button-wrapper">
@@ -422,7 +410,7 @@ if (! function_exists('fbks_render_free_pro_page')) {
 						</p>
 					</div>
 
-					<div class="pb-dashboard-box">
+					<div class="fbks-dashboard-box">
 						<h2><?php esc_html_e('Quick Links:', 'folioblocks'); ?></h2>
 						<?php fbks_render_quick_links(); ?>
 					</div>

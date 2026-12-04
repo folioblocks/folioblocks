@@ -1,3 +1,6 @@
+import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
+import blockMetadata from "./block.json";
+import { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
 /**
  * Background Video Block
  * Edit JS
@@ -28,14 +31,14 @@ import {
 import { useDispatch, useSelect } from "@wordpress/data";
 import { useEffect, useMemo, useRef, useState } from "@wordpress/element";
 import { applyFilters } from "@wordpress/hooks";
-import CompactColorControl from "../pb-helpers/CompactColorControl";
-import { IconBackgroundVideo } from "../pb-helpers/icons";
-import { specialistProFeatureNotice } from "../pb-helpers/specialistProFeatureNotices";
-import ValidatedUrlControl from "../pb-helpers/ValidatedUrlControl";
+import CompactColorControl from "../fbks-helpers/CompactColorControl";
+import { IconBackgroundVideo } from "../fbks-helpers/icons";
+import { specialistProFeatureNotice } from "../fbks-helpers/specialistProFeatureNotices";
+import ValidatedUrlControl from "../fbks-helpers/ValidatedUrlControl";
 import {
 	isValidHttpUrl,
 	isValidVimeoUrl,
-} from "../pb-helpers/urlValidation";
+} from "../fbks-helpers/urlValidation";
 import "./editor.scss";
 
 /**
@@ -168,6 +171,7 @@ const DEFAULT_CONTENT_COLUMNS_TEMPLATE = [
 ];
 
 export default function Edit({ attributes, setAttributes, clientId }) {
+    useGlobalBlockDefaults(clientId, blockMetadata.name, attributes, setAttributes, blockMetadata.attributes);
 	const {
 		layout,
 		mediaDesktop,
@@ -448,7 +452,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 		: {};
 
 	const blockProps = useBlockProps({
-		className: `pb-bgvid${hasAnyBackground ? " has-media" : ""}${
+		className: `pb-bgvid is-editor-preview${hasAnyBackground ? " has-media" : ""}${
 			showInitialPlaceholder ? " is-placeholder" : ""
 		}`,
 		style: blockStyle,
@@ -584,7 +588,23 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
 	return (
 		<>
+			<ResponsiveLayoutInspector
+                clientId={clientId}
+                title={__("Sizing & Focal Point", "folioblocks")}
+            >
+                {applyFilters(
+                    "folioBlocks.backgroundVideoBlock.sizingFocalControls.inspector",
+                    null,
+                    { clientId, attributes, setAttributes },
+                )}
+            </ResponsiveLayoutInspector>
 			<InspectorControls>
+				<Notice status="warning" isDismissible={false}>
+					{__(
+						"Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.",
+						"folioblocks",
+					)}
+				</Notice>
 				<PanelBody
 					title={__("Sizing & Focal Point", "folioblocks")}
 					initialOpen={true}

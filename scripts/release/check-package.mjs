@@ -25,6 +25,7 @@ const mampPhpCandidates = existsSync(mampPhpRoot)
 	: [];
 const phpCandidates = [
 	process.env.PHP_BINARY,
+	'/Applications/MAMP/bin/php/php/bin/php',
 	'php',
 	...mampPhpCandidates,
 ].filter(Boolean);
@@ -71,7 +72,7 @@ const findPhp = () => {
 		}
 	}
 
-	fail('Could not find a PHP binary for syntax checks. Set PHP_BINARY to the full path of your PHP executable.');
+	fail('Could not find a PHP binary for syntax checks. Set PHP_BINARY to its full path, or make php available on PATH.');
 };
 
 const readJson = (file) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
@@ -198,8 +199,9 @@ const assertRequiredProjectFiles = () => {
 		'readme.txt',
 		'package.json',
 		'package-lock.json',
-		'build/pb-image-block/render.php',
+		'build/image-block/render.php',
 		'includes/php/i18n.php',
+		'languages/folioblocks.pot',
 		'includes/php/svg-allowed-html.php',
 		'includes/pro/admin/global-settings.php',
 		'includes/pro/admin/proofing-sessions.php',
@@ -234,12 +236,12 @@ const assertPremiumOnlyHeaderCoversProFiles = () => {
 	const requiredPremiumOnlyPaths = [
 		'/includes/pro/',
 		'/build/modular-gallery-block/',
-		'/build/pb-image-row',
-		'/build/pb-image-stack/',
+		'/build/image-row',
+		'/build/image-stack/',
 		'/build/proofing-gallery-block/',
-		'/build/pb-image-block/premium.css',
-		'/build/pb-image-block/premium-rtl.css',
-		'/build/pb-loupe-block/premium-view.asset.php',
+		'/build/image-block/premium.css',
+		'/build/image-block/premium-rtl.css',
+		'/build/loupe-block/premium-view.asset.php',
 	];
 
 	const missing = requiredPremiumOnlyPaths.filter((premiumPath) => {
@@ -282,7 +284,7 @@ const assertZipContents = (version) => {
 		[
 			'folioblocks.php',
 			'readme.txt',
-			'build/pb-image-block/render.php',
+			'build/image-block/render.php',
 			'includes/pro/php/css-values.php',
 			'vendor/freemius/start.php',
 		].forEach((file) => requireFile(file, packageRoot));
@@ -342,6 +344,9 @@ const createReleaseZip = () => {
 const php = findPhp();
 log(`Using PHP: ${ php }`);
 
+log('Checking translation coverage');
+run('npm', [ 'run', 'i18n:check:source' ]);
+
 log('Removing generated build artifacts');
 rmSync(path.join(root, 'build'), { recursive: true, force: true });
 rmSync(zipPath, { force: true });
@@ -349,6 +354,11 @@ rmSync(path.join(root, 'folioblocks.zip'), { force: true });
 
 log('Building from the current source branch');
 run('npm', [ 'run', 'build' ]);
+
+log('Refreshing and checking translation catalogs');
+run('npm', [ 'run', 'i18n:pot' ]);
+run('npm', [ 'run', 'i18n:locales' ]);
+run('npm', [ 'run', 'i18n:check' ]);
 
 log('Checking required files and version consistency');
 assertRequiredProjectFiles();
