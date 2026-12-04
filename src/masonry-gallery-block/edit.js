@@ -1,3 +1,5 @@
+import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
+import blockMetadata from './block.json';
 /**
  * Masonry Gallery Block
  * Edit JS
@@ -23,17 +25,18 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { plus } from '@wordpress/icons';
 import { applyFilters } from '@wordpress/hooks';
 import { decodeEntities } from '@wordpress/html-entities';
-import { IconMasonryGallery, IconPBSpinner } from '../pb-helpers/icons';
-import { fbksNormalizeActiveFilterValue } from '../pb-helpers/filterConstants';
-import { getExifAttributesFromMedia } from '../pb-helpers/exifMetadata';
-import { getImageSizeOptions } from '../pb-helpers/imageSizeOptions';
-import { imageProFeatureNotice } from '../pb-helpers/imageProFeatureNotices';
+import { IconMasonryGallery, IconPBSpinner } from '../fbks-helpers/icons';
+import { fbksNormalizeActiveFilterValue } from '../fbks-helpers/filterConstants';
+import { getExifAttributesFromMedia } from '../fbks-helpers/exifMetadata';
+import { getImageSizeOptions } from '../fbks-helpers/imageSizeOptions';
+import { imageProFeatureNotice } from '../fbks-helpers/imageProFeatureNotices';
 import {
 	getGalleryGapForWidth,
 	resolveLegacyGalleryGaps,
-} from '../pb-helpers/galleryGap';
-import ResponsiveRangeControl from '../pb-helpers/ResponsiveRangeControl';
-import { useProofingGalleryContext } from '../pb-helpers/useProofingGalleryContext';
+} from '../fbks-helpers/galleryGap';
+import ResponsiveRangeControl from '../fbks-helpers/ResponsiveRangeControl';
+import ResponsiveRangeInspector, { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
+import { useProofingGalleryContext } from '../fbks-helpers/useProofingGalleryContext';
 import './editor.scss';
 
 const ALLOWED_BLOCKS = [ 'folioblocks/pb-image-block' ];
@@ -82,7 +85,9 @@ const getImageClickAction = ( {
 
 const getImageClickAttributes = ( value ) => {
 	switch ( value ) {
-		case 'lightbox':
+		case 'video_lightbox':
+            return { imageClickAction: 'video_lightbox', imageClickTarget: 'icon', linkIconDisplay: 'hover', lightbox: true, enableLightbox: true, lightboxZoom: false, enableDownload: false, enableWooCommerce: false };
+        case 'lightbox':
 			return {
 				imageClickAction: 'lightbox',
 				lightbox: true,
@@ -238,6 +243,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 	const { replaceInnerBlocks, updateBlockAttributes } =
 		useDispatch( 'core/block-editor' );
 	const { isInsideProofingGallery } = useProofingGalleryContext( clientId );
+    useGlobalBlockDefaults(clientId, blockMetadata.name, attributes, setAttributes, blockMetadata.attributes, isInsideProofingGallery);
 
 	const innerBlocks = useSelect(
 		( select ) => select( 'core/block-editor' ).getBlocks( clientId ),
@@ -603,6 +609,25 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
+			<ResponsiveLayoutInspector clientId={ clientId }>
+				<ResponsiveRangeInspector
+					clientId={ clientId }
+					label={__("Columns", "folioblocks")}
+					help={ __( 'Set the number of columns for this screen size.', 'folioblocks' ) }
+					desktopKey="columns"
+					tabletKey="tabletColumns"
+					mobileKey="mobileColumns"
+					attributes={attributes}
+					setAttributes={setAttributes}
+					min={1}
+					max={columns || 8}
+				/>
+				{applyFilters(
+					"folioBlocks.masonryGallery.responsiveGapControl.inspector",
+					null,
+					{ clientId, attributes, setAttributes },
+				)}
+			</ResponsiveLayoutInspector>
 			<InspectorControls>
 				<PanelBody
 					title={ __( 'Masonry Gallery Settings', 'folioblocks' ) }

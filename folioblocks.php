@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       FolioBlocks
  * Description:       Create fast, responsive photo and video galleries with grid, masonry, justified, modular, carousel, filmstrip, and proofing layouts for photographers, creatives, and client-focused studios.
- * Version:           1.5.2
+ * Version:           1.6.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            FolioBlocks
@@ -15,14 +15,14 @@
  *
  * @package FolioBlocks
  * 
- * @fs_premium_only /languages/, /includes/pro/, /build/modular-gallery-block/, /build/pb-image-row, /build/pb-image-stack/, /build/proofing-gallery-block/, /build/background-video-block/premium-view.asset.php, /build/background-video-block/premium-view.js, /build/background-video-block/premium.asset.php, /build/background-video-block/premium.js, /build/carousel-gallery-block/premium-view.asset.php, /build/carousel-gallery-block/premium-view.js, /build/carousel-gallery-block/premium.asset.php, /build/carousel-gallery-block/premium.js, /build/filmstrip-gallery-block/premium-view.asset.php, /build/filmstrip-gallery-block/premium-view.js, /build/filmstrip-gallery-block/premium.asset.php, /build/filmstrip-gallery-block/premium.js, /build/grid-gallery-block/premium-view.asset.php, /build/grid-gallery-block/premium-view.js, /build/grid-gallery-block/premium.asset.php, /build/grid-gallery-block/premium.js, /build/justified-gallery-block/premium-view.asset.php, /build/justified-gallery-block/premium-view.js, /build/justified-gallery-block/premium.asset.php, /build/justified-gallery-block/premium.js, /build/masonry-gallery-block/premium-view.asset.php, /build/masonry-gallery-block/premium-view.js, /build/masonry-gallery-block/premium.asset.php, /build/masonry-gallery-block/premium.js, /build/modular-gallery-block/premium-view.asset.php, /build/modular-gallery-block/premium-view.js, /build/modular-gallery-block/premium.asset.php, /build/modular-gallery-block/premium.js, /build/pb-before-after-block/premium-view.asset.php, /build/pb-before-after-block/premium-view.js, /build/pb-before-after-block/premium.asset.php, /build/pb-before-after-block/premium.js, /build/pb-image-block/premium-rtl.css, /build/pb-image-block/premium.css, /build/pb-image-block/premium-view.asset.php, /build/pb-image-block/premium-view.js, /build/pb-image-block/premium.asset.php, /build/pb-image-block/premium.js, /build/pb-loupe-block/premium-view.asset.php, /build/pb-loupe-block/premium-view.js, /build/pb-loupe-block/premium.asset.php, /build/pb-loupe-block/premium.js, /build/pb-video-block/premium-view.asset.php, /build/pb-video-block/premium-view.js, /build/pb-video-block/premium.asset.php, /build/pb-video-block/premium.js, /build/video-gallery-block/premium-view.asset.php, /build/video-gallery-block/premium-view.js, /build/video-gallery-block/premium.asset.php, /build/video-gallery-block/premium.js
+ * @fs_premium_only /languages/, /includes/pro/, /build/modular-gallery-block/, /build/image-row, /build/image-stack/, /build/proofing-gallery-block/, /build/background-video-block/premium-view.asset.php, /build/background-video-block/premium-view.js, /build/background-video-block/premium.asset.php, /build/background-video-block/premium.js, /build/carousel-gallery-block/premium-view.asset.php, /build/carousel-gallery-block/premium-view.js, /build/carousel-gallery-block/premium.asset.php, /build/carousel-gallery-block/premium.js, /build/filmstrip-gallery-block/premium-view.asset.php, /build/filmstrip-gallery-block/premium-view.js, /build/filmstrip-gallery-block/premium.asset.php, /build/filmstrip-gallery-block/premium.js, /build/grid-gallery-block/premium-view.asset.php, /build/grid-gallery-block/premium-view.js, /build/grid-gallery-block/premium.asset.php, /build/grid-gallery-block/premium.js, /build/justified-gallery-block/premium-view.asset.php, /build/justified-gallery-block/premium-view.js, /build/justified-gallery-block/premium.asset.php, /build/justified-gallery-block/premium.js, /build/masonry-gallery-block/premium-view.asset.php, /build/masonry-gallery-block/premium-view.js, /build/masonry-gallery-block/premium.asset.php, /build/masonry-gallery-block/premium.js, /build/modular-gallery-block/premium-view.asset.php, /build/modular-gallery-block/premium-view.js, /build/modular-gallery-block/premium.asset.php, /build/modular-gallery-block/premium.js, /build/before-after-block/premium-view.asset.php, /build/before-after-block/premium-view.js, /build/before-after-block/premium.asset.php, /build/before-after-block/premium.js, /build/image-block/premium-rtl.css, /build/image-block/premium.css, /build/image-block/premium-view.asset.php, /build/image-block/premium-view.js, /build/image-block/premium.asset.php, /build/image-block/premium.js, /build/loupe-block/premium-view.asset.php, /build/loupe-block/premium-view.js, /build/loupe-block/premium.asset.php, /build/loupe-block/premium.js, /build/video-block/premium-view.asset.php, /build/video-block/premium-view.js, /build/video-block/premium.asset.php, /build/video-block/premium.js, /build/video-gallery-block/premium-view.asset.php, /build/video-gallery-block/premium-view.js, /build/video-gallery-block/premium.asset.php, /build/video-gallery-block/premium.js
  */
 
 if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FBKS_VERSION', '1.5.2');
+define('FBKS_VERSION', '1.6.0');
 define('FBKS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FBKS_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('FBKS_ALL_FILTER_TOKEN', 'all');
@@ -135,7 +135,7 @@ if (function_exists('fbks_fs')) {
 
                 $woo_active = is_plugin_active('woocommerce/woocommerce.php');
 
-                return [
+                $shared_data = [
                     'checkoutUrl'    => fbks_fs()->pricing_url(),
                     'siteUrl'        => site_url(),
                     'wpVersion'      => get_bloginfo('version'),
@@ -150,6 +150,24 @@ if (function_exists('fbks_fs')) {
                         'disableDragToSave' => false,
                     ),
                 ];
+
+                if (fbks_fs()->can_use_premium_code__premium_only() && function_exists('fbks_get_block_defaults')) {
+                    $shared_data['blockDefaults'] = fbks_get_block_defaults();
+                }
+
+                if (function_exists('fbks_can_use_media_metadata') && fbks_can_use_media_metadata()) {
+                    $shared_data['mediaMetadata'] = function_exists('fbks_get_media_metadata_settings')
+                        ? fbks_get_media_metadata_settings()
+                        : array();
+                    $shared_data['proofingFlagPalettes'] = function_exists('fbks_get_media_metadata_palette_presets')
+                        ? fbks_get_media_metadata_palette_presets()
+                        : array();
+                    if (isset($shared_data['proofingFlagPalettes']['custom']) && 'custom' === ($shared_data['mediaMetadata']['palettePreset'] ?? '')) {
+                        $shared_data['proofingFlagPalettes']['custom']['items'] = $shared_data['mediaMetadata']['palette'];
+                    }
+                }
+
+                return $shared_data;
             }
 
             function fbks_enqueue_shared_js_data()
@@ -184,7 +202,7 @@ if (function_exists('fbks_fs')) {
                         file_exists($page_settings_path) ? filemtime($page_settings_path) : FBKS_VERSION,
                         true
                     );
-                    wp_set_script_translations('folioblocks-page-media-settings', 'folioblocks');
+                    fbks_register_script_handle_translations('folioblocks-page-media-settings');
                 }
             });
             add_action('wp_enqueue_scripts', 'fbks_enqueue_shared_js_data');
@@ -214,17 +232,18 @@ if (function_exists('fbks_fs')) {
     // Register all FolioBlocks blocks.
     function fbks_block_init()
     {
+        load_plugin_textdomain('folioblocks', false, dirname(plugin_basename(__FILE__)) . '/languages');
         fbks_register_i18n_loader_script();
 
         $block_directories = array(
             __DIR__ . '/build/background-video-block',
-            __DIR__ . '/build/pb-before-after-block',
+            __DIR__ . '/build/before-after-block',
             __DIR__ . '/build/carousel-gallery-block',
             __DIR__ . '/build/filmstrip-gallery-block',
             __DIR__ . '/build/grid-gallery-block',
-            __DIR__ . '/build/pb-image-block',
+            __DIR__ . '/build/image-block',
             __DIR__ . '/build/justified-gallery-block',
-            __DIR__ . '/build/pb-loupe-block',
+            __DIR__ . '/build/loupe-block',
             __DIR__ . '/build/masonry-gallery-block',
         );
 
@@ -233,11 +252,11 @@ if (function_exists('fbks_fs')) {
             if (fbks_fs()->is_plan('business') || fbks_fs()->is_plan('agency')) {
                 $block_directories[] = __DIR__ . '/build/proofing-gallery-block';
             }
-            $block_directories[] = __DIR__ . '/build/pb-image-row';
-            $block_directories[] = __DIR__ . '/build/pb-image-stack';
+            $block_directories[] = __DIR__ . '/build/image-row';
+            $block_directories[] = __DIR__ . '/build/image-stack';
         }
 
-        $block_directories[] = __DIR__ . '/build/pb-video-block';
+        $block_directories[] = __DIR__ . '/build/video-block';
         $block_directories[] = __DIR__ . '/build/video-gallery-block';
 
         foreach ($block_directories as $block_directory) {
@@ -486,16 +505,6 @@ if (function_exists('fbks_fs')) {
             'folioblocks-settings',         // SAME slug as main page
             'fbks_render_settings_page'
         );
-        if (fbks_fs()->can_use_premium_code__premium_only()) {
-            add_submenu_page(
-                'folioblocks-settings',
-                __('Global Settings', 'folioblocks'),
-                __('Global Settings', 'folioblocks'),
-                'manage_options',
-                'folioblocks-global-settings',
-                'fbks_render_global_settings_page'
-            );
-        }
         if (fbks_fs()->can_use_premium_code__premium_only() && (fbks_fs()->is_plan('business') || fbks_fs()->is_plan('agency'))) {
             add_submenu_page(
                 'folioblocks-settings',
@@ -504,6 +513,16 @@ if (function_exists('fbks_fs')) {
                 'manage_options',
                 'folioblocks-proofing-sessions',
                 'fbks_render_proofing_sessions_page'
+            );
+        }
+        if (fbks_fs()->can_use_premium_code__premium_only()) {
+            add_submenu_page(
+                'folioblocks-settings',
+                __('Settings', 'folioblocks'),
+                __('Settings', 'folioblocks'),
+                'manage_options',
+                'folioblocks-global-settings',
+                'fbks_render_global_settings_page'
             );
         }
         if (! fbks_fs()->can_use_premium_code__premium_only()) {
@@ -564,8 +583,56 @@ if (function_exists('fbks_fs')) {
             return;
         }
 
-        if ('folioblocks_page_folioblocks-global-settings' === $hook) {
+        if (fbks_fs()->can_use_premium_code__premium_only() && 'folioblocks_page_folioblocks-global-settings' === $hook) {
             wp_enqueue_media();
+			$media_metadata_scan_state = function_exists('fbks_get_media_metadata_scan_state')
+				? fbks_get_media_metadata_scan_state(get_current_user_id())
+				: array('status' => 'idle');
+			$media_metadata_last_scanned = function_exists('fbks_get_media_metadata_last_scanned_label')
+				? fbks_get_media_metadata_last_scanned_label($media_metadata_scan_state)
+				: '';
+			if (isset($media_metadata_scan_state['status']) && 'complete' === $media_metadata_scan_state['status']) {
+				$media_metadata_scan_state['status'] = 'idle';
+			}
+			$media_metadata_scan_state = function_exists('fbks_prepare_media_metadata_scan_response')
+				? fbks_prepare_media_metadata_scan_response($media_metadata_scan_state)
+				: $media_metadata_scan_state;
+			$media_metadata_scan_state['lastScanned'] = $media_metadata_last_scanned;
+
+            wp_enqueue_style('wp-components');
+            $global_settings_script_path = plugin_dir_path(__FILE__) . 'includes/pro/js/global-settings.js';
+            wp_enqueue_script(
+                'folioblocks-global-settings-js',
+                plugin_dir_url(__FILE__) . 'includes/pro/js/global-settings.js',
+                array('wp-element', 'wp-components'),
+                file_exists($global_settings_script_path) ? filemtime($global_settings_script_path) : FBKS_VERSION,
+                true
+            );
+            wp_add_inline_script(
+                'folioblocks-global-settings-js',
+                'window.folioBlocksGlobalSettingsAutosave = ' . wp_json_encode(array(
+                    'hasWooCommerce' => class_exists('WooCommerce'),
+                    'ajaxUrl'             => admin_url('admin-ajax.php'),
+                    'nonce'               => wp_create_nonce(fbks_get_admin_nonce_action('global-settings')),
+                    'openPanelsStorageKey' => 'folioblocks_global_settings_open_panels_' . get_current_blog_id() . '_' . get_current_user_id(),
+                    'savingText'          => __('Saving…', 'folioblocks'),
+                    'savedText'           => __('Saved', 'folioblocks'),
+                    'errorText'           => __('Could not save. Please try again.', 'folioblocks'),
+                    'savingWatermarkText' => __('Saving watermark…', 'folioblocks'),
+                    'watermarkSavedText'  => __('Watermark saved.', 'folioblocks'),
+                    'deleteConfirmText'   => __('Delete this watermark? This change will be saved immediately.', 'folioblocks'),
+					'scanExistingText'   => __('Scan Existing Media', 'folioblocks'),
+					'resumeScanText'     => __('Resume Scan', 'folioblocks'),
+					'scanAgainText'      => __('Scan Again', 'folioblocks'),
+					'scanningText'       => __('Scanning…', 'folioblocks'),
+					'scanErrorText'      => __('The Media Library scan could not continue. Please try again.', 'folioblocks'),
+					'mediaMetadataScanState' => $media_metadata_scan_state,
+					'mediaMetadataPalettes' => function_exists('fbks_can_use_media_metadata') && fbks_can_use_media_metadata() && function_exists('fbks_get_media_metadata_palette_presets')
+						? fbks_get_media_metadata_palette_presets()
+						: array(),
+                )) . ';',
+                'before'
+            );
         }
 
         $style_path = plugin_dir_path(__FILE__) . 'includes/admin/settings-page.css';
@@ -611,9 +678,16 @@ if (function_exists('fbks_fs')) {
 }
 
 if (fbks_fs()->can_use_premium_code__premium_only()) {
+    require_once plugin_dir_path(__FILE__) . 'includes/pro/php/icon-registration.php';
     require_once plugin_dir_path(__FILE__) . 'includes/pro/php/filter-helpers.php';
+    require_once plugin_dir_path(__FILE__) . 'includes/pro/php/gallery-randomization.php';
     require_once plugin_dir_path(__FILE__) . 'includes/pro/php/css-values.php';
     require_once plugin_dir_path(__FILE__) . 'includes/pro/php/exif-metadata.php';
+    require_once plugin_dir_path(__FILE__) . 'includes/pro/php/media-metadata.php';
+    require_once plugin_dir_path(__FILE__) . 'includes/pro/php/block-defaults.php';
+    if (is_admin()) {
+        require_once plugin_dir_path(__FILE__) . 'includes/pro/admin/media-metadata.php';
+    }
     require_once plugin_dir_path(__FILE__) . 'includes/pro/php/social-sharing.php';
     require_once plugin_dir_path(__FILE__) . 'includes/pro/php/proofing-gallery.php';
 

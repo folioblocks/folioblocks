@@ -12,17 +12,25 @@ import {
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components';
-import { registerImageClickActionPremiumControls } from '../pb-helpers/imageClickActionPremiumControls';
-import { registerImageClickStylePremiumControls } from '../pb-helpers/imageClickStylePremiumControls';
-import { registerImageHoverActionPremiumControls } from '../pb-helpers/imageHoverActionPremiumControls';
-import { registerListViewThumbnailEnhancements } from '../pb-helpers/listViewThumbnailEnhancements';
-import { enableGalleryTransforms } from '../pb-helpers/galleryTransforms';
-import { registerWatermarkOverlayControls } from '../pb-helpers/watermarkOverlayControls';
+import { registerImageClickActionPremiumControls } from '../fbks-helpers/imageClickActionPremiumControls';
+import { registerImageClickStylePremiumControls } from '../fbks-helpers/imageClickStylePremiumControls';
+import { registerImageHoverActionPremiumControls } from '../fbks-helpers/imageHoverActionPremiumControls';
+import { registerListViewThumbnailEnhancements } from '../fbks-helpers/listViewThumbnailEnhancements';
+import { enableGalleryTransforms } from '../fbks-helpers/galleryTransforms';
+import { registerWatermarkOverlayControls } from '../fbks-helpers/watermarkOverlayControls';
 import {
 	registerDisableRightClickPremiumControl,
 	registerLazyLoadPremiumControl,
 	registerRandomizeOrderPremiumControl,
-} from '../pb-helpers/simplePremiumControls';
+} from '../fbks-helpers/simplePremiumControls';
+
+import { OverlaySocialContent } from '../fbks-helpers/socialSharingControls';
+
+addFilter(
+	'folioBlocks.filmstripGallery.socialOverlayPreview',
+	'folioblocks/filmstrip-social-overlay',
+	() => <OverlaySocialContent />
+);
 
 enableGalleryTransforms( 'folioblocks/filmstrip-gallery-block' );
 

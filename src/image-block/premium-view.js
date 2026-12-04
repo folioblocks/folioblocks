@@ -1,0 +1,410 @@
+/**
+ * PB Image Block
+ * Premium View JS
+ */
+import { getElement, store } from '@wordpress/interactivity';
+import { createFrontendScope } from '../fbks-helpers/frontendScope';
+
+const initializeRuntime = () => {
+	const scope = createFrontendScope();
+	const getFullscreenElement = () =>
+		document.fullscreenElement || document.webkitFullscreenElement;
+	const fullscreenIcon =
+		'<svg class="lightbox-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9V5h4v1.5H6.5V9H5zm10-2.5V5h4v4h-1.5V6.5H15zM6.5 15v2.5H9V19H5v-4h1.5zm11 0H19v4h-4v-1.5h2.5z"/></svg>';
+	const exitFullscreenIcon =
+		'<svg class="lightbox-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v4H5V7.5h2.5V5H9zm6 0h1.5v2.5H19V9h-4V5zM5 15h4v4H7.5v-2.5H5V15zm10 0h4v1.5h-2.5V19H15v-4z"/></svg>';
+
+	const requestLightboxGeometrySync = ( wrapper, frames = 6 ) => {
+		wrapper?.dispatchEvent(
+			new CustomEvent( 'pbImageLightboxSync', {
+				detail: { frames },
+			} )
+		);
+	};
+
+	const syncLightboxFullscreenButton = () => {
+		const wrapper = document.querySelector( '.pb-image-lightbox' );
+		const button = wrapper?.querySelector( '.lightbox-fullscreen' );
+		if ( ! button ) {
+			return;
+		}
+
+		const isFullscreen = getFullscreenElement() === wrapper;
+		button.innerHTML = isFullscreen ? exitFullscreenIcon : fullscreenIcon;
+		button.setAttribute(
+			'aria-label',
+			isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'
+		);
+		button.setAttribute( 'aria-pressed', isFullscreen ? 'true' : 'false' );
+		requestLightboxGeometrySync( wrapper, 8 );
+	};
+
+	const exitLightboxFullscreen = ( wrapper ) => {
+		if ( getFullscreenElement() !== wrapper ) {
+			return;
+		}
+
+		if ( document.exitFullscreen ) {
+			const exitPromise = document.exitFullscreen();
+			if ( exitPromise?.catch ) {
+				exitPromise.catch( () => {} );
+			}
+		} else if ( document.webkitExitFullscreen ) {
+			document.webkitExitFullscreen();
+		}
+	};
+
+	const toggleLightboxFullscreen = ( wrapper ) => {
+		if ( getFullscreenElement() === wrapper ) {
+			requestLightboxGeometrySync( wrapper, 8 );
+			exitLightboxFullscreen( wrapper );
+			return;
+		}
+
+		requestLightboxGeometrySync( wrapper, 8 );
+		if ( wrapper.requestFullscreen ) {
+			const requestPromise = wrapper.requestFullscreen();
+			if ( requestPromise?.then ) {
+				requestPromise.then( () =>
+					requestLightboxGeometrySync( wrapper, 10 )
+				);
+			}
+			if ( requestPromise?.catch ) {
+				requestPromise.catch( () => {} );
+			}
+		} else if ( wrapper.webkitRequestFullscreen ) {
+			wrapper.webkitRequestFullscreen();
+			requestLightboxGeometrySync( wrapper, 10 );
+		}
+	};
+
+	scope.listen( document, 'pbImageLightboxRendered', ( event ) => {
+		const { wrapper } = event.detail || {};
+		if (
+			! wrapper ||
+			( ! wrapper.requestFullscreen && ! wrapper.webkitRequestFullscreen )
+		) {
+			return;
+		}
+		if ( wrapper.querySelector( '.lightbox-fullscreen' ) ) {
+			syncLightboxFullscreenButton();
+			return;
+		}
+
+		const button = document.createElement( 'button' );
+		button.className = 'lightbox-fullscreen';
+		button.type = 'button';
+		button.setAttribute( 'aria-keyshortcuts', 'F' );
+		button.addEventListener( 'click', () =>
+			toggleLightboxFullscreen( wrapper )
+		);
+		wrapper.appendChild( button );
+		syncLightboxFullscreenButton();
+	} );
+
+	scope.listen( document, 'keydown', ( event ) => {
+		if (
+			event.key.toLowerCase() !== 'f' ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.altKey ||
+			event.target?.closest?.(
+				'input, textarea, select, [contenteditable="true"], [role="textbox"]'
+			)
+		) {
+			return;
+		}
+
+		const wrapper = document.querySelector( '.pb-image-lightbox' );
+		const fullscreenButton = wrapper?.querySelector(
+			'.lightbox-fullscreen'
+		);
+		if ( ! fullscreenButton ) {
+			return;
+		}
+
+		event.preventDefault();
+		fullscreenButton.click();
+	} );
+
+	scope.listen( document, 'pbImageLightboxClosing', ( event ) => {
+		exitLightboxFullscreen( event.detail?.wrapper );
+	} );
+	scope.listen( document, 'fullscreenchange', syncLightboxFullscreenButton );
+	scope.listen(
+		document,
+		'webkitfullscreenchange',
+		syncLightboxFullscreenButton
+	);
+
+	// Delegation covers download buttons inserted by client navigation.
+	scope.listen(
+		document,
+		'click',
+		( event ) => {
+			const button = event.target.closest( '.pb-image-block-download' );
+			if ( ! button ) {
+				return;
+			}
+			event.preventDefault();
+			event.stopPropagation();
+			const fileUrl = button.getAttribute( 'data-full-src' );
+			if ( ! fileUrl ) {
+				return;
+			}
+			const link = document.createElement( 'a' );
+			link.href = fileUrl;
+			link.download = fileUrl.split( '/' ).pop();
+			link.click();
+		},
+		{ capture: true }
+	);
+
+	// WooCommerce Icon Logic (Add to Cart / View Product)
+	scope.listen(
+		document,
+		'click',
+		( e ) => {
+			const cartBtn = e.target.closest(
+				'.pb-add-to-cart-icon, .pb-add-to-cart-thumbnail'
+			);
+			if ( ! cartBtn ) {
+				return;
+			}
+
+			// Prevent any parent handlers (lightbox, figure click, etc.)
+			e.preventDefault();
+			e.stopPropagation();
+
+			const action = cartBtn.dataset.wooAction || 'add_to_cart';
+			const productId = cartBtn.dataset.productId;
+			const productUrl = cartBtn.dataset.productUrl;
+
+			// If the user chose "Open Product Page", navigate to the product URL.
+			if ( action === 'product' ) {
+				if ( productUrl ) {
+					window.location.href = productUrl;
+				}
+				return;
+			}
+
+			// Default: Add to cart.
+			if ( ! productId ) {
+				return;
+			}
+
+			// Try AJAX add-to-cart first for a smoother UX (no page reload).
+			// If anything fails (endpoint missing, network error, non-simple product, etc.), fall back to redirect.
+
+			const fallbackRedirect = () => {
+				try {
+					const url = new URL( window.location.href );
+					url.searchParams.set( 'add-to-cart', String( productId ) );
+					window.location.href = url.toString();
+				} catch {
+					const sep = window.location.href.includes( '?' )
+						? '&'
+						: '?';
+					window.location.href = `${
+						window.location.href
+					}${ sep }add-to-cart=${ encodeURIComponent(
+						String( productId )
+					) }`;
+				}
+			};
+
+			const getAjaxUrl = () => {
+				// WooCommerce usually localizes this on pages where add-to-cart scripts run.
+				if ( window.wc_add_to_cart_params?.wc_ajax_url ) {
+					return window.wc_add_to_cart_params.wc_ajax_url
+						.toString()
+						.replace( '%%endpoint%%', 'add_to_cart' );
+				}
+
+				// Fallback: wc-ajax endpoint at site root.
+				// This works on most Woo setups when pretty permalinks are enabled.
+				return `${ window.location.origin }/?wc-ajax=add_to_cart`;
+			};
+
+			const ajaxUrl = getAjaxUrl();
+
+			const removeInjectedViewCartLinks = () => {
+				const wrapper = cartBtn.closest(
+					'.pb-image-block, .pb-image-block-wrapper'
+				);
+				if ( ! wrapper ) {
+					return;
+				}
+				wrapper
+					.querySelectorAll( '.added_to_cart, .wc-forward' )
+					.forEach( ( link ) => link.remove() );
+			};
+
+			const refreshCartViews = ( data = {} ) => {
+				if ( window.jQuery ) {
+					const $body = window.jQuery( document.body );
+
+					// Do not pass the FolioBlocks icon/thumbnail as the button arg:
+					// Woo adds a View Cart link after any button it receives.
+					$body.trigger( 'added_to_cart', [
+						data?.fragments || {},
+						data?.cart_hash || '',
+					] );
+					$body.trigger( 'wc_fragment_refresh' );
+				} else {
+					document.body.dispatchEvent(
+						new CustomEvent( 'added_to_cart', {
+							bubbles: true,
+							detail: {
+								fragments: data?.fragments || {},
+								cart_hash: data?.cart_hash || '',
+							},
+						} )
+					);
+				}
+
+				document.body.dispatchEvent(
+					new CustomEvent( 'wc-blocks_added_to_cart', {
+						bubbles: true,
+						detail: {
+							preserveCartData: false,
+						},
+					} )
+				);
+
+				scope.timeout( removeInjectedViewCartLinks, 0 );
+				scope.timeout( removeInjectedViewCartLinks, 250 );
+			};
+
+			const body = new URLSearchParams();
+			body.set( 'product_id', String( productId ) );
+			body.set( 'quantity', '1' );
+
+			cartBtn.classList.add( 'is-loading' );
+			cartBtn.setAttribute( 'aria-busy', 'true' );
+
+			if ( window.jQuery ) {
+				window
+					.jQuery( document.body )
+					.trigger( 'adding_to_cart', [
+						window.jQuery( cartBtn ),
+						{ product_id: productId, quantity: 1 },
+					] );
+			}
+
+			fetch( ajaxUrl, {
+				method: 'POST',
+				headers: {
+					'Content-Type':
+						'application/x-www-form-urlencoded; charset=UTF-8',
+				},
+				body: body.toString(),
+				credentials: 'same-origin',
+				signal: scope.signal,
+			} )
+				.then( async ( res ) => {
+					if ( ! res.ok ) {
+						throw new Error( `Woo AJAX failed (${ res.status })` );
+					}
+					return res.json();
+				} )
+				.then( ( data ) => {
+					if ( scope.signal.aborted || ! cartBtn.isConnected ) {
+						return;
+					}
+					// Woo returns an error + product_url for things like variable products.
+					if ( data?.error ) {
+						if ( data?.product_url ) {
+							window.location.href = data.product_url;
+							return;
+						}
+						fallbackRedirect();
+						return;
+					}
+
+					// Update cart fragments if provided (mini-cart, cart count, etc.).
+					if (
+						data?.fragments &&
+						typeof data.fragments === 'object'
+					) {
+						Object.keys( data.fragments ).forEach( ( selector ) => {
+							const html = data.fragments[ selector ];
+							if ( ! html ) {
+								return;
+							}
+							const el = document.querySelector( selector );
+							if ( ! el ) {
+								return;
+							}
+
+							// Woo's fragments are full HTML strings for the selector.
+							// Replace the element with the returned fragment.
+							try {
+								el.outerHTML = html;
+							} catch {
+								// Ignore fragment update failures.
+							}
+						} );
+					}
+
+					refreshCartViews( data );
+
+					cartBtn.classList.remove( 'is-loading' );
+					cartBtn.classList.add( 'is-added' );
+					cartBtn.removeAttribute( 'aria-busy' );
+				} )
+				.catch( () => {
+					if ( scope.signal.aborted || ! cartBtn.isConnected ) {
+						return;
+					}
+					cartBtn.classList.remove( 'is-loading' );
+					cartBtn.removeAttribute( 'aria-busy' );
+					// If AJAX doesn't work in this environment, fall back to the reliable redirect.
+					fallbackRedirect();
+				} );
+		},
+		{ capture: true }
+	);
+	return scope;
+};
+
+const roots = new Set();
+let runtime;
+store( 'folioblocks/image', {
+	callbacks: {
+		premium() {
+			const { ref } = getElement();
+			const root = ref.closest( '.wp-block-folioblocks-pb-image-block' );
+			roots.add( root );
+			runtime ||= initializeRuntime();
+			const controller = new AbortController();
+			const { signal } = controller;
+			if ( root.getAttribute( 'data-disable-right-click' ) === 'true' ) {
+				document.addEventListener(
+					'contextmenu',
+					( event ) => event.preventDefault(),
+					{ signal }
+				);
+			}
+			if ( root.getAttribute( 'data-disable-drag-to-save' ) === 'true' ) {
+				root.addEventListener(
+					'dragstart',
+					( event ) => {
+						if ( event.target.closest( 'img, video' ) ) {
+							event.preventDefault();
+						}
+					},
+					{ capture: true, signal }
+				);
+			}
+			return () => {
+				controller.abort();
+				roots.delete( root );
+				if ( ! roots.size ) {
+					runtime.dispose();
+					runtime = undefined;
+				}
+			};
+		},
+	},
+} );

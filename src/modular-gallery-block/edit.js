@@ -1,3 +1,5 @@
+import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
+import blockMetadata from './block.json';
 /**
  * Modular Gallery Block
  * Edit JS
@@ -23,15 +25,16 @@ import {
 import { createBlock } from "@wordpress/blocks";
 import { row } from "@wordpress/icons";
 import { applyFilters } from "@wordpress/hooks";
-import { IconModularGallery } from "../pb-helpers/icons";
-import { getExifAttributesFromMedia } from "../pb-helpers/exifMetadata";
-import { getImageSizeOptions } from "../pb-helpers/imageSizeOptions";
-import { imageProFeatureNotice } from "../pb-helpers/imageProFeatureNotices";
-import ResponsiveRangeControl from "../pb-helpers/ResponsiveRangeControl";
+import { IconModularGallery } from "../fbks-helpers/icons";
+import { getExifAttributesFromMedia } from "../fbks-helpers/exifMetadata";
+import { getImageSizeOptions } from "../fbks-helpers/imageSizeOptions";
+import { imageProFeatureNotice } from "../fbks-helpers/imageProFeatureNotices";
+import ResponsiveRangeControl from "../fbks-helpers/ResponsiveRangeControl";
+import ResponsiveRangeInspector, { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
 import {
 	getGalleryGapForWidth,
 	resolveGalleryGaps,
-} from "../pb-helpers/galleryGap";
+} from "../fbks-helpers/galleryGap";
 
 import "./editor.scss";
 
@@ -61,7 +64,9 @@ const getImageClickAction = ({
 
 const getImageClickAttributes = (value) => {
 	switch (value) {
-		case "lightbox":
+		case 'video_lightbox':
+            return { imageClickAction: 'video_lightbox', imageClickTarget: 'icon', linkIconDisplay: 'hover', lightbox: true, enableLightbox: true, lightboxZoom: false, enableDownload: false, enableWooCommerce: false };
+        case "lightbox":
 			return {
 				imageClickAction: "lightbox",
 				lightbox: true,
@@ -340,6 +345,7 @@ const applyStackLayout = (stackWrapper, layout, gap) => {
 
 export default function Edit(props) {
 	const { clientId, attributes, setAttributes } = props;
+    useGlobalBlockDefaults(clientId, blockMetadata.name, attributes, setAttributes, blockMetadata.attributes);
 	const { noGap, lightbox, lightboxCaption, preview } = attributes;
 	const responsiveGaps = resolveGalleryGaps(attributes);
 
@@ -919,6 +925,22 @@ export default function Edit(props) {
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
+			<ResponsiveLayoutInspector clientId={ clientId }>
+				<ResponsiveRangeInspector
+					clientId={ clientId }
+					label={__("Gap Between Items", "folioblocks")}
+					desktopKey="gap"
+					tabletKey="tabletGap"
+					mobileKey="mobileGap"
+					attributes={responsiveGaps}
+					setAttributes={(newValues) =>
+						setAttributes({ ...newValues, noGap: false })
+					}
+					min={0}
+					max={50}
+					help={__("Set the space between gallery images.", "folioblocks")}
+				/>
+			</ResponsiveLayoutInspector>
 			<InspectorControls>
 				<PanelBody
 					title={__("General Gallery Settings", "folioblocks")}
