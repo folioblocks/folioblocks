@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-11-17T08:33:10.723Z",
+  "translation-revision-date": "2026-11-23T14:32:10.127Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -212,6 +212,9 @@
       ],
       "Background & Border": [
         "Fondo y borde"
+      ],
+      "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.": [
+        "El bloque Vídeo de fondo se ha retirado en FolioBlocks 1.6.0 y se eliminará por completo en la versión 1.7.0. Los bloques existentes siguen funcionando en la versión 1.6.0. Reconstruye esta sección con el bloque Fondo de WordPress antes de actualizar a la versión 1.7.0 y, después, elimina el bloque Vídeo de fondo."
       ],
       "Background Video Overlay Styles": [
         "Estilos de superposición del vídeo de fondo"

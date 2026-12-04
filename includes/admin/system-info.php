@@ -68,6 +68,7 @@ function fbks_get_settings_system_info_lines() {
         $saved = get_option('fbks_block_defaults', []);
         $saved = is_array($saved) ? $saved : [];
         foreach (fbks_get_block_defaults_schema() as $key => $schema) {
+            if ('background_video' === $key) { continue; }
             if ('proofing' === $key && !$proofing_available) { $lines[] = $schema['title'] . ': Unavailable on current plan'; continue; }
             $changes = fbks_get_block_default_changes($key, $saved[$key] ?? []);
             $lines[] = $schema['title'] . ': ' . ($changes ? 'Customized' : 'Plugin defaults');
@@ -209,7 +210,8 @@ if ( ! function_exists( 'fbks_render_system_info_page' ) ) {
 			$registry = WP_Block_Type_Registry::get_instance();
 			if ( $registry && method_exists( $registry, 'get_all_registered' ) ) {
 				foreach ( $registry->get_all_registered() as $block_name => $block_type ) {
-					if ( strpos( $block_name, 'folioblocks/' ) !== 0 ) {
+					// Background Video remains registered only for existing content.
+					if ( strpos( $block_name, 'folioblocks/' ) !== 0 || 'folioblocks/background-video-block' === $block_name ) {
 						continue;
 					}
 

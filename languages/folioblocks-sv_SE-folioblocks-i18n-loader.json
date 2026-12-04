@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-11-17T08:33:10.288Z",
+  "translation-revision-date": "2026-11-23T14:32:09.724Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -212,6 +212,9 @@
       ],
       "Background & Border": [
         "Bakgrund och ram"
+      ],
+      "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.": [
+        "Blocket Bakgrundsvideo har tagits ur bruk i FolioBlocks 1.6.0 och kommer att tas bort helt i 1.7.0. Befintliga block fortsätter att fungera i 1.6.0. Bygg om det här avsnittet med WordPress-blocket Omslag innan du uppgraderar till 1.7.0 och ta sedan bort blocket Bakgrundsvideo."
       ],
       "Background Video Overlay Styles": [
         "Överläggsstilar för bakgrundsvideo"

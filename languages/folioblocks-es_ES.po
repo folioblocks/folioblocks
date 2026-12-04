@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FolioBlocks 1.6.0-beta.5\n"
+"Project-Id-Version: FolioBlocks 1.6.0-beta.6\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-11-17 13:56:02+0000\n"
-"PO-Revision-Date: 2026-11-17 13:56:02+0000\n"
+"POT-Creation-Date: 2026-11-23 14:32:10+0000\n"
+"PO-Revision-Date: 2026-11-23 14:32:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es_ES\n"
@@ -22,11 +22,11 @@ msgstr ". Nota: algunos vídeos pueden no funcionar debido a los ajustes de priv
 msgid "(disabled)"
 msgstr "(desactivado)"
 
-#: includes/admin/settings-page.php:711
+#: includes/admin/settings-page.php:697
 msgid "* Modular Gallery Block available in Pro, Business, or Agency plans. Proofing Gallery Block available in Business & Agency plans."
 msgstr "* Bloque de galeria modular disponible en los planes Pro, Business o Agency. Bloque de galeria de revision disponible en los planes Business y Agency."
 
-#: includes/admin/settings-page.php:713
+#: includes/admin/settings-page.php:699
 msgid "* Proofing Gallery Block available in Business & Agency plans."
 msgstr "* Bloque de galeria de revision disponible en los planes Business y Agency."
 
@@ -69,7 +69,7 @@ msgstr "%s (actual)"
 msgid "%s Columns"
 msgstr "%s columnas"
 
-#: includes/pro/php/block-defaults.php:742
+#: includes/pro/php/block-defaults.php:744
 #, php-format
 msgid "%s opacity"
 msgstr "Opacidad %s"
@@ -155,7 +155,7 @@ msgstr "Añade un control a nivel de página que disuada de copiar los medios mo
 msgid "Add a visitor-facing filter bar."
 msgstr "Agregue una barra de filtros orientada a los visitantes."
 
-#: src/background-video-block/edit.js:953
+#: src/background-video-block/edit.js:959
 msgid "Add Background Video"
 msgstr "Añadir vídeo de fondo"
 
@@ -243,7 +243,7 @@ msgstr "Añadir vídeos"
 msgid "Add Watermark"
 msgstr "Añadir marca de agua"
 
-#: includes/admin/free-pro.php:288 includes/admin/free-pro.php:311 includes/admin/settings-page.php:743
+#: includes/admin/free-pro.php:273 includes/admin/free-pro.php:296 includes/admin/settings-page.php:729
 msgid "Additional video providers: Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia"
 msgstr "Proveedores de vídeo adicionales: Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress y Wistia"
 
@@ -285,14 +285,6 @@ msgstr "Ajusta el punto focal vertical por dispositivo."
 msgid "Adjust vertical focal points per device."
 msgstr "Ajuste los puntos focales verticales por dispositivo."
 
-#: includes/admin/free-pro.php:15
-msgid "Adjustable video position (X / Y)"
-msgstr "Posicion de video ajustable (X / Y)"
-
-#: includes/admin/free-pro.php:16
-msgid "Adjustable video position (X / Y) for Tablet & Mobile"
-msgstr "Posicion de video ajustable (X / Y) para tableta y movil"
-
 #: includes/pro/admin/global-settings.php:1160
 msgid "Administrators always retain access. Attachment permissions are checked in addition to the selected role."
 msgstr "Los administradores siempre conservan el acceso. Se comprueban los permisos de los adjuntos además del rol seleccionado."
@@ -305,7 +297,7 @@ msgstr "Avanzado"
 msgid "Advanced Click Actions"
 msgstr "Acciones de clic avanzadas"
 
-#: includes/admin/free-pro.php:268
+#: includes/admin/free-pro.php:253
 msgid "Advanced Color Flags: Choose a color palette for each gallery, with retained colors and labels"
 msgstr "Indicadores de color avanzados: elige una paleta para cada galería, con colores y etiquetas conservados"
 
@@ -313,19 +305,19 @@ msgstr "Indicadores de color avanzados: elige una paleta para cada galería, con
 msgid "Advanced Comparison Controls"
 msgstr "Controles de comparación avanzados"
 
-#: includes/admin/settings-page.php:729
+#: includes/admin/settings-page.php:715
 msgid "Advanced gallery layouts and playback: carousel autoplay/loop controls and filmstrip fullscreen/autoplay"
 msgstr "Diseños de galería y reproducción avanzados: reproducción automática y bucle del carrusel, y pantalla completa y reproducción automática de la tira de imágenes"
 
-#: includes/admin/settings-page.php:732
+#: includes/admin/settings-page.php:718
 msgid "Advanced image and video click actions: lightbox, downloads, WooCommerce products, media files, custom URLs, and pages/posts"
 msgstr "Acciones avanzadas al hacer clic en imágenes y vídeos: caja de luz, descargas, productos de WooCommerce, archivos multimedia, URL personalizadas y páginas/entradas"
 
-#: includes/admin/settings-page.php:733
+#: includes/admin/settings-page.php:719
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr "Controles avanzados de la caja de luz: temas claro/oscuro, pantalla completa, contador de imágenes, zoom, leyendas, EXIF, información de productos y compartir en redes sociales"
 
-#: includes/admin/settings-page.php:740
+#: includes/admin/settings-page.php:726
 msgid "Advanced styling: borders, rounded corners, drop shadows, icon colors, overlay colors, typography, and control styling"
 msgstr "Estilos avanzados: bordes, esquinas redondeadas, sombras, colores de iconos y superposiciones, tipografía y estilos de controles"
 
@@ -337,11 +329,11 @@ msgstr "Después"
 msgid "After Image"
 msgstr "Imagen después"
 
-#: includes/admin/free-pro.php:398
+#: includes/admin/free-pro.php:383
 msgid "Agency"
 msgstr "Agency"
 
-#: includes/admin/free-pro.php:273
+#: includes/admin/free-pro.php:258
 msgid "Alignment & Style Controls for Save & Continue and Submit buttons"
 msgstr "Controles de alineación y estilo de los botones Guardar y continuar y Enviar"
 
@@ -441,7 +433,7 @@ msgstr "Avanza automáticamente a la siguiente imagen del carrusel."
 msgid "Automatically advance to the next image in the gallery."
 msgstr "Avanza automáticamente a la siguiente imagen de la galería."
 
-#: src/background-video-block/edit.js:789
+#: src/background-video-block/edit.js:795
 msgid "Automatically loop the video for continous play."
 msgstr "Repite el vídeo automáticamente para una reproducción continua."
 
@@ -453,7 +445,7 @@ msgstr "Repite el vídeo automáticamente para una reproducción continua."
 msgid "Automatically shuffle gallery images."
 msgstr "Mezcla automáticamente las imágenes de la galería."
 
-#: includes/admin/free-pro.php:49
+#: includes/admin/free-pro.php:34
 msgid "Autoplay Carousel"
 msgstr "Reproduccion automatica del carrusel"
 
@@ -461,7 +453,7 @@ msgstr "Reproduccion automatica del carrusel"
 msgid "Autoplay Direction"
 msgstr "Dirección de reproducción automática"
 
-#: includes/admin/free-pro.php:78
+#: includes/admin/free-pro.php:63
 msgid "Autoplay Gallery"
 msgstr "Reproduccion automatica de la galeria"
 
@@ -469,7 +461,7 @@ msgstr "Reproduccion automatica de la galeria"
 msgid "Autoplay Speed (seconds)"
 msgstr "Velocidad de reproducción automática (segundos)"
 
-#: includes/admin/settings-page.php:486
+#: includes/admin/settings-page.php:485
 msgid "Available Blocks:"
 msgstr "Bloques disponibles:"
 
@@ -489,11 +481,15 @@ msgstr "Fondo"
 msgid "Background & Border"
 msgstr "Fondo y borde"
 
-#: includes/admin/free-pro.php:11 includes/admin/settings-page.php:497 includes/pro/php/block-defaults.php:26 src/background-video-block/block.json:6
+#: includes/pro/php/block-defaults.php:26 src/background-video-block/block.json:6
 msgid "Background Video Block"
 msgstr "Bloque de video de fondo"
 
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:872
+#: src/background-video-block/edit.js:603
+msgid "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block."
+msgstr "El bloque Vídeo de fondo se ha retirado en FolioBlocks 1.6.0 y se eliminará por completo en la versión 1.7.0. Los bloques existentes siguen funcionando en la versión 1.6.0. Reconstruye esta sección con el bloque Fondo de WordPress antes de actualizar a la versión 1.7.0 y, después, elimina el bloque Vídeo de fondo."
+
+#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:878
 msgid "Background Video Overlay Styles"
 msgstr "Estilos de superposición del vídeo de fondo"
 
@@ -501,7 +497,7 @@ msgstr "Estilos de superposición del vídeo de fondo"
 msgid "Before"
 msgstr "Antes"
 
-#: includes/admin/free-pro.php:26 includes/admin/settings-page.php:515 includes/pro/php/block-defaults.php:11 src/before-after-block/block.json:6 src/before-after-block/edit.js:42
+#: includes/admin/free-pro.php:11 includes/admin/settings-page.php:501 includes/pro/php/block-defaults.php:11 src/before-after-block/block.json:6 src/before-after-block/edit.js:42
 msgid "Before & After Block"
 msgstr "Bloque antes y despues"
 
@@ -513,7 +509,7 @@ msgstr "Ajustes de Before & After Block"
 msgid "Before Image"
 msgstr "Imagen antes"
 
-#: includes/admin/free-pro.php:33
+#: includes/admin/free-pro.php:18
 msgid "Before/After Label Position"
 msgstr "Posicion de la etiqueta antes/despues"
 
@@ -533,11 +529,11 @@ msgstr "Los valores predeterminados de bloques requieren un plan de pago."
 msgid "Block settings saved."
 msgstr "Ajustes del bloque guardados."
 
-#: includes/admin/free-pro.php:291
+#: includes/admin/free-pro.php:276
 msgid "Block Transforms between compatible video blocks"
 msgstr "Bloque Transforma entre bloques de video compatibles"
 
-#: includes/admin/free-pro.php:133
+#: includes/admin/free-pro.php:118
 msgid "Block Transforms: Between compatible image blocks"
 msgstr "Transformaciones de bloques: entre bloques de imagen compatibles"
 
@@ -617,7 +613,7 @@ msgstr "Abajo a la derecha"
 msgid "Brown"
 msgstr "Marrón"
 
-#: includes/admin/free-pro.php:397
+#: includes/admin/free-pro.php:382
 msgid "Business"
 msgstr "Business"
 
@@ -653,7 +649,7 @@ msgstr "Estilos de controles de Carousel"
 msgid "Carousel Gallery"
 msgstr "Galeria de carrusel"
 
-#: includes/admin/free-pro.php:42 includes/admin/settings-page.php:533 includes/pro/php/block-defaults.php:507
+#: includes/admin/free-pro.php:27 includes/admin/settings-page.php:519 includes/pro/php/block-defaults.php:507
 msgid "Carousel Gallery Block"
 msgstr "Bloque de galeria de carrusel"
 
@@ -669,7 +665,7 @@ msgstr "Altura del carrusel"
 msgid "Carousel Playback and Controls"
 msgstr "Controles y reproducción en carrusel"
 
-#: includes/admin/free-pro.php:51
+#: includes/admin/free-pro.php:36
 msgid "Carousel Playback Controls: With custom styling controls"
 msgstr "Controles de reproducción del carrusel: con estilos personalizados"
 
@@ -705,7 +701,7 @@ msgstr "Cambiar miniatura"
 msgid "Change Video"
 msgstr "Cambiar vídeo"
 
-#: includes/admin/settings-page.php:785
+#: includes/admin/settings-page.php:771
 msgid "Changelog:"
 msgstr "Registro de cambios:"
 
@@ -1007,7 +1003,7 @@ msgstr "Correo del cliente"
 msgid "Client Email Address"
 msgstr "Dirección de correo del cliente"
 
-#: includes/admin/free-pro.php:266
+#: includes/admin/free-pro.php:251
 msgid "Client Proofing Tools: Hearts, Star Ratings, Color Flags, and Image Comments"
 msgstr "Herramientas de selección para clientes: corazones, valoraciones con estrellas, indicadores de color y comentarios en imágenes"
 
@@ -1024,7 +1020,7 @@ msgstr "Valoración del cliente: %d/5"
 msgid "Client star rating"
 msgstr "Valoración con estrellas del cliente"
 
-#: includes/admin/free-pro.php:267
+#: includes/admin/free-pro.php:252
 msgid "Client Star Ratings: Optional 1–5-star ratings with saved progress and rating filters"
 msgstr "Valoraciones de clientes: de 1 a 5 estrellas opcionales, con progreso guardado y filtros por valoración"
 
@@ -1099,11 +1095,11 @@ msgstr "Comentada"
 msgid "Comments"
 msgstr "Comentarios"
 
-#: includes/admin/free-pro.php:387
+#: includes/admin/free-pro.php:372
 msgid "Compare Features"
 msgstr "Comparar funciones"
 
-#: includes/admin/free-pro.php:388
+#: includes/admin/free-pro.php:373
 msgid "Compare the features to find the best option for your website."
 msgstr "Compara las funciones para encontrar la mejor opción para tu sitio web."
 
@@ -1163,7 +1159,7 @@ msgstr "Crea una experiencia de visualización más completa y cuidada para tu v
 msgid "Create a richer, more polished viewing experience for your videos."
 msgstr "Crea una experiencia de visualización más completa y cuidada para tus vídeos."
 
-#: includes/admin/settings-page.php:475
+#: includes/admin/settings-page.php:474
 msgid "Create and customize individual blocks and galleries in the block editor, then use Settings to manage reusable defaults and site-wide FolioBlocks features. Settings inherited from Settings can still be overridden where supported on individual pages, posts, and blocks."
 msgstr "Crea y personaliza bloques y galerías en el editor de bloques y usa Ajustes para gestionar valores predeterminados reutilizables y funciones de FolioBlocks para todo el sitio. Los ajustes heredados pueden sobrescribirse en páginas, entradas y bloques cuando sea compatible."
 
@@ -1191,15 +1187,15 @@ msgstr "Paleta global actual"
 msgid "Custom"
 msgstr "Personalizado"
 
-#: includes/admin/free-pro.php:34 includes/admin/free-pro.php:192
+#: includes/admin/free-pro.php:19 includes/admin/free-pro.php:177
 msgid "Custom Border & Border Radius"
 msgstr "Borde y radio de borde personalizados"
 
-#: includes/admin/free-pro.php:300 includes/admin/free-pro.php:327
+#: includes/admin/free-pro.php:285 includes/admin/free-pro.php:312
 msgid "Custom Border & Border Radius on Video Thumbnails"
 msgstr "Borde personalizado y radio de borde en miniaturas de vídeo"
 
-#: includes/admin/free-pro.php:31
+#: includes/admin/free-pro.php:16
 msgid "Custom Drag Handle Starting Position"
 msgstr "Posicion inicial personalizada del controlador de arrastre"
 
@@ -1207,7 +1203,7 @@ msgstr "Posicion inicial personalizada del controlador de arrastre"
 msgid "Custom Height"
 msgstr "Altura personalizada"
 
-#: includes/admin/free-pro.php:295
+#: includes/admin/free-pro.php:280
 msgid "Custom hover overlays, gradient overlays, overlay entrances, and hover effects"
 msgstr "Superposiciones personalizadas y con degradado, animaciones de entrada y efectos al pasar el cursor"
 
@@ -1215,7 +1211,7 @@ msgstr "Superposiciones personalizadas y con degradado, animaciones de entrada y
 msgid "Custom image block used by the FolioBlocks gallery blocks."
 msgstr "Bloque de imagen personalizado utilizado por los bloques de galería de FolioBlocks."
 
-#: includes/admin/free-pro.php:30
+#: includes/admin/free-pro.php:15
 msgid "Custom Slider Orientation"
 msgstr "Orientacion personalizada del deslizador"
 
@@ -1271,7 +1267,7 @@ msgstr "Personaliza la lupa para adaptarla a tu imagen."
 msgid "Customize the slider handle and line color."
 msgstr "Personalice el control deslizante y el color de la línea."
 
-#: includes/pro/admin/global-settings.php:990 includes/pro/php/block-defaults.php:720
+#: includes/pro/admin/global-settings.php:990 includes/pro/php/block-defaults.php:722
 msgid "Customized"
 msgstr "Personalizado"
 
@@ -1283,7 +1279,7 @@ msgstr "Cian"
 msgid "Dark"
 msgstr "Oscuro"
 
-#: folioblocks.php:502 folioblocks.php:503 includes/admin/settings-page.php:463
+#: folioblocks.php:502 folioblocks.php:503 includes/admin/settings-page.php:462
 msgid "Dashboard"
 msgstr "Panel"
 
@@ -1331,7 +1327,7 @@ msgstr "Eliminar esta marca de agua"
 msgid "Delete this watermark? This change will be saved immediately."
 msgstr "¿Eliminar esta marca de agua? El cambio se guardará inmediatamente."
 
-#: includes/admin/settings-page.php:499 includes/admin/settings-page.php:517 includes/admin/settings-page.php:535 includes/admin/settings-page.php:554 includes/admin/settings-page.php:574 includes/admin/settings-page.php:586 includes/admin/settings-page.php:605 includes/admin/settings-page.php:617 includes/admin/settings-page.php:637 includes/admin/settings-page.php:655 includes/admin/settings-page.php:671 includes/admin/settings-page.php:682 includes/admin/settings-page.php:705
+#: includes/admin/settings-page.php:503 includes/admin/settings-page.php:521 includes/admin/settings-page.php:540 includes/admin/settings-page.php:560 includes/admin/settings-page.php:572 includes/admin/settings-page.php:591 includes/admin/settings-page.php:603 includes/admin/settings-page.php:623 includes/admin/settings-page.php:641 includes/admin/settings-page.php:657 includes/admin/settings-page.php:668 includes/admin/settings-page.php:691
 msgid "Demo"
 msgstr "Demo"
 
@@ -1367,7 +1363,7 @@ msgstr "Ordenador: altura (vh)"
 msgid "Detached from current page content"
 msgstr "Desvinculada del contenido actual de la página"
 
-#: src/background-video-block/edit.js:799
+#: src/background-video-block/edit.js:805
 msgid "Disable background video is on mobile and display poster image."
 msgstr "Desactiva el vídeo de fondo en móviles y muestra la imagen de portada."
 
@@ -1383,7 +1379,7 @@ msgstr "Desactivar arrastrar para guardar"
 msgid "Disable on mobile"
 msgstr "Desactivar en móviles"
 
-#: src/background-video-block/edit.js:796
+#: src/background-video-block/edit.js:802
 msgid "Disable on Mobile"
 msgstr "Desactivar en móvil"
 
@@ -1407,10 +1403,6 @@ msgstr "Desactivar clic derecho en la página"
 msgid "Disable Right-Click on Page/Post"
 msgstr "Desactivar clic derecho en la página/entrada"
 
-#: includes/admin/free-pro.php:18
-msgid "Disable Video on Mobile"
-msgstr "Desactivar video en movil"
-
 #: src/fbks-helpers/imageClickActionPremiumControls.js:503 src/image-block/premium.js:1230 src/video-block/premium.js:481 src/video-gallery-block/premium.js:125
 msgid "Display Add to Cart Icon"
 msgstr "Mostrar icono de añadir al carrito"
@@ -1427,7 +1419,7 @@ msgstr "Muestra etiquetas de antes y después."
 msgid "Display camera details in overlays and lightboxes."
 msgstr "Muestre los detalles de la cámara en superposiciones y cajas de luz."
 
-#: includes/admin/free-pro.php:321
+#: includes/admin/free-pro.php:306
 msgid "Display Filtering Categories in Video Overlays"
 msgstr "Mostrar categorías de filtrado en superposiciones de vídeo"
 
@@ -1535,11 +1527,11 @@ msgstr "Colores del icono de descarga"
 msgid "Download Image"
 msgstr "Descargar imagen"
 
-#: includes/admin/free-pro.php:46 includes/admin/free-pro.php:75 includes/admin/free-pro.php:105 includes/admin/free-pro.php:159 includes/admin/free-pro.php:205 includes/admin/free-pro.php:235
+#: includes/admin/free-pro.php:31 includes/admin/free-pro.php:60 includes/admin/free-pro.php:90 includes/admin/free-pro.php:144 includes/admin/free-pro.php:190 includes/admin/free-pro.php:220
 msgid "Drag & Drop Image Re-Ordering"
 msgstr "Reordenacion de imagenes con arrastrar y soltar"
 
-#: includes/admin/free-pro.php:314
+#: includes/admin/free-pro.php:299
 msgid "Drag & Drop Video Re-Ordering"
 msgstr "Reordenacion de videos con arrastrar y soltar"
 
@@ -1555,19 +1547,19 @@ msgstr "Dramático"
 msgid "Drop Shadow"
 msgstr "Sombra"
 
-#: includes/admin/free-pro.php:193
+#: includes/admin/free-pro.php:178
 msgid "Drop Shadow Effect on block"
 msgstr "Efecto de sombra en el bloque"
 
-#: includes/admin/free-pro.php:35
+#: includes/admin/free-pro.php:20
 msgid "Drop Shadow Effect on Images"
 msgstr "Efecto de sombra en las imagenes"
 
-#: includes/admin/free-pro.php:301
+#: includes/admin/free-pro.php:286
 msgid "Drop Shadow Effect on Video Thumbnails (Subtle, Soft, Elevated, & Dramatic)"
 msgstr "Efecto de sombra paralela en miniaturas de vídeos (sutil, suave, elevado y dramático)"
 
-#: includes/admin/free-pro.php:328
+#: includes/admin/free-pro.php:313
 msgid "Drop Shadow Effects on Video Thumbnails (Subtle, Soft, Elevated, & Dramatic)"
 msgstr "Efectos de sombra en miniaturas de vídeo (sutil, suave, elevada e intensa)"
 
@@ -1699,7 +1691,7 @@ msgstr "Activar Lightbox"
 msgid "Enable Lightbox Alongside Download"
 msgstr "Activar caja de luz junto con la descarga"
 
-#: includes/admin/free-pro.php:297 includes/admin/free-pro.php:323 includes/pro/php/block-defaults.php:91 src/video-block/edit.js:878 src/video-gallery-block/edit.js:561
+#: includes/admin/free-pro.php:282 includes/admin/free-pro.php:308 includes/pro/php/block-defaults.php:91 src/video-block/edit.js:878 src/video-gallery-block/edit.js:561
 msgid "Enable Lightbox in Editor"
 msgstr "Activar Lightbox en el editor"
 
@@ -1775,7 +1767,7 @@ msgstr "Introduce una dirección de correo válida del cliente antes de crear la
 msgid "Enter a valid URL beginning with http:// or https://."
 msgstr "Introduzca una URL válida que comience con http:// o https://."
 
-#: src/background-video-block/edit.js:759
+#: src/background-video-block/edit.js:765
 msgid "Enter a valid Vimeo URL beginning with http:// or https://."
 msgstr "Introduce una URL válida de Vimeo que empiece por http:// o https://."
 
@@ -1795,15 +1787,15 @@ msgstr "DATOS EXIF"
 msgid "EXIF Metadata"
 msgstr "Metadatos EXIF"
 
-#: includes/admin/settings-page.php:741
+#: includes/admin/settings-page.php:727
 msgid "EXIF metadata support in overlays/lightboxes plus media-library metadata sync"
 msgstr "Compatibilidad con metadatos EXIF en superposiciones/cajas de luz y sincronización con la biblioteca de medios"
 
-#: includes/admin/free-pro.php:134
+#: includes/admin/free-pro.php:119
 msgid "EXIF Metadata Support: EXIF fields displayed in the Image Block inspector"
 msgstr "Compatibilidad con metadatos EXIF: campos EXIF en el inspector de Image Block"
 
-#: includes/admin/free-pro.php:276
+#: includes/admin/free-pro.php:261
 msgid "Export Submitted Proofing session reports as PDF"
 msgstr "Exportar como PDF los informes de sesiones de selección enviadas"
 
@@ -1847,7 +1839,7 @@ msgstr "Modo de color de tira de película"
 msgid "Filmstrip Gallery"
 msgstr "Galeria de tira de pelicula"
 
-#: includes/admin/free-pro.php:71 includes/admin/settings-page.php:552 includes/pro/php/block-defaults.php:507
+#: includes/admin/free-pro.php:56 includes/admin/settings-page.php:538 includes/pro/php/block-defaults.php:507
 msgid "Filmstrip Gallery Block"
 msgstr "Bloque de galeria de tira de pelicula"
 
@@ -1883,7 +1875,7 @@ msgstr "Filtrar por valoración con estrellas"
 msgid "Filter Categories"
 msgstr "Categorías de filtro"
 
-#: includes/admin/free-pro.php:269
+#: includes/admin/free-pro.php:254
 msgid "Filter images by client likes, star ratings, flag colors, and comments"
 msgstr "Filtra imágenes por favoritos del cliente, valoraciones con estrellas, colores de indicadores y comentarios"
 
@@ -1911,15 +1903,15 @@ msgstr "Marcada"
 msgid "Focal Length"
 msgstr "Distancia focal"
 
-#: src/background-video-block/edit.js:628 src/background-video-block/premium.js:28 src/background-video-block/premium.js:120
+#: src/background-video-block/edit.js:634 src/background-video-block/premium.js:28 src/background-video-block/premium.js:120
 msgid "Focal Point X (Left - Right)"
 msgstr "Punto focal X (izquierda - derecha)"
 
-#: src/background-video-block/edit.js:647 src/background-video-block/premium.js:51 src/background-video-block/premium.js:132
+#: src/background-video-block/edit.js:653 src/background-video-block/premium.js:51 src/background-video-block/premium.js:132
 msgid "Focal Point Y (Up - Down)"
 msgstr "Punto focal Y (arriba - abajo)"
 
-#: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:380 includes/admin/free-pro.php:381 includes/admin/settings-page.php:462 includes/admin/settings-page.php:463 includes/admin/system-info.php:327 includes/admin/system-info.php:329 includes/pro/admin/global-settings.php:964 includes/pro/admin/global-settings.php:965 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
+#: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:327 includes/admin/system-info.php:329 includes/pro/admin/global-settings.php:964 includes/pro/admin/global-settings.php:965 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
 msgid "FolioBlocks"
 msgstr "FolioBlocks"
 
@@ -1927,7 +1919,7 @@ msgstr "FolioBlocks"
 msgid "FolioBlocks image metadata fallbacks."
 msgstr "Valores alternativos de metadatos de imagen de FolioBlocks."
 
-#: includes/admin/settings-page.php:482
+#: includes/admin/settings-page.php:481
 msgid "FolioBlocks is a paid premium plugin. This free version available in the WordPress plugin repository is only meant to give you a taste of what the full version can do."
 msgstr "FolioBlocks es un plugin premium de pago. Esta versión gratuita disponible en el repositorio de plugins de WordPress solo pretende darte una idea de lo que puede hacer la versión completa."
 
@@ -1971,11 +1963,11 @@ msgstr "Tamaño de fuente"
 msgid "For blocks that can be nested inside other blocks, global defaults apply only when they are used on their own, outside another block."
 msgstr "Para los bloques que pueden anidarse, los valores globales solo se aplican cuando se usan de forma independiente, fuera de otro bloque."
 
-#: includes/admin/free-pro.php:395
+#: includes/admin/free-pro.php:380
 msgid "Free"
 msgstr "Gratis"
 
-#: folioblocks.php:531 folioblocks.php:532 includes/admin/free-pro.php:381 includes/admin/settings-page.php:753
+#: folioblocks.php:531 folioblocks.php:532 includes/admin/free-pro.php:366 includes/admin/settings-page.php:739
 msgid "Free vs Pro"
 msgstr "Gratis vs Pro"
 
@@ -1987,7 +1979,7 @@ msgstr "Tamaño completo"
 msgid "Full Size"
 msgstr "Tamaño completo"
 
-#: includes/admin/free-pro.php:79
+#: includes/admin/free-pro.php:64
 msgid "Full-Screen Mode"
 msgstr "Modo de pantalla completa"
 
@@ -1995,7 +1987,7 @@ msgstr "Modo de pantalla completa"
 msgid "gallery"
 msgstr "galería"
 
-#: includes/admin/free-pro.php:52 includes/admin/free-pro.php:83 includes/admin/free-pro.php:109 includes/admin/free-pro.php:165 includes/admin/free-pro.php:211 includes/admin/free-pro.php:239
+#: includes/admin/free-pro.php:37 includes/admin/free-pro.php:68 includes/admin/free-pro.php:94 includes/admin/free-pro.php:150 includes/admin/free-pro.php:196 includes/admin/free-pro.php:224
 msgid "Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr "Acciones al hacer clic en la galería: reproduce vídeos en una caja de luz o enlaza imágenes a descargas, productos WooCommerce, archivos multimedia, URL personalizadas y páginas/entradas"
 
@@ -2063,11 +2055,11 @@ msgstr "Estilos de galería"
 msgid "Gallery thumbnail"
 msgstr "Miniatura de la galería"
 
-#: includes/admin/settings-page.php:728
+#: includes/admin/settings-page.php:714
 msgid "Gallery transforms and List View thumbnails for faster gallery building"
 msgstr "Transformaciones de galerías y miniaturas en la vista de lista para crear galerías más rápido"
 
-#: includes/admin/free-pro.php:48 includes/admin/free-pro.php:77 includes/admin/free-pro.php:107 includes/admin/free-pro.php:161 includes/admin/free-pro.php:207
+#: includes/admin/free-pro.php:33 includes/admin/free-pro.php:62 includes/admin/free-pro.php:92 includes/admin/free-pro.php:146 includes/admin/free-pro.php:192
 msgid "Gallery Transforms: Instantly switch between FolioBlocks photo galleries"
 msgstr "Transformaciones de galerías: cambia al instante entre las galerías de fotos de FolioBlocks"
 
@@ -2151,7 +2143,7 @@ msgstr "Cuadrícula"
 msgid "Grid Gallery"
 msgstr "Galeria de cuadricula"
 
-#: includes/admin/free-pro.php:100 includes/admin/settings-page.php:572 includes/pro/php/block-defaults.php:358
+#: includes/admin/free-pro.php:85 includes/admin/settings-page.php:558 includes/pro/php/block-defaults.php:358
 msgid "Grid Gallery Block"
 msgstr "Bloque de galeria de cuadricula"
 
@@ -2171,7 +2163,7 @@ msgstr "Favorita"
 msgid "Hearts"
 msgstr "Corazones"
 
-#: src/background-video-block/edit.js:610 src/background-video-block/premium.js:17 src/background-video-block/premium.js:108
+#: src/background-video-block/edit.js:616 src/background-video-block/premium.js:17 src/background-video-block/premium.js:108
 msgid "Height"
 msgstr "Altura"
 
@@ -2223,31 +2215,31 @@ msgstr "Efecto al pasar el cursor"
 msgid "Hover Effect"
 msgstr "Efecto al pasar el cursor"
 
-#: includes/admin/settings-page.php:734
+#: includes/admin/settings-page.php:720
 msgid "Hover effects and overlays: zoom, lift, tilt, pop, glare, pan, desaturate, blur, gradient, color, chip, and entrance animations"
 msgstr "Efectos al pasar el cursor y superposiciones: zoom, elevación, inclinación, realce, brillo, desplazamiento, desaturación, desenfoque, degradado, color, etiqueta y animaciones de entrada"
 
-#: includes/admin/free-pro.php:56 includes/admin/free-pro.php:87 includes/admin/free-pro.php:113 includes/admin/free-pro.php:140 includes/admin/free-pro.php:169 includes/admin/free-pro.php:215 includes/admin/free-pro.php:243 includes/admin/free-pro.php:317
+#: includes/admin/free-pro.php:41 includes/admin/free-pro.php:72 includes/admin/free-pro.php:98 includes/admin/free-pro.php:125 includes/admin/free-pro.php:154 includes/admin/free-pro.php:200 includes/admin/free-pro.php:228 includes/admin/free-pro.php:302
 msgid "Hover Effects: Zoom In, Zoom Out, Lift, Tilt, Pop, Glare, Pan, Desaturate"
 msgstr "Efectos al pasar el cursor: acercar, alejar, elevación, inclinación, realce, brillo, desplazamiento y desaturación"
 
-#: includes/admin/free-pro.php:58 includes/admin/free-pro.php:89 includes/admin/free-pro.php:115 includes/admin/free-pro.php:142 includes/admin/free-pro.php:171 includes/admin/free-pro.php:217 includes/admin/free-pro.php:245
+#: includes/admin/free-pro.php:43 includes/admin/free-pro.php:74 includes/admin/free-pro.php:100 includes/admin/free-pro.php:127 includes/admin/free-pro.php:156 includes/admin/free-pro.php:202 includes/admin/free-pro.php:230
 msgid "Hover Overlay Content: Display image Title, Caption, Woo Product Info, EXIF Data, or Social Media links"
 msgstr "Contenido superpuesto al pasar el cursor: título, leyenda, información de producto Woo, datos EXIF o enlaces a redes sociales"
 
-#: includes/admin/free-pro.php:294 includes/admin/free-pro.php:319
+#: includes/admin/free-pro.php:279 includes/admin/free-pro.php:304
 msgid "Hover Overlay Content: Play Button, Video Title, or Both"
 msgstr "Contenido superpuesto al pasar el cursor: botón de reproducción, título del vídeo o ambos"
 
-#: includes/admin/free-pro.php:59 includes/admin/free-pro.php:90 includes/admin/free-pro.php:116 includes/admin/free-pro.php:143 includes/admin/free-pro.php:172 includes/admin/free-pro.php:218 includes/admin/free-pro.php:246 includes/admin/free-pro.php:320
+#: includes/admin/free-pro.php:44 includes/admin/free-pro.php:75 includes/admin/free-pro.php:101 includes/admin/free-pro.php:128 includes/admin/free-pro.php:157 includes/admin/free-pro.php:203 includes/admin/free-pro.php:231 includes/admin/free-pro.php:305
 msgid "Hover Overlay Entrances: Default, Fade, Slide Up, Slide Down, Slide Left, Slide Right"
 msgstr "Entrada de superposiciones al pasar el cursor: predeterminada, desvanecer, deslizar arriba, abajo, a la izquierda, a la derecha"
 
-#: includes/admin/free-pro.php:57 includes/admin/free-pro.php:88 includes/admin/free-pro.php:114 includes/admin/free-pro.php:141 includes/admin/free-pro.php:170 includes/admin/free-pro.php:216 includes/admin/free-pro.php:244 includes/admin/free-pro.php:318
+#: includes/admin/free-pro.php:42 includes/admin/free-pro.php:73 includes/admin/free-pro.php:99 includes/admin/free-pro.php:126 includes/admin/free-pro.php:155 includes/admin/free-pro.php:201 includes/admin/free-pro.php:229 includes/admin/free-pro.php:303
 msgid "Hover Overlays: Fade Overlay, Bottom Gradient, Chip, Blur Overlay, Color Overlay, & Gradient Overlay"
 msgstr "Superposiciones al pasar el cursor: desvanecimiento, degradado inferior, etiqueta, desenfoque, color y degradado"
 
-#: src/background-video-block/edit.js:756
+#: src/background-video-block/edit.js:762
 msgid "https://vimeo.com/12345678"
 msgstr "https://vimeo.com/12345678"
 
@@ -2263,7 +2255,7 @@ msgstr "Icono"
 msgid "Image"
 msgstr "Imagen"
 
-#: includes/admin/free-pro.php:129 includes/admin/settings-page.php:584 includes/pro/php/block-defaults.php:48 src/image-block/block.json:6
+#: includes/admin/free-pro.php:114 includes/admin/settings-page.php:570 includes/pro/php/block-defaults.php:48 src/image-block/block.json:6
 msgid "Image Block"
 msgstr "Bloque de imagen"
 
@@ -2271,7 +2263,7 @@ msgstr "Bloque de imagen"
 msgid "Image Block Settings"
 msgstr "Ajustes de Image Block"
 
-#: includes/admin/free-pro.php:119 includes/admin/free-pro.php:145 includes/admin/free-pro.php:175 includes/admin/free-pro.php:221 includes/admin/free-pro.php:248
+#: includes/admin/free-pro.php:104 includes/admin/free-pro.php:130 includes/admin/free-pro.php:160 includes/admin/free-pro.php:206 includes/admin/free-pro.php:233
 msgid "Image Borders: Custom Borders & Rounded Corners"
 msgstr "Bordes de imagen: bordes personalizados y esquinas redondeadas"
 
@@ -2279,7 +2271,7 @@ msgstr "Bordes de imagen: bordes personalizados y esquinas redondeadas"
 msgid "Image Caption"
 msgstr "Pie de foto"
 
-#: includes/admin/free-pro.php:136
+#: includes/admin/free-pro.php:121
 msgid "Image Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr "Acciones al hacer clic en imágenes: reproduce vídeos en una caja de luz o enlaza imágenes a descargas, productos WooCommerce, archivos multimedia, URL personalizadas y páginas/entradas"
 
@@ -2299,7 +2291,7 @@ msgstr "Estilos de clic en imagen"
 msgid "Image Content"
 msgstr "Contenido de imagen"
 
-#: includes/admin/free-pro.php:120 includes/admin/free-pro.php:146 includes/admin/free-pro.php:176 includes/admin/free-pro.php:222 includes/admin/free-pro.php:249
+#: includes/admin/free-pro.php:105 includes/admin/free-pro.php:131 includes/admin/free-pro.php:161 includes/admin/free-pro.php:207 includes/admin/free-pro.php:234
 msgid "Image Drop Shadows: Subtle, Soft, Elevated, and Dramatic"
 msgstr "Sombras de imagen: sutil, suave, elevada e intensa"
 
@@ -2431,7 +2423,7 @@ msgstr "Justificada"
 msgid "Justified Gallery"
 msgstr "Galeria justificada"
 
-#: includes/admin/free-pro.php:154 includes/admin/settings-page.php:603 includes/pro/php/block-defaults.php:328
+#: includes/admin/free-pro.php:139 includes/admin/settings-page.php:589 includes/pro/php/block-defaults.php:328
 msgid "Justified Gallery Block"
 msgstr "Bloque de galeria justificada"
 
@@ -2513,7 +2505,7 @@ msgstr "Último análisis:"
 msgid "Last updated: %s"
 msgstr "Última actualización: %s"
 
-#: includes/admin/settings-page.php:761
+#: includes/admin/settings-page.php:747
 msgid "Latest News From FolioBlocks Website:"
 msgstr "Ultimas noticias del sitio web de FolioBlocks:"
 
@@ -2577,15 +2569,15 @@ msgstr "Elevación"
 msgid "Light"
 msgstr "Claro"
 
-#: includes/admin/free-pro.php:270
+#: includes/admin/free-pro.php:255
 msgid "Light & Dark Proofing UI Modes: For filters, ratings, flags, and comments"
 msgstr "Modos claro y oscuro de selección: para filtros, valoraciones, indicadores y comentarios"
 
-#: includes/admin/free-pro.php:81
+#: includes/admin/free-pro.php:66
 msgid "Light Mode & Dark Mode Styles"
 msgstr "Estilos en modo claro y oscuro"
 
-#: includes/admin/free-pro.php:53 includes/admin/free-pro.php:84 includes/admin/free-pro.php:110 includes/admin/free-pro.php:137 includes/admin/free-pro.php:166 includes/admin/free-pro.php:212 includes/admin/free-pro.php:240 src/fbks-helpers/watermarkOverlayControls.js:257
+#: includes/admin/free-pro.php:38 includes/admin/free-pro.php:69 includes/admin/free-pro.php:95 includes/admin/free-pro.php:122 includes/admin/free-pro.php:151 includes/admin/free-pro.php:197 includes/admin/free-pro.php:225 src/fbks-helpers/watermarkOverlayControls.js:257
 msgid "Lightbox"
 msgstr "Caja de luz"
 
@@ -2605,19 +2597,19 @@ msgstr "Contenido de la caja de luz"
 msgid "Lightbox Content"
 msgstr "Contenido de Lightbox"
 
-#: includes/admin/free-pro.php:55 includes/admin/free-pro.php:86 includes/admin/free-pro.php:112 includes/admin/free-pro.php:139 includes/admin/free-pro.php:168 includes/admin/free-pro.php:214 includes/admin/free-pro.php:242
+#: includes/admin/free-pro.php:40 includes/admin/free-pro.php:71 includes/admin/free-pro.php:97 includes/admin/free-pro.php:124 includes/admin/free-pro.php:153 includes/admin/free-pro.php:199 includes/admin/free-pro.php:227
 msgid "Lightbox Content: Display image Title, Caption, EXIF Data, Woo Product Info, Social Media links, and/or combined layouts"
 msgstr "Contenido de la caja de luz: título, leyenda, datos EXIF, información de producto Woo, enlaces a redes sociales y/o diseños combinados"
 
-#: includes/admin/free-pro.php:298 includes/admin/free-pro.php:324
+#: includes/admin/free-pro.php:283 includes/admin/free-pro.php:309
 msgid "Lightbox Content: Video, Video + Info, or Video + Product Info"
 msgstr "Contenido de Lightbox: vídeo, vídeo + información o vídeo + información del producto"
 
-#: includes/admin/free-pro.php:54 includes/admin/free-pro.php:111 includes/admin/free-pro.php:138 includes/admin/free-pro.php:167 includes/admin/free-pro.php:213 includes/admin/free-pro.php:241
+#: includes/admin/free-pro.php:39 includes/admin/free-pro.php:96 includes/admin/free-pro.php:123 includes/admin/free-pro.php:152 includes/admin/free-pro.php:198 includes/admin/free-pro.php:226
 msgid "Lightbox Controls: Light/Dark Appearance, Full-Screen, Image Counter, and Zoom with cursor or trackpad panning"
 msgstr "Controles de la caja de luz: apariencia clara/oscura, pantalla completa, contador de imágenes y zoom con desplazamiento mediante cursor o panel táctil"
 
-#: includes/admin/free-pro.php:85
+#: includes/admin/free-pro.php:70
 msgid "Lightbox Controls: Light/Dark Appearance, Image Counter, and Zoom with cursor or trackpad panning"
 msgstr "Controles de la caja de luz: apariencia clara/oscura, contador de imágenes y zoom con desplazamiento mediante cursor o panel táctil"
 
@@ -2693,19 +2685,19 @@ msgstr "Producto de WooCommerce vinculado"
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
-#: includes/admin/free-pro.php:47 includes/admin/free-pro.php:76 includes/admin/free-pro.php:106 includes/admin/free-pro.php:160 includes/admin/free-pro.php:206 includes/admin/free-pro.php:236 includes/admin/free-pro.php:292
+#: includes/admin/free-pro.php:32 includes/admin/free-pro.php:61 includes/admin/free-pro.php:91 includes/admin/free-pro.php:145 includes/admin/free-pro.php:191 includes/admin/free-pro.php:221 includes/admin/free-pro.php:277
 msgid "List View Thumbnails"
 msgstr "Miniaturas en vista de lista"
 
-#: includes/admin/settings-page.php:768
+#: includes/admin/settings-page.php:754
 msgid "Loading latest news..."
 msgstr "Cargando las últimas noticias..."
 
-#: includes/pro/php/block-defaults.php:32 src/background-video-block/edit.js:786
+#: includes/pro/php/block-defaults.php:32 src/background-video-block/edit.js:792
 msgid "Loop"
 msgstr "Bucle"
 
-#: includes/admin/free-pro.php:50 src/carousel-gallery-block/premium.js:215
+#: includes/admin/free-pro.php:35 src/carousel-gallery-block/premium.js:215
 msgid "Loop Carousel Slides"
 msgstr "Repetir diapositivas de Carousel"
 
@@ -2713,15 +2705,11 @@ msgstr "Repetir diapositivas de Carousel"
 msgid "Loop slides continuously."
 msgstr "Diapositivas en bucle continuamente."
 
-#: includes/admin/free-pro.php:17
-msgid "Loop Video"
-msgstr "Repetir video"
-
 #: src/fbks-helpers/specialistProFeatureNotices.js:31
 msgid "Loupe Appearance"
 msgstr "Apariencia de la lupa"
 
-#: includes/admin/free-pro.php:185 includes/admin/settings-page.php:615 includes/pro/php/block-defaults.php:107 src/loupe-block/block.json:6 src/loupe-block/edit.js:156
+#: includes/admin/free-pro.php:170 includes/admin/settings-page.php:601 includes/pro/php/block-defaults.php:107 src/loupe-block/block.json:6 src/loupe-block/edit.js:156
 msgid "Loupe Block"
 msgstr "Bloque lupa"
 
@@ -2777,7 +2765,7 @@ msgstr "Mampostería"
 msgid "Masonry Gallery"
 msgstr "Galeria masonry"
 
-#: includes/admin/free-pro.php:200 includes/admin/settings-page.php:635 includes/pro/php/block-defaults.php:311
+#: includes/admin/free-pro.php:185 includes/admin/settings-page.php:621 includes/pro/php/block-defaults.php:311
 msgid "Masonry Gallery Block"
 msgstr "Bloque de galeria masonry"
 
@@ -2837,7 +2825,7 @@ msgstr "Los ajustes de metadatos de medios no están disponibles."
 msgid "Media Protection"
 msgstr "Protección de medios"
 
-#: includes/admin/settings-page.php:739
+#: includes/admin/settings-page.php:725
 msgid "Media protection and performance controls: lazy load, disable right-click, disable drag-to-save, and password protection support"
 msgstr "Controles de protección y rendimiento de medios: carga diferida, desactivar clic derecho, desactivar arrastrar para guardar y protección por contraseña"
 
@@ -2869,7 +2857,7 @@ msgstr "Importación de metadatos"
 msgid "Metadata synced to the Media Library."
 msgstr "Metadatos sincronizados con la biblioteca multimedia."
 
-#: includes/admin/free-pro.php:135
+#: includes/admin/free-pro.php:120
 msgid "Metadata Synchronization: Sync Image Metadata back to the WordPress Media Library"
 msgstr "Sincronización de metadatos: sincroniza los metadatos de imágenes con la biblioteca de medios de WordPress"
 
@@ -2905,27 +2893,27 @@ msgstr "Móvil: altura (vh)"
 msgid "Modular Gallery"
 msgstr "Galeria modular"
 
-#: includes/admin/settings-page.php:653 includes/pro/php/block-defaults.php:378
+#: includes/admin/settings-page.php:639 includes/pro/php/block-defaults.php:378
 msgid "Modular Gallery Block"
 msgstr "Bloque de galeria modular"
 
-#: includes/admin/free-pro.php:231
+#: includes/admin/free-pro.php:216
 msgid "Modular Gallery Block (Pro Only - All Plans)"
 msgstr "Modular Gallery Block (solo Pro - todos los planes)"
 
-#: includes/admin/free-pro.php:118 includes/admin/free-pro.php:174 includes/admin/free-pro.php:220
+#: includes/admin/free-pro.php:103 includes/admin/free-pro.php:159 includes/admin/free-pro.php:205
 msgid "Multi-keyword Gallery Filtering: With custom typography and filter bar styles"
 msgstr "Filtrado de galerías por varias palabras clave: con tipografía y estilos de barra de filtros personalizados"
 
-#: includes/admin/settings-page.php:731
+#: includes/admin/settings-page.php:717
 msgid "Multi-keyword image and video gallery filtering with custom filter bar styles"
 msgstr "Filtrado de galerías de imágenes y vídeos por varias palabras clave con estilos de barra de filtros personalizados"
 
-#: includes/admin/free-pro.php:326
+#: includes/admin/free-pro.php:311
 msgid "Multi-keyword Video Gallery Filtering with custom typography and filter bar styles"
 msgstr "Filtrado de galerías de vídeo por varias palabras clave con tipografía y estilos de barra de filtros personalizados"
 
-#: includes/admin/free-pro.php:80
+#: includes/admin/free-pro.php:65
 msgid "Multiple Layout Options"
 msgstr "Multiples opciones de diseno"
 
@@ -2957,7 +2945,7 @@ msgstr "Siguiente miniatura"
 msgid "No active proofing sessions"
 msgstr "No hay sesiones de selección activas"
 
-#: includes/admin/settings-page.php:821
+#: includes/admin/settings-page.php:807
 msgid "No changelog found in readme.txt."
 msgstr "No se encontró ningún changelog en readme.txt."
 
@@ -3033,7 +3021,7 @@ msgstr "Ofrezca descargas o conecte productos WooCommerce."
 msgid "On Hover"
 msgstr "Al pasar el cursor"
 
-#: includes/pro/admin/global-settings.php:828 includes/pro/php/block-defaults.php:742
+#: includes/pro/admin/global-settings.php:828 includes/pro/php/block-defaults.php:744
 msgid "Opacity"
 msgstr "Opacidad"
 
@@ -3125,7 +3113,7 @@ msgstr "Color de fondo de la superposición"
 msgid "Overlay Background Gradient"
 msgstr "Degradado de fondo de la superposición"
 
-#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:876
+#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:882
 msgid "Overlay color"
 msgstr "Color de la superposición"
 
@@ -3145,7 +3133,7 @@ msgstr "Entrada de la superposición"
 msgid "Overlay Entrance"
 msgstr "Entrada de la superposición"
 
-#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:882
+#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:888
 msgid "Overlay opacity"
 msgstr "Opacidad de la superposición"
 
@@ -3173,7 +3161,7 @@ msgstr "Tipografía de superposición"
 msgid "Override click behavior for individual images."
 msgstr "Anule el comportamiento de clic para imágenes individuales."
 
-#: includes/admin/free-pro.php:144
+#: includes/admin/free-pro.php:129
 msgid "Override Gallery Click & Hover Settings Per Image"
 msgstr "Anular la configuración de clic y desplazamiento de la galería por imagen"
 
@@ -3193,7 +3181,7 @@ msgstr "Anular la configuración de desplazamiento de la galería"
 msgid "Override gallery hover settings for individual videos."
 msgstr "Anule la configuración de desplazamiento de la galería para videos individuales."
 
-#: includes/admin/free-pro.php:296
+#: includes/admin/free-pro.php:281
 msgid "Override Gallery Hover Settings Per Video"
 msgstr "Anular la configuración de desplazamiento de la galería por video"
 
@@ -3225,19 +3213,19 @@ msgstr "Página o entrada"
 msgid "Page Password"
 msgstr "Contraseña de la página"
 
-#: includes/admin/free-pro.php:38 includes/admin/free-pro.php:66 includes/admin/free-pro.php:95 includes/admin/free-pro.php:124 includes/admin/free-pro.php:150 includes/admin/free-pro.php:180 includes/admin/free-pro.php:196 includes/admin/free-pro.php:226 includes/admin/free-pro.php:253 includes/admin/free-pro.php:280 includes/admin/free-pro.php:304 includes/admin/free-pro.php:331
+#: includes/admin/free-pro.php:23 includes/admin/free-pro.php:51 includes/admin/free-pro.php:80 includes/admin/free-pro.php:109 includes/admin/free-pro.php:135 includes/admin/free-pro.php:165 includes/admin/free-pro.php:181 includes/admin/free-pro.php:211 includes/admin/free-pro.php:238 includes/admin/free-pro.php:265 includes/admin/free-pro.php:289 includes/admin/free-pro.php:316
 msgid "Page-level Disable Drag To Save support"
 msgstr "Compatibilidad con desactivar arrastrar para guardar a nivel de página"
 
-#: includes/admin/free-pro.php:22 includes/admin/free-pro.php:36 includes/admin/free-pro.php:64 includes/admin/free-pro.php:93 includes/admin/free-pro.php:122 includes/admin/free-pro.php:148 includes/admin/free-pro.php:178 includes/admin/free-pro.php:194 includes/admin/free-pro.php:224 includes/admin/free-pro.php:251 includes/admin/free-pro.php:278 includes/admin/free-pro.php:302 includes/admin/free-pro.php:329
+#: includes/admin/free-pro.php:21 includes/admin/free-pro.php:49 includes/admin/free-pro.php:78 includes/admin/free-pro.php:107 includes/admin/free-pro.php:133 includes/admin/free-pro.php:163 includes/admin/free-pro.php:179 includes/admin/free-pro.php:209 includes/admin/free-pro.php:236 includes/admin/free-pro.php:263 includes/admin/free-pro.php:287 includes/admin/free-pro.php:314
 msgid "Page-level Disable Right-Click support"
 msgstr "Compatibilidad con desactivar el clic derecho a nivel de página"
 
-#: includes/admin/free-pro.php:37 includes/admin/free-pro.php:65 includes/admin/free-pro.php:94 includes/admin/free-pro.php:123 includes/admin/free-pro.php:149 includes/admin/free-pro.php:179 includes/admin/free-pro.php:195 includes/admin/free-pro.php:225 includes/admin/free-pro.php:252 includes/admin/free-pro.php:279 includes/admin/free-pro.php:303 includes/admin/free-pro.php:330
+#: includes/admin/free-pro.php:22 includes/admin/free-pro.php:50 includes/admin/free-pro.php:79 includes/admin/free-pro.php:108 includes/admin/free-pro.php:134 includes/admin/free-pro.php:164 includes/admin/free-pro.php:180 includes/admin/free-pro.php:210 includes/admin/free-pro.php:237 includes/admin/free-pro.php:264 includes/admin/free-pro.php:288 includes/admin/free-pro.php:315
 msgid "Page-level Lazy Load support"
 msgstr "Compatibilidad con carga diferida a nivel de página"
 
-#: includes/admin/free-pro.php:67 includes/admin/free-pro.php:96 includes/admin/free-pro.php:125 includes/admin/free-pro.php:181 includes/admin/free-pro.php:227 includes/admin/free-pro.php:254 includes/admin/free-pro.php:281 includes/admin/free-pro.php:332
+#: includes/admin/free-pro.php:52 includes/admin/free-pro.php:81 includes/admin/free-pro.php:110 includes/admin/free-pro.php:166 includes/admin/free-pro.php:212 includes/admin/free-pro.php:239 includes/admin/free-pro.php:266 includes/admin/free-pro.php:317
 msgid "Page-level Password Protection support"
 msgstr "Compatibilidad con protección por contraseña a nivel de página"
 
@@ -3270,7 +3258,7 @@ msgstr "Página protegida con contraseña"
 msgid "Password Protect Post"
 msgstr "Proteger entrada con contraseña"
 
-#: includes/admin/free-pro.php:264
+#: includes/admin/free-pro.php:249
 msgid "Password Protection by default for security & privacy"
 msgstr "Protección por contraseña predeterminada para seguridad y privacidad"
 
@@ -3286,7 +3274,7 @@ msgstr "La protección por contraseña se gestiona desde el bloque Proofing Gall
 msgid "Password:"
 msgstr "Contraseña:"
 
-#: src/background-video-block/edit.js:763
+#: src/background-video-block/edit.js:769
 msgid "Paste a Vimeo URL. The block will extract the Vimeo video ID when possible."
 msgstr "Pega una URL de Vimeo. El bloque extraerá el ID del vídeo de Vimeo cuando sea posible."
 
@@ -3302,11 +3290,11 @@ msgstr "Pausar la reproducción automática al pasar el cursor sobre la imagen p
 msgid "Pause on Hover"
 msgstr "Pausar al pasar el cursor"
 
-#: includes/admin/settings-page.php:735
+#: includes/admin/settings-page.php:721
 msgid "Per-image and per-video overrides for click behavior and hover styling"
 msgstr "Ajustes individuales de comportamiento al hacer clic y estilo al pasar el cursor para imágenes y vídeos"
 
-#: includes/admin/free-pro.php:60 includes/admin/free-pro.php:91 includes/admin/free-pro.php:117 includes/admin/free-pro.php:173 includes/admin/free-pro.php:219 includes/admin/free-pro.php:247
+#: includes/admin/free-pro.php:45 includes/admin/free-pro.php:76 includes/admin/free-pro.php:102 includes/admin/free-pro.php:158 includes/admin/free-pro.php:204 includes/admin/free-pro.php:232
 msgid "Per-Image Click & Hover Setting Overrides"
 msgstr "Anulaciones de configuración de clic y desplazamiento por imagen"
 
@@ -3314,7 +3302,7 @@ msgstr "Anulaciones de configuración de clic y desplazamiento por imagen"
 msgid "Per-Image Gallery Overrides"
 msgstr "Anulaciones de galería por imagen"
 
-#: includes/admin/free-pro.php:322
+#: includes/admin/free-pro.php:307
 msgid "Per-Video Gallery Hover Setting Overrides"
 msgstr "Anulaciones de configuración de desplazamiento de galería por video"
 
@@ -3346,10 +3334,6 @@ msgstr "Rosa"
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: includes/admin/free-pro.php:14
-msgid "Place any blocks on top of the video (headings, text, buttons, galleries)"
-msgstr "Coloca cualquier bloque sobre el video (titulos, texto, botones, galerias)"
-
 #: src/filmstrip-gallery-block/edit.js:820
 msgid "Play autoplay"
 msgstr "Reanudar reproducción automática"
@@ -3379,7 +3363,7 @@ msgstr "Reproducir vídeo: %1$s"
 msgid "Play/Pause carousel"
 msgstr "Reproducir/Pausar Carousel"
 
-#: src/background-video-block/edit.js:782
+#: src/background-video-block/edit.js:788
 msgid "Playback"
 msgstr "Reproducción"
 
@@ -3416,7 +3400,7 @@ msgstr "Posición: %1$s · Opacidad: %2$s"
 msgid "Post Password"
 msgstr "Contraseña de la entrada"
 
-#: src/background-video-block/edit.js:809
+#: src/background-video-block/edit.js:815
 msgid "Poster Image"
 msgstr "Imagen de póster"
 
@@ -3460,35 +3444,35 @@ msgstr "Diapositiva anterior"
 msgid "Previous thumbnail"
 msgstr "Miniatura anterior"
 
-#: includes/admin/free-pro.php:263
+#: includes/admin/free-pro.php:248
 msgid "Private Client Proofing Galleries"
 msgstr "Galerías privadas de selección para clientes"
 
-#: includes/admin/settings-page.php:463 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:965
+#: includes/admin/settings-page.php:462 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:965
 msgid "Pro"
 msgstr "Pro"
 
-#: includes/admin/free-pro.php:398
+#: includes/admin/free-pro.php:383
 msgid "Pro - Agency"
 msgstr "Pro - Agency"
 
-#: includes/admin/free-pro.php:397
+#: includes/admin/free-pro.php:382
 msgid "Pro - Business"
 msgstr "Pro - Business"
 
-#: includes/admin/free-pro.php:396
+#: includes/admin/free-pro.php:381
 msgid "Pro - Single"
 msgstr "Pro - Single"
 
-#: includes/admin/settings-page.php:724
+#: includes/admin/settings-page.php:710
 msgid "Pro unlocks FolioBlocks' advanced gallery, commerce, proofing, styling, protection, and workflow features, including additional Pro-only blocks and deeper controls across image and video blocks."
 msgstr "Pro desbloquea las funciones avanzadas de FolioBlocks de galerías, comercio, selección, estilos, protección y flujos de trabajo, incluidos bloques exclusivos de Pro y más controles para imágenes y vídeos."
 
-#: includes/admin/settings-page.php:722
+#: includes/admin/settings-page.php:708
 msgid "Pro Version - Features:"
 msgstr "Versión Pro - funciones:"
 
-#: includes/admin/settings-page.php:727
+#: includes/admin/settings-page.php:713
 msgid "Pro-only blocks: Modular Gallery and Proofing Gallery on Business/Agency plans"
 msgstr "Bloques exclusivos de Pro: Modular Gallery y Proofing Gallery en los planes Business/Agency"
 
@@ -3520,11 +3504,11 @@ msgstr "Filtros de selección"
 msgid "Proofing Gallery"
 msgstr "Galería de selección"
 
-#: includes/admin/settings-page.php:669 includes/pro/php/block-defaults.php:278
+#: includes/admin/settings-page.php:655 includes/pro/php/block-defaults.php:278
 msgid "Proofing Gallery Block"
 msgstr "Bloque de galeria de revision"
 
-#: includes/admin/free-pro.php:258
+#: includes/admin/free-pro.php:243
 msgid "Proofing Gallery Block (Pro Only - Business & Agency Plans)"
 msgstr "Proofing Gallery Block (solo Pro - planes Business y Agency)"
 
@@ -3586,7 +3570,7 @@ msgstr "Sesiones de selección"
 msgid "Proofing sessions are not available."
 msgstr "Las sesiones de selección no están disponibles."
 
-#: includes/admin/free-pro.php:271
+#: includes/admin/free-pro.php:256
 msgid "Proofing Status in Page/Post Lists: See when a client is actively proofing a gallery from the admin dashboard"
 msgstr "Estado de selección en listas de páginas/entradas: comprueba desde el escritorio cuándo un cliente está revisando una galería"
 
@@ -3594,7 +3578,7 @@ msgstr "Estado de selección en listas de páginas/entradas: comprueba desde el 
 msgid "Proofing UI Mode"
 msgstr "Modo de interfaz de selección"
 
-#: includes/admin/settings-page.php:742
+#: includes/admin/settings-page.php:728
 msgid "Proofing workflow on Business/Agency: private client galleries, hearts, color flags, comments, filters, save/continue, submit, email notifications, admin session reports, and PDF export"
 msgstr "Flujo de selección en Business/Agency: galerías privadas, corazones, indicadores de color, comentarios, filtros, guardar/continuar, enviar, notificaciones por correo, informes de sesiones y exportación a PDF"
 
@@ -3606,7 +3590,7 @@ msgstr "Protección y rendimiento"
 msgid "Provides a slider to compare two images side-by-side or top-to-bottom."
 msgstr "Proporciona un deslizador para comparar dos imágenes una al lado de la otra o de arriba abajo."
 
-#: includes/admin/settings-page.php:746
+#: includes/admin/settings-page.php:732
 msgid "Purchase a license for FolioBlocks today and enjoy the best gallery plugin for modern WordPress and the block editor."
 msgstr "Compra hoy una licencia de FolioBlocks y disfruta del mejor plugin de galerías para WordPress moderno y el editor de bloques."
 
@@ -3614,7 +3598,7 @@ msgstr "Compra hoy una licencia de FolioBlocks y disfruta del mejor plugin de ga
 msgid "Purple"
 msgstr "Morado"
 
-#: includes/admin/free-pro.php:429 includes/admin/settings-page.php:781 includes/admin/system-info.php:362
+#: includes/admin/free-pro.php:414 includes/admin/settings-page.php:767 includes/admin/system-info.php:362
 msgid "Quick Links:"
 msgstr "Enlaces rápidos:"
 
@@ -3622,7 +3606,7 @@ msgstr "Enlaces rápidos:"
 msgid "Randomize Gallery Order"
 msgstr "Orden aleatorio de la galería"
 
-#: includes/admin/free-pro.php:82 includes/admin/free-pro.php:108 includes/admin/free-pro.php:164 includes/admin/free-pro.php:210 includes/admin/free-pro.php:238 includes/pro/php/block-defaults.php:342 src/fbks-helpers/simplePremiumControls.js:81
+#: includes/admin/free-pro.php:67 includes/admin/free-pro.php:93 includes/admin/free-pro.php:149 includes/admin/free-pro.php:195 includes/admin/free-pro.php:223 includes/pro/php/block-defaults.php:342 src/fbks-helpers/simplePremiumControls.js:81
 msgid "Randomize Image Order"
 msgstr "Orden aleatorio de imágenes"
 
@@ -3666,12 +3650,12 @@ msgstr "Lee las valoraciones incrustadas compatibles de una a cinco estrellas al
 msgid "Read supported numeric color classes, XMP labels, and Photo Mechanic tagged state."
 msgstr "Lee las clases de color numéricas compatibles, las etiquetas XMP y el estado de marcado de Photo Mechanic."
 
-#: includes/admin/settings-page.php:829
+#: includes/admin/settings-page.php:815
 #, php-format
 msgid "readme.txt file not found at %s"
 msgstr "No se encontro el archivo readme.txt en %s"
 
-#: includes/admin/free-pro.php:274
+#: includes/admin/free-pro.php:259
 msgid "Receive email notifications when proofing sessions are submitted by clients"
 msgstr "Recibir notificaciones por correo cuando los clientes envíen sesiones de selección"
 
@@ -3691,7 +3675,7 @@ msgstr "Actualizar"
 msgid "Refresh from Media Library"
 msgstr "Actualizar desde la biblioteca de medios"
 
-#: includes/admin/settings-page.php:762
+#: includes/admin/settings-page.php:748
 msgid "Refresh latest news"
 msgstr "Actualizar las últimas noticias"
 
@@ -3703,7 +3687,7 @@ msgstr "Actualizando…"
 msgid "Regular"
 msgstr "Normal"
 
-#: includes/pro/admin/global-settings.php:819 src/background-video-block/edit.js:741 src/background-video-block/edit.js:854
+#: includes/pro/admin/global-settings.php:819 src/background-video-block/edit.js:747 src/background-video-block/edit.js:860
 msgid "Remove"
 msgstr "Eliminar"
 
@@ -3711,7 +3695,7 @@ msgstr "Eliminar"
 msgid "Remove gap between images."
 msgstr "Eliminar el espacio entre imágenes."
 
-#: includes/admin/free-pro.php:162 includes/admin/free-pro.php:208 src/justified-gallery-block/edit.js:686 src/masonry-gallery-block/edit.js:679
+#: includes/admin/free-pro.php:147 includes/admin/free-pro.php:193 src/justified-gallery-block/edit.js:686 src/masonry-gallery-block/edit.js:679
 msgid "Remove Image Gap"
 msgstr "Eliminar espacio entre imágenes"
 
@@ -3735,11 +3719,11 @@ msgstr "Reemplazar imagen después"
 msgid "Replace Before Image"
 msgstr "Reemplazar imagen antes"
 
-#: src/background-video-block/edit.js:849 src/image-block/edit.js:1100 src/loupe-block/edit.js:184
+#: src/background-video-block/edit.js:855 src/image-block/edit.js:1100 src/loupe-block/edit.js:184
 msgid "Replace Image"
 msgstr "Reemplazar imagen"
 
-#: src/background-video-block/edit.js:733
+#: src/background-video-block/edit.js:739
 msgid "Replace Video"
 msgstr "Reemplazar vídeo"
 
@@ -3775,7 +3759,7 @@ msgstr "Restablecer valoración del medio"
 msgid "Reset this Media Library value to the original value embedded in the image? The image file will not be changed."
 msgstr "¿Restablecer este valor de la biblioteca de medios al valor original incrustado en la imagen? El archivo de imagen no se modificará."
 
-#: includes/pro/php/block-defaults.php:756
+#: includes/pro/php/block-defaults.php:758
 msgid "Reset to plugin defaults"
 msgstr "Restablecer valores predeterminados del plugin"
 
@@ -3791,7 +3775,7 @@ msgstr "Resolución"
 msgid "Responsive Background Video Controls"
 msgstr "Controles de vídeo de fondo responsivos"
 
-#: includes/admin/free-pro.php:29 includes/admin/free-pro.php:45 includes/admin/free-pro.php:74 includes/admin/free-pro.php:103 includes/admin/free-pro.php:132 includes/admin/free-pro.php:157 includes/admin/free-pro.php:188 includes/admin/free-pro.php:203 includes/admin/free-pro.php:234 includes/admin/free-pro.php:290 includes/admin/free-pro.php:313
+#: includes/admin/free-pro.php:14 includes/admin/free-pro.php:30 includes/admin/free-pro.php:59 includes/admin/free-pro.php:88 includes/admin/free-pro.php:117 includes/admin/free-pro.php:142 includes/admin/free-pro.php:173 includes/admin/free-pro.php:188 includes/admin/free-pro.php:219 includes/admin/free-pro.php:275 includes/admin/free-pro.php:298
 msgid "Responsive Design Ready: Works on Desktop, Tablet, and Mobile"
 msgstr "Diseño adaptable: funciona en ordenador, tableta y móvil"
 
@@ -3799,11 +3783,11 @@ msgstr "Diseño adaptable: funciona en ordenador, tableta y móvil"
 msgid "Responsive Gallery Gaps"
 msgstr "Brechas en la galería responsiva"
 
-#: includes/admin/free-pro.php:163 includes/admin/free-pro.php:209 includes/admin/free-pro.php:237 includes/admin/free-pro.php:315
+#: includes/admin/free-pro.php:148 includes/admin/free-pro.php:194 includes/admin/free-pro.php:222 includes/admin/free-pro.php:300
 msgid "Responsive Gap Controls (Desktop/Tablet/Mobile)"
 msgstr "Controles de espacio responsivos (escritorio/tableta/móvil)"
 
-#: includes/admin/settings-page.php:730
+#: includes/admin/settings-page.php:716
 msgid "Responsive Pro controls for gaps, sizing, focal points, and per-device layout tuning"
 msgstr "Controles adaptables Pro de espaciado, tamaño, puntos focales y ajustes de diseño por dispositivo"
 
@@ -3836,7 +3820,7 @@ msgstr "Altura de fila"
 msgid "Save & Continue"
 msgstr "Guardar y continuar"
 
-#: includes/admin/free-pro.php:272
+#: includes/admin/free-pro.php:257
 msgid "Save & Continue Option: Allows clients to save their progress and continue later"
 msgstr "Opción Guardar y continuar: permite a los clientes guardar su progreso y continuar más tarde"
 
@@ -3966,7 +3950,7 @@ msgstr "Selecciona una imagen para previsualizarla."
 msgid "Select Before Image"
 msgstr "Seleccionar imagen antes"
 
-#: src/background-video-block/edit.js:850 src/image-block/edit.js:1536 src/image-block/edit.js:1679 src/image-row/edit.js:53 src/image-stack/edit.js:54 src/image-stack/edit.js:98
+#: src/background-video-block/edit.js:856 src/image-block/edit.js:1536 src/image-block/edit.js:1679 src/image-row/edit.js:53 src/image-stack/edit.js:54 src/image-stack/edit.js:98
 msgid "Select Image"
 msgstr "Seleccionar imagen"
 
@@ -4010,7 +3994,7 @@ msgstr "Seleccionar miniatura"
 msgid "Select two images for Before & After Block. For best results, use images with the same dimensions (width and height)."
 msgstr "Selecciona dos imágenes para Before & After Block. Para obtener mejores resultados, usa imágenes de las mismas dimensiones (ancho y alto)."
 
-#: src/background-video-block/edit.js:734
+#: src/background-video-block/edit.js:740
 msgid "Select Video"
 msgstr "Seleccionar vídeo"
 
@@ -4026,7 +4010,7 @@ msgstr "Selecciones"
 msgid "Self-hosted"
 msgstr "Alojado en tu sitio"
 
-#: src/background-video-block/edit.js:683
+#: src/background-video-block/edit.js:689
 msgid "Self-Hosted"
 msgstr "Autoalojado"
 
@@ -4085,25 +4069,13 @@ msgstr "Establece la alineación de los botones Guardar y continuar y Enviar."
 msgid "Set background and icon colors for the carousel controls."
 msgstr "Establece los colores de fondo e iconos de los controles del Carousel."
 
-#: includes/admin/free-pro.php:19
-msgid "Set Backup Poster Image"
-msgstr "Establecer imagen de poster de respaldo"
-
 #: includes/pro/php/block-defaults.php:20 src/before-after-block/premium.js:111
 msgid "Set Before & After label position."
 msgstr "Establece la posición de las etiquetas Antes y Después."
 
-#: includes/admin/free-pro.php:104 includes/admin/free-pro.php:204
+#: includes/admin/free-pro.php:89 includes/admin/free-pro.php:189
 msgid "Set Column Amount (Desktop/Tablet/Mobile)"
 msgstr "Establecer cantidad de columnas (escritorio/tableta/movil)"
-
-#: includes/admin/free-pro.php:20
-msgid "Set Custom Block Height on Desktop"
-msgstr "Establecer altura personalizada del bloque en escritorio"
-
-#: includes/admin/free-pro.php:21
-msgid "Set Custom Block Height on Tablet & Mobile"
-msgstr "Establecer altura personalizada del bloque en tableta y movil"
 
 #: src/fbks-helpers/imageProFeatureNotices.js:25
 msgid "Set custom desktop, tablet, and mobile gaps."
@@ -4137,15 +4109,15 @@ msgstr "Establece el radio del borde de la imagen."
 msgid "Set Image border width."
 msgstr "Establece el ancho del borde de la imagen."
 
-#: includes/admin/free-pro.php:28 includes/admin/free-pro.php:102 includes/admin/free-pro.php:131 includes/admin/free-pro.php:156 includes/admin/free-pro.php:187 includes/admin/free-pro.php:202 includes/admin/free-pro.php:233
+#: includes/admin/free-pro.php:13 includes/admin/free-pro.php:87 includes/admin/free-pro.php:116 includes/admin/free-pro.php:141 includes/admin/free-pro.php:172 includes/admin/free-pro.php:187 includes/admin/free-pro.php:218
 msgid "Set Image Resolution"
 msgstr "Establecer resolucion de imagen"
 
-#: includes/admin/free-pro.php:44
+#: includes/admin/free-pro.php:29
 msgid "Set Image resolution on Slides"
 msgstr "Establecer resolución de imagen en las diapositivas"
 
-#: includes/admin/free-pro.php:73
+#: includes/admin/free-pro.php:58
 msgid "Set Image Resolution on Slides"
 msgstr "Establecer resolucion de imagen en las diapositivas"
 
@@ -4153,19 +4125,19 @@ msgstr "Establecer resolucion de imagen en las diapositivas"
 msgid "Set independent desktop, tablet, and mobile heights."
 msgstr "Establezca alturas independientes para computadoras de escritorio, tabletas y dispositivos móviles."
 
-#: includes/admin/free-pro.php:190
+#: includes/admin/free-pro.php:175
 msgid "Set Loupe Shape"
 msgstr "Establecer forma de la loupe"
 
-#: includes/admin/free-pro.php:191
+#: includes/admin/free-pro.php:176
 msgid "Set Loupe Theme (Light & Dark)"
 msgstr "Establecer tema de la loupe (claro y oscuro)"
 
-#: includes/admin/free-pro.php:189
+#: includes/admin/free-pro.php:174
 msgid "Set Magnification Strength"
 msgstr "Establecer intensidad de aumento"
 
-#: includes/admin/free-pro.php:158
+#: includes/admin/free-pro.php:143
 msgid "Set Row Height"
 msgstr "Establecer altura de fila"
 
@@ -4201,7 +4173,7 @@ msgstr "Define la altura del carrusel para este dispositivo en píxeles (px) o e
 msgid "Set the client email address and gallery password in Client Settings."
 msgstr "Establece el correo del cliente y la contraseña de la galería en Ajustes del cliente."
 
-#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:879
+#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:885
 msgid "Set the color for the Overlay."
 msgstr "Establece el color de la superposición."
 
@@ -4233,7 +4205,7 @@ msgstr "Establece la altura (vh) para este tamaño de pantalla."
 msgid "Set the horizontal alignment of carousel controls."
 msgstr "Establece la alineación horizontal de los controles del Carousel."
 
-#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:888
+#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:894
 msgid "Set the level of opacity for the Overlay."
 msgstr "Establece el nivel de opacidad de la superposición."
 
@@ -4277,7 +4249,7 @@ msgstr "Establece el color del texto de la superposición."
 msgid "Set thumbnail aspect ratio."
 msgstr "Establece la relación de aspecto de la miniatura."
 
-#: includes/admin/free-pro.php:289 includes/admin/free-pro.php:312
+#: includes/admin/free-pro.php:274 includes/admin/free-pro.php:297
 msgid "Set Thumbnail Resolution & Aspect Ratio"
 msgstr "Establecer resolucion y relacion de aspecto de la miniatura"
 
@@ -4309,7 +4281,7 @@ msgstr "Define la acción predeterminada de producto de WooCommerce para esta ga
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/admin/settings-page.php:738
+#: includes/admin/settings-page.php:724
 msgid "Settings for reusable watermarks, social sharing sources, and proofing behavior"
 msgstr "Ajustes para marcas de agua reutilizables, servicios para compartir en redes sociales y comportamiento de selección"
 
@@ -4330,7 +4302,7 @@ msgstr "Compartir en %s"
 msgid "Sharing Sources"
 msgstr "Servicios para compartir"
 
-#: includes/admin/free-pro.php:32 src/before-after-block/premium.js:53
+#: includes/admin/free-pro.php:17 src/before-after-block/premium.js:53
 msgid "Show Before & After Labels"
 msgstr "Mostrar etiquetas Antes y Después"
 
@@ -4458,7 +4430,7 @@ msgstr "Velocidad de obturación"
 msgid "Simple"
 msgstr "Simple"
 
-#: includes/admin/free-pro.php:396 includes/pro/admin/global-settings.php:854
+#: includes/admin/free-pro.php:381 includes/pro/admin/global-settings.php:854
 msgid "Single"
 msgstr "Único"
 
@@ -4470,11 +4442,11 @@ msgstr "Tamaño (% del lado corto)"
 msgid "Size & Spacing"
 msgstr "Tamaño y espaciado"
 
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:593 src/background-video-block/edit.js:603
+#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:593 src/background-video-block/edit.js:609
 msgid "Sizing & Focal Point"
 msgstr "Tamaño y punto focal"
 
-#: includes/admin/free-pro.php:61
+#: includes/admin/free-pro.php:46
 msgid "Slide Borders & Rounded Corners"
 msgstr "Bordes y esquinas redondeadas de diapositivas"
 
@@ -4482,7 +4454,7 @@ msgstr "Bordes y esquinas redondeadas de diapositivas"
 msgid "Slide Down"
 msgstr "Deslizar abajo"
 
-#: includes/admin/free-pro.php:62
+#: includes/admin/free-pro.php:47
 msgid "Slide Drop Shadows: Subtle, Soft, Elevated, and Dramatic"
 msgstr "Sombras de diapositivas: sutil, suave, elevada e intensa"
 
@@ -4618,7 +4590,7 @@ msgstr "Botón Enviar"
 msgid "Submitted"
 msgstr "Enviada"
 
-#: includes/admin/free-pro.php:275
+#: includes/admin/free-pro.php:260
 msgid "Submitted Proofing Reports: Review and sort client likes, ratings, flags, and comments"
 msgstr "Informes de selección enviados: revisa y ordena favoritos, valoraciones, indicadores y comentarios de clientes"
 
@@ -4646,11 +4618,7 @@ msgstr "Superior alternativa"
 msgid "Support"
 msgstr "Soporte"
 
-#: includes/admin/free-pro.php:13
-msgid "Support for Self-Hosted & Vimeo Videos"
-msgstr "Compatibilidad con videos autoalojados y de Vimeo"
-
-#: includes/admin/free-pro.php:287 includes/admin/free-pro.php:310
+#: includes/admin/free-pro.php:272 includes/admin/free-pro.php:295
 msgid "Support for Self-Hosted, YouTube, and Vimeo videos"
 msgstr "Compatibilidad con vídeos alojados en tu sitio, YouTube y Vimeo"
 
@@ -4670,7 +4638,7 @@ msgstr "Los archivos SVG no son compatibles con el efecto de lupa. Selecciona un
 msgid "Swap Position"
 msgstr "Intercambiar posición"
 
-#: includes/admin/free-pro.php:265
+#: includes/admin/free-pro.php:250
 msgid "Switch between Grid, Justified, or Masonry layouts"
 msgstr "Cambia entre diseños de cuadrícula, justificado o mampostería"
 
@@ -4710,7 +4678,7 @@ msgstr "Informe del sistema"
 msgid "Tablet"
 msgstr "Tableta"
 
-#: src/background-video-block/edit.js:621 src/background-video-block/edit.js:640 src/background-video-block/edit.js:659
+#: src/background-video-block/edit.js:627 src/background-video-block/edit.js:646 src/background-video-block/edit.js:665
 msgid "Tablet and mobile inherit this value."
 msgstr "Las tabletas y móviles heredan este valor."
 
@@ -4734,11 +4702,11 @@ msgstr "Texto"
 msgid "Text & Border"
 msgstr "Texto y borde"
 
-#: includes/admin/settings-page.php:479
+#: includes/admin/settings-page.php:478
 msgid "Thank you for downloading FolioBlocks. FolioBlocks is a WordPress plugin purpose-built for the block editor and full site editor, giving you the tools to create beautiful photo and video galleries with ease directly in your posts or pages."
 msgstr "Gracias por descargar FolioBlocks. FolioBlocks es un plugin de WordPress creado específicamente para el editor de bloques y el editor del sitio, y te ofrece las herramientas para crear hermosas galerías de fotos y vídeos fácilmente directamente en tus entradas o páginas."
 
-#: includes/admin/settings-page.php:472
+#: includes/admin/settings-page.php:471
 msgid "Thank you for purchasing FolioBlocks Pro. FolioBlocks is purpose-built for the WordPress block editor and Site Editor, giving you the tools to create beautiful photo and video galleries directly in your pages, posts, and templates."
 msgstr "Gracias por comprar FolioBlocks Pro. FolioBlocks está diseñado para el editor de bloques y el editor del sitio de WordPress y ofrece herramientas para crear hermosas galerías de fotos y vídeos directamente en tus páginas, entradas y plantillas."
 
@@ -4898,7 +4866,7 @@ msgstr "Página desconocida"
 msgid "Unknown settings section."
 msgstr "Sección de ajustes desconocida."
 
-#: includes/admin/free-pro.php:419
+#: includes/admin/free-pro.php:404
 msgid "Unlock Pro"
 msgstr "Desbloquear Pro"
 
@@ -4926,15 +4894,15 @@ msgstr "Sin usar"
 msgid "Updated"
 msgstr "Actualizado"
 
-#: includes/admin/settings-page.php:715
+#: includes/admin/settings-page.php:701
 msgid "Upgrade"
 msgstr "Mejorar plan"
 
-#: includes/admin/free-pro.php:420
+#: includes/admin/free-pro.php:405
 msgid "Upgrade to Pro to unlock all of these features."
 msgstr "Actualiza a Pro para desbloquear todas estas funciones."
 
-#: includes/admin/free-pro.php:423 includes/admin/settings-page.php:750
+#: includes/admin/free-pro.php:408 includes/admin/settings-page.php:736
 msgid "Upgrade Today"
 msgstr "Actualizar hoy"
 
@@ -4942,7 +4910,7 @@ msgstr "Actualizar hoy"
 msgid "Upload / Select Image"
 msgstr "Subir / Seleccionar imagen"
 
-#: src/background-video-block/edit.js:954
+#: src/background-video-block/edit.js:960
 msgid "Upload a video, select one from your media library, or insert a URL (including Vimeo)."
 msgstr "Sube un vídeo, selecciona uno de la biblioteca de medios o inserta una URL (incluido Vimeo)."
 
@@ -5027,7 +4995,7 @@ msgstr "Usa las fuentes de los Estilos globales de tu tema."
 msgid "Uses fonts from your theme’s Global Styles."
 msgstr "Usa fuentes de los Estilos globales de tu tema."
 
-#: includes/admin/settings-page.php:445
+#: includes/admin/settings-page.php:444
 #, php-format
 msgid "v%s"
 msgstr "v%s"
@@ -5036,11 +5004,11 @@ msgstr "v%s"
 msgid "Value"
 msgstr "Valor"
 
-#: includes/admin/settings-page.php:803
+#: includes/admin/settings-page.php:789
 msgid "Version"
 msgstr "Versión"
 
-#: includes/admin/free-pro.php:378 includes/admin/settings-page.php:460 includes/admin/system-info.php:325 includes/pro/admin/global-settings.php:962 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
+#: includes/admin/free-pro.php:363 includes/admin/settings-page.php:459 includes/admin/system-info.php:325 includes/pro/admin/global-settings.php:962 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
 #, php-format
 msgid "Version %s"
 msgstr "Versión %s"
@@ -5077,7 +5045,7 @@ msgstr "Vídeo + información del producto"
 msgid "Video and info"
 msgstr "Vídeo e información"
 
-#: includes/admin/free-pro.php:285 includes/admin/settings-page.php:680 includes/pro/php/block-defaults.php:82 src/video-block/block.json:6
+#: includes/admin/free-pro.php:270 includes/admin/settings-page.php:666 includes/pro/php/block-defaults.php:82 src/video-block/block.json:6
 msgid "Video Block"
 msgstr "Bloque de video"
 
@@ -5101,7 +5069,7 @@ msgstr "Contenido de vídeo"
 msgid "Video Gallery"
 msgstr "Galeria de video"
 
-#: includes/admin/free-pro.php:308 includes/admin/settings-page.php:703 includes/pro/php/block-defaults.php:418
+#: includes/admin/free-pro.php:293 includes/admin/settings-page.php:689 includes/pro/php/block-defaults.php:418
 msgid "Video Gallery Block"
 msgstr "Bloque de galeria de video"
 
@@ -5129,11 +5097,11 @@ msgstr "Lightbox de vídeo"
 msgid "Video Lightbox"
 msgstr "Caja de luz de vídeo"
 
-#: includes/admin/free-pro.php:325
+#: includes/admin/free-pro.php:310
 msgid "Video Lightbox Controls: Light/Dark Appearance and Full-Screen playback"
 msgstr "Controles de la caja de luz de vídeo: apariencia clara/oscura y reproducción a pantalla completa"
 
-#: includes/admin/free-pro.php:299
+#: includes/admin/free-pro.php:284
 msgid "Video Lightbox controls: light/dark appearance and fullscreen playback"
 msgstr "Controles de la caja de luz de vídeo: apariencia clara/oscura y reproducción a pantalla completa"
 
@@ -5145,7 +5113,7 @@ msgstr "Solo vídeo"
 msgid "Video Only"
 msgstr "Solo vídeo"
 
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:670
+#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:676
 msgid "Video Settings"
 msgstr "Ajustes de vídeo"
 
@@ -5153,7 +5121,7 @@ msgstr "Ajustes de vídeo"
 msgid "Video source"
 msgstr "Origen del vídeo"
 
-#: src/background-video-block/edit.js:674
+#: src/background-video-block/edit.js:680
 msgid "Video Source"
 msgstr "Fuente de vídeo"
 
@@ -5182,7 +5150,7 @@ msgstr "URL del vídeo"
 msgid "Video: %1$s"
 msgstr "Vídeo: %1$s"
 
-#: includes/admin/settings-page.php:773
+#: includes/admin/settings-page.php:759
 msgid "View all news"
 msgstr "Ver todas las noticias"
 
@@ -5190,7 +5158,7 @@ msgstr "Ver todas las noticias"
 msgid "View all Sessions"
 msgstr "Ver todas las sesiones"
 
-#: includes/admin/settings-page.php:837
+#: includes/admin/settings-page.php:823
 msgid "View Full Changelog"
 msgstr "Ver registro de cambios completo"
 
@@ -5210,15 +5178,15 @@ msgstr "Visualizando"
 msgid "Viewing Now"
 msgstr "Visualizando ahora"
 
-#: includes/pro/php/block-defaults.php:31 src/background-video-block/edit.js:687
+#: includes/pro/php/block-defaults.php:31 src/background-video-block/edit.js:693
 msgid "Vimeo"
 msgstr "Vimeo"
 
-#: src/background-video-block/edit.js:927
+#: src/background-video-block/edit.js:933
 msgid "Vimeo background video"
 msgstr "Vídeo de fondo de Vimeo"
 
-#: src/background-video-block/edit.js:754
+#: src/background-video-block/edit.js:760
 msgid "Vimeo URL"
 msgstr "URL de Vimeo"
 
@@ -5246,15 +5214,15 @@ msgstr "Imagen de marca de agua"
 msgid "Watermark Overlay"
 msgstr "Superposición de marca de agua"
 
-#: includes/admin/settings-page.php:737
+#: includes/admin/settings-page.php:723
 msgid "Watermark overlays for gallery images and lightbox images, managed from Settings"
 msgstr "Superposiciones de marca de agua para imágenes de galerías y cajas de luz, gestionadas desde Ajustes"
 
-#: includes/admin/free-pro.php:63 includes/admin/free-pro.php:92 includes/admin/free-pro.php:121 includes/admin/free-pro.php:177 includes/admin/free-pro.php:223 includes/admin/free-pro.php:250 includes/admin/free-pro.php:277
+#: includes/admin/free-pro.php:48 includes/admin/free-pro.php:77 includes/admin/free-pro.php:106 includes/admin/free-pro.php:162 includes/admin/free-pro.php:208 includes/admin/free-pro.php:235 includes/admin/free-pro.php:262
 msgid "Watermark Overlays: Display custom watermarks on gallery images and lightbox images"
 msgstr "Superposiciones de marca de agua: muestra marcas personalizadas en imágenes de galerías y cajas de luz"
 
-#: includes/admin/free-pro.php:147
+#: includes/admin/free-pro.php:132
 msgid "Watermark Overlays: Display custom watermarks on images"
 msgstr "Superposiciones de marca de agua: muestra marcas personalizadas en imágenes"
 
@@ -5270,7 +5238,7 @@ msgstr "Marca de agua guardada."
 msgid "Watermarks"
 msgstr "Marcas de agua"
 
-#: src/background-video-block/edit.js:771
+#: src/background-video-block/edit.js:777
 msgid "We could not detect a Vimeo video ID from this URL yet. The front end may fall back to the poster until a valid Vimeo URL is provided."
 msgstr "Aún no se ha podido detectar un ID de vídeo de Vimeo en esta URL. La página publicada puede mostrar la imagen de portada hasta que se proporcione una URL válida de Vimeo."
 
@@ -5278,7 +5246,7 @@ msgstr "Aún no se ha podido detectar un ID de vídeo de Vimeo en esta URL. La p
 msgid "Website"
 msgstr "Sitio web"
 
-#: includes/admin/settings-page.php:469
+#: includes/admin/settings-page.php:468
 msgid "Welcome to FolioBlocks:"
 msgstr "Bienvenido a FolioBlocks:"
 
@@ -5318,7 +5286,7 @@ msgstr "Ganadora alternativa"
 msgid "WooCommerce Integration"
 msgstr "Integración con WooCommerce"
 
-#: includes/admin/settings-page.php:736
+#: includes/admin/settings-page.php:722
 msgid "WooCommerce integration for image galleries, Image Block, Video Block, and Video Gallery"
 msgstr "Integración de WooCommerce para galerías de imágenes, Image Block, Video Block y Video Gallery"
 
@@ -5326,7 +5294,7 @@ msgstr "Integración de WooCommerce para galerías de imágenes, Image Block, Vi
 msgid "WooCommerce Product"
 msgstr "Producto de WooCommerce"
 
-#: includes/admin/free-pro.php:293 includes/admin/free-pro.php:316
+#: includes/admin/free-pro.php:278 includes/admin/free-pro.php:301
 msgid "WooCommerce product linking for videos"
 msgstr "Enlaces a productos de WooCommerce para vídeos"
 
