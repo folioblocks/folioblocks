@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FolioBlocks 1.6.0-beta.6\n"
+"Project-Id-Version: FolioBlocks 1.6.0\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-11-23 14:32:10+0000\n"
-"PO-Revision-Date: 2026-11-23 14:32:10+0000\n"
+"POT-Creation-Date: 2026-12-04 07:43:33+0000\n"
+"PO-Revision-Date: 2026-12-04 07:43:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -513,7 +513,7 @@ msgstr "Image avant"
 msgid "Before/After Label Position"
 msgstr "Position du libelle avant/apres"
 
-#: includes/admin/system-info.php:340
+#: includes/admin/system-info.php:342
 msgid "Below you can find your server configuration, active FolioBlocks Settings, and customized Global Block Defaults. Copy and paste this information when requesting support. Client credentials and watermark image URLs are excluded."
 msgstr "Vous trouverez ci-dessous la configuration du serveur, les réglages FolioBlocks actifs et les valeurs globales personnalisées des blocs. Copiez ces informations pour toute demande d’assistance. Les identifiants clients et les URL des images de filigrane sont exclus."
 
@@ -1131,7 +1131,7 @@ msgstr "Alignement des contrôles"
 msgid "Copy Link"
 msgstr "Copier le lien"
 
-#: includes/admin/system-info.php:355
+#: includes/admin/system-info.php:357
 msgid "Copy to clipboard"
 msgstr "Copier dans le presse-papiers"
 
@@ -1911,7 +1911,7 @@ msgstr "Point focal X (gauche - droite)"
 msgid "Focal Point Y (Up - Down)"
 msgstr "Point focal Y (haut - bas)"
 
-#: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:327 includes/admin/system-info.php:329 includes/pro/admin/global-settings.php:964 includes/pro/admin/global-settings.php:965 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
+#: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:329 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:964 includes/pro/admin/global-settings.php:965 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
 msgid "FolioBlocks"
 msgstr "FolioBlocks"
 
@@ -3448,7 +3448,7 @@ msgstr "Miniature précédente"
 msgid "Private Client Proofing Galleries"
 msgstr "Galeries de sélection privées pour les clients"
 
-#: includes/admin/settings-page.php:462 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:965
+#: includes/admin/settings-page.php:462 includes/admin/system-info.php:333 includes/pro/admin/global-settings.php:965
 msgid "Pro"
 msgstr "Pro"
 
@@ -3598,7 +3598,7 @@ msgstr "Achetez une licence FolioBlocks dès aujourd'hui et profitez du meilleur
 msgid "Purple"
 msgstr "Violet"
 
-#: includes/admin/free-pro.php:414 includes/admin/settings-page.php:767 includes/admin/system-info.php:362
+#: includes/admin/free-pro.php:414 includes/admin/settings-page.php:767 includes/admin/system-info.php:364
 msgid "Quick Links:"
 msgstr "Liens rapides :"
 
@@ -4666,11 +4666,11 @@ msgstr "Synchronisation…"
 msgid "System Info"
 msgstr "Informations systeme"
 
-#: folioblocks.php:550 includes/admin/system-info.php:333
+#: folioblocks.php:550 includes/admin/system-info.php:335
 msgid "System Information"
 msgstr "Informations système"
 
-#: includes/admin/system-info.php:339
+#: includes/admin/system-info.php:341
 msgid "System Report"
 msgstr "Rapport système"
 
@@ -5008,7 +5008,7 @@ msgstr "Valeur"
 msgid "Version"
 msgstr "Version"
 
-#: includes/admin/free-pro.php:363 includes/admin/settings-page.php:459 includes/admin/system-info.php:325 includes/pro/admin/global-settings.php:962 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
+#: includes/admin/free-pro.php:363 includes/admin/settings-page.php:459 includes/admin/system-info.php:327 includes/pro/admin/global-settings.php:962 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
 #, php-format
 msgid "Version %s"
 msgstr "Version %s"

@@ -32,7 +32,7 @@ The free version includes the core gallery and media blocks. **FolioBlocks Pro**
 * **Justified Gallery Block** – Professional row-based gallery with balanced heights
 * **Masonry Gallery Block** – Pinterest-style vertical gallery layout
 * **Modular Gallery Block (Pro Only)** – Build custom, magazine-style image layouts with support for nested rows and image stacks
-* **Proofing Gallery Block (Business & Agency Plans Only)** - Let clients review private galleries, save progress, submit selections, flag favorites, and leave comments
+* **Proofing Gallery Block (Business & Agency Plans Only)** - Let clients review private galleries, save progress, submit selections, mark favorites, assign star ratings and color flags, and leave comments
 * **Video Block** - Display a single video with custom thumbnail, lightbox playback, captions, and optional WooCommerce linking
 * **Video Gallery Block** – Showcase YouTube, Vimeo, or self-hosted videos, with Pro support for Bunny.net Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia
 
@@ -46,26 +46,30 @@ The free version includes the core gallery and media blocks. **FolioBlocks Pro**
 
 = Pro Features =
 
-* **Private client proofing galleries** with password protection, Grid, Justified, and Masonry layouts, Save & Continue, final submission, and admin session reports
+* **Private client proofing galleries (Business & Agency plans)** with password protection, Grid, Justified, and Masonry layouts, Save & Continue, final submission, and admin session reports
 * **Watermark overlays** for gallery images and lightbox views
 * **Social sharing controls** for lightboxes and hover overlays
 * **Lightbox image counters and zoom controls** with cursor or trackpad panning
 * **Advanced Pro video provider support** for Bunny.net Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia
 * **Global Page/Post media defaults** for lazy loading, right-click protection, and drag-to-save protection on newly added compatible FolioBlocks content, with per-Page/Post overrides
 * **Block transforms** to convert galleries and supported media blocks in one click
-* **Custom image click actions** for media files, custom URLs, Page/Post links, downloads, lightbox, and WooCommerce products
+* **Global Block Defaults** with autosaving, per-block resets, and Customized badges. Set starting layouts, playback, click actions, overlays, and styles for new blocks without changing existing content
+* **Custom image click actions** for media files, custom URLs, Page/Post links, downloads, image and video lightboxes, and WooCommerce products
+* **Video lightboxes from image thumbnails** in Image Block and all six photo galleries, with per-image video sources, configurable play buttons, and mixed image/video navigation
 * **Per-image click and hover overrides** inside galleries
 * **Gallery image filtering** with per-image category assignment
 * **WooCommerce product integration** for images and videos
 * **Download full-resolution images**
 * **Randomize image order**
-* **Seamless looping** for Carousel Gallery
+* **Seamless looping, responsive custom heights in px or vh, and left/right autoplay direction** for Carousel Gallery
 * **Disable right-click & image dragging content protection**
 * **Lazy load images** for faster performance
 * **Hover effects, gradient overlays, overlay entrances, and typography controls**
 * **EXIF metadata display** in lightboxes and hover overlays
+* **Media Library Sync and Refresh** to save Image Block titles, captions, and alternative text to the Media Library, or retrieve the latest text and EXIF data
+* **Media Metadata tools (Business & Agency plans)** to import embedded JPEG/XMP ratings, color classes, labels, and EXIF data, edit Media Library values, choose color-class palettes, and scan existing images without modifying image files
 * **Light and Dark lightbox appearances**, fullscreen viewing, swipe navigation, image counters, zoom, and combined title, caption, and EXIF layouts
-* **Proofing workflow tools** including hearts, color flags, comments, proofing filters, admin status badges, PDF-friendly reports, and optional admin email notifications
+* **Proofing workflow tools (Business & Agency plans)** including hearts, client star ratings, Simple/Advanced color flags, comments, feedback filters, admin status badges, sortable session reports, PDF-friendly reports, and optional admin email notifications
 * **Password protection controls** for Posts and Pages
 * **Responsive desktop, tablet, and mobile gallery gaps**
 * **List View thumbnails** for easier gallery reordering
@@ -101,7 +105,16 @@ FolioBlocks is a collection of **modern, responsive gallery and media blocks** b
 Yes. FolioBlocks is designed to work with **all modern WordPress themes**. For best results, we recommend using a block theme that supports **Full Site Editing**.
 
 = What’s the difference between the free and Pro versions? =
-The free version includes all the core blocks with the exception of the **Modular Gallery** and **Proofing Gallery**. The Pro version includes Modular Gallery and unlocks additional premium features across supported blocks, including **Gallery Filtering, WooCommerce integration, Image Downloads, Randomize Image Order, Lightbox Captions, Lightbox Zoom, Image Counters, Watermark Overlays, Social Sharing, Right-Click Disable, Disable Drag To Save, Lazy Load**, and more. The Proofing Gallery is available on Business and Agency plans.
+The free version includes all the core blocks with the exception of the **Modular Gallery** and **Proofing Gallery**. The Pro version includes Modular Gallery and unlocks additional premium features across supported blocks, including **Gallery Filtering, WooCommerce integration, Image Downloads, Randomize Image Order, Lightbox Captions, Lightbox Zoom, Image Counters, Watermark Overlays, Social Sharing, Right-Click Disable, Disable Drag To Save, Lazy Load**, and more. Proofing Gallery and Media Metadata tools are available on Business and Agency plans. All paid plans include Global Block Defaults, video lightboxes from image thumbnails, and Carousel custom height and autoplay direction controls.
+
+= Will Global Block Defaults change my existing galleries? =
+No. Global Block Defaults provide starting settings for newly inserted, unconfigured blocks. Existing and populated galleries keep their settings. Proofing Gallery defaults require a Business or Agency plan.
+
+= Can I open videos from images in a photo gallery? =
+Yes. With Pro, choose **Play Video in Lightbox** for Image Block or a supported photo gallery, then assign a supported provider URL or self-hosted video to each image. Images remain the thumbnails, and a gallery can include both image and video lightbox slides.
+
+= What happens to existing Background Video blocks in 1.6.0? =
+The Background Video Block is retired and hidden from the inserter. Existing blocks remain editable and functional in 1.6.0, but the block will be removed completely in 1.7.0. Rebuild these sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
 
 = Can I use FolioBlocks with page builders like Elementor or Divi? =
 FolioBlocks is built specifically for the **WordPress Block Editor (Gutenberg)**. It will not work inside Elementor, Divi, or other third-party page builders.
@@ -134,13 +147,15 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 
 = 1.6.0 =
 * Background Video Block is retired: hidden from the inserter and removed from the Dashboard listings. Existing blocks remain editable and continue working in 1.6.0. It will be removed completely in 1.7.0. Rebuild existing sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
-
 * Video lightboxes in image galleries: Image Block and all six photo galleries can open provider-hosted or self-hosted videos from image thumbnails. Includes toolbar editing, configurable play icons, overlay play buttons, and mixed image/video navigation.
 * Global Block Defaults: Shared starting settings for image, video, gallery, Before & After, Loupe, and Proofing blocks. Includes autosaving, resets, conditional controls, and Customized badges. Defaults apply to new content while preserving existing blocks.
 * Expanded Proofing Gallery: Optional client star ratings and filtering, Simple/Advanced color flags, retained gallery palettes, and improved feedback controls. Session reports now support sorting and clearer ratings, flags, and enabled-feedback columns.
-* Carousel Gallery Block now supports user defined custom heigh values and includes a new option to set scroll direction for Autoplay. 
+* Carousel Gallery (Pro): Added responsive custom heights in px or vh and left/right autoplay direction, with matching Global Block Defaults.
+* Media Library Refresh (Pro): Retrieve the latest Image Block title, caption, alternative text, and EXIF data from the Media Library alongside the existing Sync action.
 * Media metadata tools: Import and inspect embedded ratings, color classes, labels, and EXIF information. Includes editable Media Library values, palette presets, access controls, and scanning existing images without modifying their files. These tools are restricted to Business and Agency plans.
 * WordPress compatibility and navigation: WordPress 7.2 responsive editing integration, grouped layout controls, and support for Interactivity API page navigation across all blocks, including initialization and cleanup.
+* Gallery fixes: Corrected Video Gallery filtering, Carousel editor autoplay, looped hover overlays and social sharing, and Filmstrip social sharing icons. Video Block thumbnails now honor the selected resolution.
+* Media metadata fix: Corrected zero shutter-speed values using fallback EXIF fields, including previously imported values without rescanning.
 * Settings, editor, and maintenance improvements: Redesigned Global Settings, expanded System Info reports, clearer click/hover style sections, standardized icons, and removal of legacy pb- folder/admin naming while preserving saved-content compatibility.
 
 = 1.5.2 =
