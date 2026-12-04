@@ -7,16 +7,22 @@ function getImageAspectRatio( img ) {
 		return 0;
 	}
 
-	const width =
-		img.naturalWidth ||
-		parseFloat( img.getAttribute( 'width' ) ) ||
-		img.width ||
-		0;
-	const height =
-		img.naturalHeight ||
-		parseFloat( img.getAttribute( 'height' ) ) ||
-		img.height ||
-		0;
+	// With sizes="auto", Safari can density-correct and round natural sizes
+	// from the rendered width. Feeding those values back into layout can make
+	// an observed image resize repeatedly. Attachment dimensions stay stable.
+	const attributeWidth = parseFloat( img.getAttribute( 'width' ) );
+	const attributeHeight = parseFloat( img.getAttribute( 'height' ) );
+	if (
+		attributeWidth > 0 &&
+		attributeHeight > 0 &&
+		Number.isFinite( attributeWidth ) &&
+		Number.isFinite( attributeHeight )
+	) {
+		return attributeWidth / attributeHeight;
+	}
+
+	const width = img.naturalWidth || img.width || 0;
+	const height = img.naturalHeight || img.height || 0;
 
 	return width > 0 && height > 0 ? width / height : 1;
 }

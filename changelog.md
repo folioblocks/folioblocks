@@ -4,6 +4,10 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-04
+### Fixed
+- Fixed a bug in Modular Gallery Block when viewed in the Safari web brwoser. 
+
 ## [1.6.0] - 2026-11-23
 ### Deprecated
 - Retired Background Video Block: hidden from the inserter and removed from Dashboard block listings, the Free vs Pro comparison, and Global Block Defaults on the Settings page. Existing blocks remain registered, editable, and functional throughout 1.6.0.

@@ -399,6 +399,18 @@ window.navigate = ( url ) => store( 'core/router' ).actions.navigate( url );
 		await page.goto( base + '/modular' );
 		await settled();
 		check( await geometry() );
+		// Model Safari's rounded, density-corrected natural dimensions for
+		// sizes="auto". Reflows must retain the attachment's aspect ratio.
+		const beforeNaturalChange = await geometry();
+		await page.evaluate( () => {
+			document.querySelectorAll( '.pb-modular-gallery img' ).forEach( ( image ) => {
+				Object.defineProperty( image, 'naturalWidth', { configurable: true, get: () => 153 } );
+				Object.defineProperty( image, 'naturalHeight', { configurable: true, get: () => 103 } );
+			} );
+			document.querySelector( '.pb-modular-gallery' ).dispatchEvent( new Event( 'pb:modular:reflow' ) );
+		} );
+		await settled();
+		assert.deepEqual( await geometry(), beforeNaturalChange );
 		assert.deepEqual( errors, [] );
 		console.log(
 			'PASS: Modular rows/stacks/nested rows, geometry and gaps, mobile collapse and restore, grouped lightbox, protections, multiple/empty/broken/pending/hidden galleries, cleanup, back/repeated navigation and direct loading.'

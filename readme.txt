@@ -5,7 +5,7 @@ Tags: gallery, image gallery, photo gallery, video gallery, lightbox,
 Tested up to:      7.2
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag:        1.6.0
+Stable tag:        1.6.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,9 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 6. Video Gallery block populated with images
 
 == Changelog ==
+
+= 1.6.0 =
+* Fixes a bug in Safari with the Modular Gallery Block
 
 = 1.6.0 =
 * Background Video Block is retired: hidden from the inserter and removed from the Dashboard listings. Existing blocks remain editable and continue working in 1.6.0. It will be removed completely in 1.7.0. Rebuild existing sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
