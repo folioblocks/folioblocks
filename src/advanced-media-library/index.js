@@ -1,0 +1,579 @@
+import {
+	createContext,
+	createRoot,
+	useContext,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
+import { decodeEntities } from '@wordpress/html-entities';
+import { __, sprintf } from '@wordpress/i18n';
+import { Button, Notice, Spinner } from '@wordpress/components';
+import { Icon, stack, image, video, audio, file } from '@wordpress/icons';
+import { DataViews } from '@wordpress/dataviews/wp';
+import { getMediaPreview } from './preview.mjs';
+import { OrganizationSidebar, AssignmentDialog } from './organization.js';
+import { DeleteMediaDialog } from './delete-media';
+import { useMediaDrag } from './use-media-drag';
+import { VideoPreview } from './video-preview';
+import './style.scss';
+
+const fileTypes = [
+	['all', __('All', 'folioblocks'), stack],
+	['image', __('Images', 'folioblocks'), image],
+	['video', __('Video', 'folioblocks'), video],
+	['audio', __('Audio', 'folioblocks'), audio],
+	['document', __('Documents', 'folioblocks'), file],
+];
+const defaultLayouts = { grid: { layout: { mediaFit: 'contain' } }, table: {} };
+const viewConfig = { perPageSizes: [20, 40, 100], mediaFitControl: true };
+const MediaDragContext = createContext(null);
+
+function MediaPreview({ item, compact = false, onPlaybackChange }) {
+	const preview = getMediaPreview(item);
+	const imageRef = useRef(null);
+	const [sizes, setSizes] = useState('(max-width: 782px) 80vw, 320px');
+	useEffect(() => {
+		if (!imageRef.current) return;
+		const observer = new ResizeObserver(([entry]) => {
+			if (entry.contentRect.width > 0)
+				setSizes(`${Math.ceil(entry.contentRect.width)}px`);
+		});
+		observer.observe(imageRef.current);
+		return () => observer.disconnect();
+	}, [preview?.src]);
+	if (item.mime_type?.startsWith('video/'))
+		return (
+			<VideoPreview
+				item={item}
+				compact={compact}
+				onPlaybackChange={onPlaybackChange}
+			/>
+		);
+	return preview ? (
+		<img
+			ref={imageRef}
+			className="fbks-media-preview"
+			{...preview}
+			sizes={preview.srcSet ? sizes : undefined}
+			alt=""
+			loading="lazy"
+			decoding="async"
+			draggable={false}
+		/>
+	) : (
+		<Icon icon={file} size={48} />
+	);
+}
+function DraggableMediaPreview({ item }) {
+	const drag = useContext(MediaDragContext);
+	const compact = drag.viewType === 'table';
+	const [playing, setPlaying] = useState(false);
+	return (
+		<div
+			className="fbks-media-draggable"
+			{...(playing && !compact
+				? { draggable: false }
+				: drag.sourceProps(item.id))}
+		>
+			<MediaPreview
+				item={item}
+				compact={compact}
+				onPlaybackChange={setPlaying}
+			/>
+		</div>
+	);
+}
+const fields = [
+	{
+		id: 'title',
+		type: 'text',
+		label: __('Title', 'folioblocks'),
+		getValue: ({ item }) =>
+			decodeEntities(item.title.raw || item.title.rendered || ''),
+		render: ({ item }) => (
+			<a href={`post.php?post=${item.id}&action=edit`}>
+				{decodeEntities(item.title.raw || item.title.rendered || '') ||
+					__('Untitled', 'folioblocks')}
+			</a>
+		),
+		enableHiding: false,
+	},
+	{
+		id: 'preview',
+		label: __('Preview', 'folioblocks'),
+		enableHiding: false,
+		enableSorting: false,
+		enableGlobalSearch: false,
+		render: DraggableMediaPreview,
+	},
+	{
+		id: 'mime_type',
+		type: 'text',
+		label: __('Type', 'folioblocks'),
+		enableSorting: false,
+	},
+	{ id: 'date', type: 'datetime', label: __('Uploaded', 'folioblocks') },
+];
+
+function App() {
+	const [fileType, setFileType] = useState('all');
+	const [category, setCategory] = useState(0);
+	const [activeTag, setActiveTag] = useState(0);
+	const [organization, setOrganization] = useState(null);
+	const [organizationLoading, setOrganizationLoading] = useState(true);
+	const [organizationError, setOrganizationError] = useState('');
+	const [organizationRefresh, setOrganizationRefresh] = useState(0);
+	const [selection, setSelection] = useState([]);
+	const [assignment, setAssignment] = useState(null);
+	const [deletion, setDeletion] = useState(null);
+	const [notice, setNotice] = useState(null);
+	const [view, setView] = useState({
+		type: 'grid',
+		search: '',
+		page: 1,
+		perPage: 40,
+		sort: { field: 'date', direction: 'desc' },
+		titleField: 'title',
+		mediaField: 'preview',
+		layout: { mediaFit: 'contain' },
+		fields: ['mime_type', 'date'],
+	});
+	const [result, setResult] = useState({ items: [], total: 0, total_pages: 0 });
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState('');
+	const [refresh, setRefresh] = useState(0);
+	useEffect(() => {
+		const controller = new AbortController();
+		setOrganizationLoading(true);
+		setOrganizationError('');
+		apiFetch({
+			path: '/folioblocks/v1/media-library/organization',
+			signal: controller.signal,
+		})
+			.then((response) => {
+				if (!controller.signal.aborted) setOrganization(response);
+			})
+			.catch((failure) => {
+				if (!controller.signal.aborted)
+					setOrganizationError(
+						failure.message || __('Could not load organization.', 'folioblocks')
+					);
+			})
+			.finally(() => {
+				if (!controller.signal.aborted) setOrganizationLoading(false);
+			});
+		return () => controller.abort();
+	}, [organizationRefresh]);
+	useEffect(() => {
+		const controller = new AbortController();
+		setLoading(true);
+		setError('');
+		const timer = setTimeout(async () => {
+			try {
+				const response = await apiFetch({
+					path: addQueryArgs('/folioblocks/v1/media-library/items', {
+						page: view.page,
+						per_page: view.perPage,
+						search: view.search,
+						file_type: fileType,
+						orderby: view.sort.field,
+						order: view.sort.direction,
+						category,
+						tag: activeTag,
+					}),
+					signal: controller.signal,
+				});
+				if (!controller.signal.aborted) {
+					setResult(response);
+					const visible = new Set(
+						response.items.map((item) => String(item.id))
+					);
+					setSelection((previous) => previous.filter((id) => visible.has(id)));
+				}
+			} catch (failure) {
+				if (!controller.signal.aborted)
+					setError(
+						failure.message || __('Could not load media.', 'folioblocks')
+					);
+			} finally {
+				if (!controller.signal.aborted) setLoading(false);
+			}
+		}, 250);
+		return () => {
+			clearTimeout(timer);
+			controller.abort();
+		};
+	}, [
+		fileType,
+		category,
+		activeTag,
+		view.page,
+		view.perPage,
+		view.search,
+		view.sort.field,
+		view.sort.direction,
+		refresh,
+	]);
+	const changeView = (next) => {
+		if (
+			next.page !== view.page ||
+			next.perPage !== view.perPage ||
+			next.search !== view.search ||
+			next.sort.field !== view.sort.field ||
+			next.sort.direction !== view.sort.direction
+		)
+			setSelection([]);
+		setView((previous) => ({
+			...next,
+			page:
+				next.search !== previous.search ||
+				next.perPage !== previous.perPage ||
+				next.sort.field !== previous.sort.field ||
+				next.sort.direction !== previous.sort.direction
+					? 1
+					: next.page,
+		}));
+	};
+	const selectTerm = (kind, id) => {
+		if (kind === 'category') setCategory(id);
+		else setActiveTag(id);
+		setSelection([]);
+		setView((previous) => ({ ...previous, page: 1 }));
+	};
+	const termSaved = ({ kind, id, deleted, queryChanged }) => {
+		if (deleted && kind === 'category' && category === id) setCategory(0);
+		if (deleted && kind === 'tag' && activeTag === id) setActiveTag(0);
+		setOrganizationRefresh((value) => value + 1);
+		if (queryChanged) {
+			setRefresh((value) => value + 1);
+			setView((previous) => ({ ...previous, page: 1 }));
+			setSelection([]);
+		}
+		setNotice({
+			status: 'success',
+			text: deleted
+				? __('Deleted. Files remain in the library.', 'folioblocks')
+				: __('Saved.', 'folioblocks'),
+		});
+	};
+	const assignmentSaved = (outcomes, retry = null) => {
+		const changed = outcomes.filter(
+			(entry) => entry.status === 'changed'
+		).length;
+		const unchanged = outcomes.filter(
+			(entry) => entry.status === 'unchanged'
+		).length;
+		const failed = outcomes.filter((entry) => entry.status === 'failed');
+		setNotice({
+			status: failed.length ? 'warning' : 'success',
+			text: sprintf(
+				__('%1$d updated, %2$d already matched, %3$d failed.', 'folioblocks'),
+				changed,
+				unchanged,
+				failed.length
+			),
+			retry:
+				retry && failed.length
+					? { ...retry, ids: failed.map((entry) => entry.id) }
+					: null,
+		});
+		setSelection(failed.map((entry) => String(entry.id)));
+		setRefresh((value) => value + 1);
+		setOrganizationRefresh((value) => value + 1);
+		setView((previous) => ({ ...previous, page: 1 }));
+	};
+	const performDrop = async ({ kind, termId, ids }) => {
+		setNotice({
+			status: 'info',
+			text: __('Adding assignment…', 'folioblocks'),
+		});
+		try {
+			const response = await apiFetch({
+				path: '/folioblocks/v1/media-library/assignments',
+				method: 'POST',
+				data: { kind, operation: 'add', ids, term_ids: [termId] },
+			});
+			assignmentSaved(response.results, { kind, termId, ids });
+		} catch (failure) {
+			setSelection(ids.map(String));
+			setNotice({
+				status: 'error',
+				text:
+					failure.message || __('Could not save this change.', 'folioblocks'),
+				retry: { kind, termId, ids },
+			});
+			// The server may have applied the write before a connection failed.
+			setRefresh((value) => value + 1);
+			setOrganizationRefresh((value) => value + 1);
+		}
+	};
+	const drag = useMediaDrag({
+		selection,
+		enabled:
+			!!organization?.can_assign &&
+			!loading &&
+			!error &&
+			!organizationLoading &&
+			!organizationError &&
+			!assignment &&
+			!deletion,
+		onDrop: performDrop,
+	});
+	const organizationActions = organization?.can_assign
+		? ['category', 'tag'].flatMap((kind) =>
+				['add', 'remove'].map((operation) => ({
+					id: `${operation}-${kind}`,
+					label:
+						operation === 'remove'
+							? kind === 'category'
+								? __('Remove category', 'folioblocks')
+								: __('Remove tag', 'folioblocks')
+							: kind === 'category'
+								? __('Add category', 'folioblocks')
+								: __('Add tag', 'folioblocks'),
+					supportsBulk: true,
+					disabled: drag.busy || loading || !!error,
+					callback: (items) =>
+						setAssignment({
+							kind,
+							operation,
+							ids: items.map((item) => String(item.id)),
+						}),
+				}))
+			)
+		: [];
+	const collectionFields = [
+		...fields,
+		...[
+			['fbks_categories', 'categories', __('Categories', 'folioblocks')],
+			['fbks_tags', 'tags', __('Tags', 'folioblocks')],
+		].map(([id, key, label]) => ({
+			id,
+			label,
+			enableSorting: false,
+			enableGlobalSearch: false,
+			getValue: ({ item }) =>
+				(organization?.[key] || [])
+					.filter((term) => item[id]?.includes(term.id))
+					.map((term) => term.name)
+					.join(', '),
+		})),
+	];
+	return (
+		<>
+			<header className="fbks-media-header">
+				<h1>{__('Advanced Media Library', 'folioblocks')}</h1>
+				<Button variant="secondary" href="media-new.php">
+					{__('Add Media', 'folioblocks')}
+				</Button>
+			</header>
+			{notice && (
+				<Notice
+					status={notice.status}
+					onRemove={() => setNotice(null)}
+					actions={
+						notice.retry
+							? [
+									{
+										label: __('Retry', 'folioblocks'),
+										disabled: drag.busy || loading || organizationLoading,
+										onClick: () => drag.assign(notice.retry),
+									},
+								]
+							: []
+					}
+				>
+					{notice.text}
+				</Notice>
+			)}
+			{drag.count > 0 && (
+				<p role="status" className="fbks-media-drag-help">
+					{sprintf(__('%d selected files', 'folioblocks'), drag.count)}.{' '}
+					{__(
+						'Drop onto a category or tag to add an assignment.',
+						'folioblocks'
+					)}
+				</p>
+			)}
+			<div className="fbks-media-workspace">
+				<aside aria-label={__('Media navigation', 'folioblocks')}>
+					<h2>{__('File Types', 'folioblocks')}</h2>
+					{fileTypes.map(([value, label, icon]) => (
+						<Button
+							key={value}
+							icon={icon}
+							aria-current={fileType === value ? 'page' : undefined}
+							onClick={() => {
+								setFileType(value);
+								setSelection([]);
+								setView((previous) => ({ ...previous, page: 1 }));
+							}}
+						>
+							{label}
+						</Button>
+					))}
+					<OrganizationSidebar
+						organization={organization}
+						loading={organizationLoading}
+						error={organizationError}
+						onRetry={() => setOrganizationRefresh((value) => value + 1)}
+						category={category}
+						activeTag={activeTag}
+						onSelect={selectTerm}
+						onSaved={termSaved}
+						drag={drag}
+					/>
+					<section
+						className="fbks-media-totals"
+						aria-busy={organizationLoading}
+					>
+						<h2>{__('Library totals', 'folioblocks')}</h2>
+						<dl>
+							<div className="fbks-media-totals-total">
+								<dt>{__('Total files', 'folioblocks')}</dt>
+								<dd>
+									{organizationLoading || organizationError
+										? '—'
+										: (organization?.totals?.total?.toLocaleString() ?? '—')}
+								</dd>
+							</div>
+							{[
+								...fileTypes.slice(1),
+								['other', __('Other files', 'folioblocks')],
+							].map(([type, label]) => {
+								const count = organization?.totals?.types?.[type] || 0;
+								return !organizationLoading &&
+									!organizationError &&
+									count > 0 ? (
+									<div key={type}>
+										<dt>{label}</dt>
+										<dd>{count.toLocaleString()}</dd>
+									</div>
+								) : null;
+							})}
+						</dl>
+					</section>
+				</aside>
+				<main
+					aria-label={__('Media collection', 'folioblocks')}
+					aria-busy={loading}
+				>
+					{category || activeTag ? (
+						<div className="fbks-media-filter-summary">
+							{category ? (
+								<Button
+									variant="tertiary"
+									onClick={() => selectTerm('category', 0)}
+								>
+									{sprintf(
+										__('Category: %s ×', 'folioblocks'),
+										organization?.categories.find(
+											(term) => term.id === category
+										)?.name || '…'
+									)}
+								</Button>
+							) : null}
+							{activeTag ? (
+								<Button variant="tertiary" onClick={() => selectTerm('tag', 0)}>
+									{sprintf(
+										__('Tag: %s ×', 'folioblocks'),
+										organization?.tags.find((term) => term.id === activeTag)
+											?.name || '…'
+									)}
+								</Button>
+							) : null}
+						</div>
+					) : null}
+					{error && (
+						<Notice
+							status="error"
+							isDismissible={false}
+							actions={[
+								{
+									label: __('Retry', 'folioblocks'),
+									onClick: () => setRefresh((value) => value + 1),
+								},
+							]}
+						>
+							{error}
+						</Notice>
+					)}
+					<div role="status" className="fbks-media-status">
+						{loading ? (
+							<>
+								<Spinner />
+								{__('Loading media…', 'folioblocks')}
+							</>
+						) : null}
+					</div>
+					<MediaDragContext.Provider value={{ ...drag, viewType: view.type }}>
+						<DataViews
+							data={result.items}
+							fields={collectionFields}
+							selection={selection}
+							onChangeSelection={(ids) => {
+								if (!loading && !error && !drag.busy) setSelection(ids);
+							}}
+							actions={[
+								...organizationActions,
+								{
+									id: 'delete-media',
+									disabled: drag.busy || loading || !!error,
+									supportsBulk: false,
+									label: (items) =>
+										items[0]?.fbks_can_trash
+											? __('Move to Trash', 'folioblocks')
+											: __('Delete permanently', 'folioblocks'),
+									isEligible: (item) => item.fbks_can_delete === true,
+									callback: (items) => setDeletion(items[0]),
+								},
+							]}
+							view={view}
+							onChangeView={changeView}
+							defaultLayouts={defaultLayouts}
+							config={viewConfig}
+							paginationInfo={{
+								totalItems: result.total,
+								totalPages: result.total_pages,
+							}}
+							isLoading={loading}
+							getItemId={(item) => String(item.id)}
+						/>
+					</MediaDragContext.Provider>
+				</main>
+			</div>
+			{assignment && organization && (
+				<AssignmentDialog
+					assignment={assignment}
+					organization={organization}
+					onClose={() => setAssignment(null)}
+					onSaved={assignmentSaved}
+				/>
+			)}
+			{deletion && (
+				<DeleteMediaDialog
+					item={deletion}
+					onClose={() => setDeletion(null)}
+					onDeleted={({ permanent }) => {
+						setSelection([]);
+						setRefresh((value) => value + 1);
+						setOrganizationRefresh((value) => value + 1);
+						setView((previous) => ({ ...previous, page: 1 }));
+						setNotice({
+							status: 'success',
+							text: permanent
+								? __('Media permanently deleted.', 'folioblocks')
+								: __('Media moved to the Trash.', 'folioblocks'),
+						});
+					}}
+				/>
+			)}
+		</>
+	);
+}
+
+const root = document.getElementById('fbks-advanced-media');
+if (root) createRoot(root).render(<App />);

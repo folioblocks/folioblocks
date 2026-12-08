@@ -1,0 +1,149 @@
+<?php
+/** Protected media organization endpoints and native attachment pagination. */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'folioblocks/v1', '/media-library/items', array(
+		'methods' => WP_REST_Server::READABLE,
+		'permission_callback' => 'fbks_media_library_permission_check',
+		'callback' => 'fbks_media_library_preview_items',
+		'args' => array(
+			'page' => array( 'type' => 'integer', 'default' => 1, 'minimum' => 1 ),
+			'per_page' => array( 'type' => 'integer', 'default' => 40, 'minimum' => 1, 'maximum' => 100 ),
+			'search' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
+			'file_type' => array( 'type' => 'string', 'enum' => array( 'all', 'image', 'video', 'audio', 'document' ), 'default' => 'all' ),
+			'orderby' => array( 'type' => 'string', 'enum' => array( 'date', 'title' ), 'default' => 'date' ),
+			'order' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ), 'default' => 'desc' ),
+			'category' => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
+			'tag' => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
+		),
+	) );
+	register_rest_route( 'folioblocks/v1', '/media-library/items/(?P<id>[\d]+)', array(
+		'methods' => WP_REST_Server::DELETABLE,
+		'permission_callback' => 'fbks_media_library_delete_item_permission',
+		'callback' => 'fbks_media_library_delete_item',
+		'args' => array( 'force' => array( 'type' => 'boolean', 'default' => false ) ),
+	) );
+	register_rest_route( 'folioblocks/v1', '/media-library/organization', array(
+		'methods' => WP_REST_Server::READABLE, 'permission_callback' => 'fbks_media_library_permission_check', 'callback' => 'fbks_media_library_organization',
+	) );
+	$term_args = array(
+		'kind' => array( 'type' => 'string', 'enum' => array( 'category', 'tag' ), 'required' => true ),
+		'name' => array( 'type' => 'string', 'required' => true, 'minLength' => 1, 'maxLength' => 200 ),
+		'parent' => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
+		'color' => array( 'type' => 'string', 'default' => '', 'pattern' => '^(#[a-fA-F0-9]{3}([a-fA-F0-9]{3})?)?$' ),
+	);
+	register_rest_route( 'folioblocks/v1', '/media-library/terms', array(
+		'methods' => WP_REST_Server::CREATABLE, 'permission_callback' => 'fbks_media_library_manage_permission', 'callback' => 'fbks_media_library_save_term', 'args' => $term_args,
+	) );
+	register_rest_route( 'folioblocks/v1', '/media-library/terms/(?P<id>[\d]+)', array(
+		array( 'methods' => 'PATCH', 'permission_callback' => 'fbks_media_library_manage_permission', 'callback' => 'fbks_media_library_save_term', 'args' => $term_args ),
+		array( 'methods' => WP_REST_Server::DELETABLE, 'permission_callback' => 'fbks_media_library_manage_permission', 'callback' => 'fbks_media_library_delete_term', 'args' => array( 'kind' => $term_args['kind'] ) ),
+	) );
+	register_rest_route( 'folioblocks/v1', '/media-library/assignments', array(
+		'methods' => WP_REST_Server::CREATABLE, 'permission_callback' => 'fbks_media_library_permission_check', 'callback' => 'fbks_media_library_assign',
+		'args' => array(
+			'kind' => $term_args['kind'],
+			'operation' => array( 'type' => 'string', 'enum' => array( 'add', 'remove' ), 'required' => true ),
+			'ids' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 100, 'required' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1 ) ),
+			'term_ids' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 20, 'required' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1 ) ),
+		),
+	) );
+} );
+
+function fbks_media_library_preview_items( $request ) {
+	// Repeat the feature gate for internal callers; never proxy arbitrary core params.
+	$permission = fbks_media_library_permission_check();
+	if ( is_wp_error( $permission ) ) { return $permission; }
+	$visible = fbks_media_library_visible_ids();
+	if ( is_wp_error( $visible ) ) { return $visible; }
+	$tax_query = array( 'relation' => 'AND' );
+	foreach ( array( 'category', 'tag' ) as $kind ) {
+		$id = (int) $request[ $kind ];
+		if ( ! $id ) { continue; }
+		$taxonomy = fbks_media_library_taxonomy( $kind );
+		if ( ! term_exists( $id, $taxonomy ) ) { return new WP_Error( 'fbks_term_missing', __( 'A selected category or tag no longer exists.', 'folioblocks' ), array( 'status' => 404 ) ); }
+		$tax_query[] = array( 'taxonomy' => $taxonomy, 'field' => 'term_id', 'terms' => array( $id ), 'include_children' => 'category' === $kind );
+	}
+	$core_request = new WP_REST_Request( 'GET', '/wp/v2/media' );
+	foreach ( array( 'page', 'per_page', 'search', 'orderby', 'order' ) as $key ) {
+		$core_request->set_param( $key, $request[ $key ] );
+	}
+	$core_request->set_param( 'context', 'edit' );
+	if ( 'document' === $request['file_type'] ) {
+		// Explicit document types; archives and executable application types are excluded.
+		$core_request->set_param( 'mime_type', implode( ',', fbks_media_library_document_mimes() ) );
+	} elseif ( 'all' !== $request['file_type'] ) {
+		$core_request->set_param( 'media_type', $request['file_type'] );
+	}
+	// Internal REST dispatch applies core schema validation, permissions and filters.
+	$scope = function ( $args, $native_request ) use ( $core_request, $visible, $tax_query ) {
+		if ( $native_request !== $core_request ) { return $args; }
+		$ids = isset( $args['post__in'] ) && $args['post__in'] ? array_intersect( $visible, $args['post__in'] ) : $visible;
+		$args['post__in'] = $ids ? array_values( $ids ) : array( 0 );
+		if ( count( $tax_query ) > 1 ) { $args['tax_query'] = empty( $args['tax_query'] ) ? $tax_query : array( 'relation' => 'AND', $args['tax_query'], $tax_query ); }
+		$args['orderby'] = array( $core_request['orderby'] => $core_request['order'], 'ID' => $core_request['order'] );
+		return $args;
+	};
+	add_filter( 'rest_attachment_query', $scope, PHP_INT_MAX, 2 );
+	try { $response = rest_do_request( $core_request ); }
+	finally { remove_filter( 'rest_attachment_query', $scope, PHP_INT_MAX ); }
+	if ( $response->is_error() ) { return $response; }
+	$headers = $response->get_headers();
+	$items = $response->get_data();
+	$relations = $items ? wp_get_object_terms( array_column( $items, 'id' ), array( 'fbks_media_category', 'fbks_media_tag' ), array( 'fields' => 'all_with_object_id' ) ) : array();
+	if ( is_wp_error( $relations ) ) { return $relations; }
+	$memberships = array();
+	foreach ( $relations as $relation ) { $memberships[ $relation->object_id ][ $relation->taxonomy ][] = (int) $relation->term_id; }
+	foreach ( $items as &$item ) {
+		if ( 0 === strpos( $item['mime_type'], 'video/' ) ) {
+			$poster_id = get_post_thumbnail_id( $item['id'] );
+			if ( $poster_id && current_user_can( 'read_post', $poster_id ) && wp_attachment_is_image( $poster_id ) ) {
+				$item['fbks_video_poster'] = wp_get_attachment_image_url( $poster_id, 'medium_large' ) ?: '';
+			}
+		}
+		$item['fbks_can_delete'] = current_user_can( 'delete_post', $item['id'] );
+		$item['fbks_can_trash'] = fbks_media_library_can_trash( get_post( $item['id'] ) );
+		$item['fbks_categories'] = $memberships[ $item['id'] ]['fbks_media_category'] ?? array();
+		$item['fbks_tags'] = $memberships[ $item['id'] ]['fbks_media_tag'] ?? array();
+	}
+	unset( $item );
+	return rest_ensure_response( array(
+		'items' => $items,
+		'total' => (int) ( $headers['X-WP-Total'] ?? 0 ),
+		'total_pages' => (int) ( $headers['X-WP-TotalPages'] ?? 0 ),
+	) );
+}
+
+function fbks_media_library_can_trash( $post ) {
+	return (bool) apply_filters( 'rest_attachment_trashable', EMPTY_TRASH_DAYS > 0 && MEDIA_TRASH, $post );
+}
+
+function fbks_media_library_delete_item_permission( $request ) {
+	$permission = fbks_media_library_permission_check();
+	if ( true !== $permission ) { return $permission; }
+	$id = (int) $request['id'];
+	$visible = fbks_media_library_visible_ids();
+	if ( is_wp_error( $visible ) ) { return $visible; }
+	if ( ! in_array( $id, $visible, true ) || ! current_user_can( 'delete_post', $id ) ) {
+		return new WP_Error( 'fbks_media_delete_forbidden', __( 'You cannot delete this media file.', 'folioblocks' ), array( 'status' => 403 ) );
+	}
+	return true;
+}
+
+function fbks_media_library_delete_item( $request ) {
+	$permission = fbks_media_library_delete_item_permission( $request );
+	if ( true !== $permission ) { return $permission; }
+	$id = (int) $request['id'];
+	$force = (bool) $request['force'];
+	// Never silently change a confirmed trash action into permanent deletion (or vice versa).
+	if ( $force === fbks_media_library_can_trash( get_post( $id ) ) ) {
+		return new WP_Error( 'fbks_media_delete_mode', __( 'Media deletion settings changed. Refresh and try again.', 'folioblocks' ), array( 'status' => 409 ) );
+	}
+	$core = new WP_REST_Request( 'DELETE', '/wp/v2/media/' . $id );
+	$core->set_param( 'force', $force );
+	$response = rest_do_request( $core );
+	if ( $response->is_error() ) { return $response; }
+	fbks_media_library_reset_visibility();
+	return rest_ensure_response( array( 'id' => $id, 'permanent' => $force ) );
+}

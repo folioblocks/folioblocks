@@ -56,7 +56,7 @@ import {
 	capturePhoto,
 	download,
 	link,
-	timeToRead,
+	time,
 } from '@wordpress/icons';
 import { wooCartIcon } from '../fbks-helpers/icons.js';
 import { syncImageMetadataToMedia, refreshImageMetadataFromMedia } from '../fbks-helpers/syncImageMetadata.js';
@@ -232,7 +232,7 @@ const OverlayExifContent = ( { attributes, hideUnknownExifFields = false } ) => 
 	const fields = [
 		{ icon: capturePhoto, value: attributes.exifCamera || unknownValue },
 		{ icon: aspectRatio, value: attributes.exifFocalLength || unknownValue },
-		{ icon: timeToRead, value: attributes.exifShutterSpeed || unknownValue },
+		{ icon: time, value: attributes.exifShutterSpeed || unknownValue },
 		{ icon: apertureIcon, value: attributes.exifAperture || unknownValue },
 		{ icon: 'iso', value: attributes.exifIso || unknownValue },
 	].filter(
@@ -278,7 +278,7 @@ const getCameraMetadataFields = ( attributes ) => {
 			value: attributes.exifFocalLength || unknownValue,
 		},
 		{
-			icon: timeToRead,
+			icon: time,
 			label: __( 'Shutter Speed', 'folioblocks' ),
 			value: attributes.exifShutterSpeed || unknownValue,
 		},

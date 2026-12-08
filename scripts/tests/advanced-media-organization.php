@@ -1,0 +1,91 @@
+<?php
+/** Local integration fixtures: only temporary attachments, terms and a user are written. */
+if ( 'cli' !== PHP_SAPI ) { exit; }
+require dirname( __DIR__, 5 ) . '/wp-load.php';
+if ( ! defined( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW' ) ) { define( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW', true ); }
+require_once ABSPATH . 'wp-admin/includes/user.php';
+function fbks_org_assert( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } }
+$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+fbks_org_assert( ! empty( $admins ), 'An administrator is required.' );
+$admin = (int) $admins[0]; wp_set_current_user( $admin );
+fbks_org_assert( fbks_can_use_advanced_media_library(), 'Business/Agency premium access is required.' );
+$server = rest_get_server();
+$call = function ( $method, $path, $params = array() ) use ( $server ) {
+	$request = new WP_REST_Request( $method, '/folioblocks/v1/media-library/' . $path );
+	foreach ( $params as $key => $value ) { $request->set_param( $key, $value ); }
+	return $server->dispatch( $request );
+};
+$prefix = 'fbks-test-' . wp_generate_password( 10, false, false );
+$attachments = array(); $terms = array(); $user_id = 0;
+$create = function ( $kind, $name, $parent = 0 ) use ( $call, $prefix, &$terms ) {
+	$response = $call( 'POST', 'terms', array( 'kind' => $kind, 'name' => $prefix . '-' . $name, 'parent' => $parent, 'color' => 'category' === $kind ? '#2271b1' : '' ) );
+	fbks_org_assert( 200 === $response->get_status(), 'Term creation failed: ' . wp_json_encode( $response->get_data() ) );
+	$id = $response->get_data()['id']; $terms[] = array( $id, fbks_media_library_taxonomy( $kind ) ); return $id;
+};
+$assign = function ( $ids, $kind, $term_ids, $operation = 'add' ) use ( $call ) {
+	$response = $call( 'POST', 'assignments', compact( 'ids', 'kind', 'term_ids', 'operation' ) );
+	fbks_org_assert( 200 === $response->get_status(), 'Assignment request failed.' ); return $response->get_data()['results'];
+};
+$count = function ( $kind, $id ) use ( $call ) {
+	$response = $call( 'GET', 'organization' ); fbks_org_assert( 200 === $response->get_status(), 'Organization read failed.' );
+	foreach ( $response->get_data()[ 'category' === $kind ? 'categories' : 'tags' ] as $term ) { if ( $term['id'] === $id ) { return $term['count']; } }
+	throw new RuntimeException( 'Term absent from organization.' );
+};
+try {
+	$user_id = wp_insert_user( array( 'user_login' => $prefix, 'user_pass' => wp_generate_password( 30 ), 'role' => 'author', 'user_email' => $prefix . '@example.invalid' ) );
+	fbks_org_assert( ! is_wp_error( $user_id ), 'Could not create fixture author.' );
+	foreach ( range( 0, 4 ) as $index ) {
+		$id = wp_insert_attachment( array( 'post_title' => $prefix . '-' . $index, 'post_status' => 'inherit', 'post_author' => 4 === $index ? $user_id : $admin, 'post_mime_type' => $index < 2 ? 'image/jpeg' : 'application/pdf' ), false, 0, true );
+		fbks_org_assert( ! is_wp_error( $id ), 'Fixture attachment creation failed.' ); $attachments[] = $id;
+	}
+	list( $a, $b, $c, $d, $e ) = $attachments;
+	$totals = fbks_media_library_totals( $attachments );
+	fbks_org_assert( 5 === $totals['total'] && 2 === $totals['types']['image'] && 3 === $totals['types']['document'], 'File-type totals mismatch.' );
+	fbks_org_assert( 0 === fbks_media_library_totals( array() )['total'], 'Empty totals mismatch.' );
+	$portfolio = $create( 'category', 'Portfolio' ); $sports = $create( 'category', 'Sports', $portfolio ); $portraits = $create( 'category', 'Portraits', $portfolio ); $clients = $create( 'category', 'Clients' );
+	$featured = $create( 'tag', 'Featured' ); $getty = $create( 'tag', 'Getty' );
+	$assign( array( $a ), 'category', array( $portfolio, $sports ) ); $assign( array( $b ), 'category', array( $sports, $portraits ) ); $assign( array( $c ), 'category', array( $portraits ) ); $assign( array( $d ), 'category', array( $sports, $clients ) ); $assign( array( $e ), 'category', array( $portfolio ) );
+	$assign( array( $a, $b ), 'tag', array( $featured ) ); $assign( array( $b ), 'tag', array( $getty ) );
+	foreach ( array( $portfolio => 5, $sports => 3, $portraits => 2, $clients => 1 ) as $id => $expected ) { fbks_org_assert( $expected === $count( 'category', $id ), 'Recursive/overlap count mismatch.' ); }
+	fbks_org_assert( 2 === $count( 'tag', $featured ) && 1 === $count( 'tag', $getty ), 'Tag count mismatch.' );
+	$restriction = function ( $args ) use ( $b ) { $args['post__not_in'] = array( $b ); return $args; };
+	add_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
+	$totals = $call( 'GET', 'organization' )->get_data()['totals'];
+	fbks_org_assert( count( fbks_media_library_visible_ids() ) === $totals['total'] && array_sum( $totals['types'] ) === $totals['total'], 'Totals must respect native visibility restrictions.' );
+	fbks_org_assert( 4 === $count( 'category', $portfolio ), 'Native REST restriction was not applied to counts.' );
+	fbks_org_assert( 4 === $call( 'GET', 'items', array( 'category' => $portfolio ) )->get_data()['total'], 'Native REST restriction was not applied to results.' );
+	remove_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
+	$items = $call( 'GET', 'items', array( 'category' => $portfolio, 'tag' => $featured, 'file_type' => 'image' ) )->get_data();
+	fbks_org_assert( 2 === $items['total'] && 2 === count( array_unique( array_column( $items['items'], 'id' ) ) ), 'Combined filters or deduplication failed.' );
+	$unchanged = $assign( array( $a ), 'category', array( $sports ) ); fbks_org_assert( 'unchanged' === $unchanged[0]['status'], 'Repeated add was not idempotent.' );
+	fbks_org_assert( 400 === $call( 'POST', 'assignments', array( 'kind' => 'tag', 'operation' => 'add', 'term_ids' => array( $featured ), 'ids' => array_fill( 0, 101, $a ) ) )->get_status(), 'Oversized batch was accepted.' );
+	$assign( array( $a ), 'category', array( $portfolio ), 'remove' );
+	$unchanged = $assign( array( $a ), 'category', array( $portfolio ), 'remove' ); fbks_org_assert( 'unchanged' === $unchanged[0]['status'], 'Repeated targeted removal was not idempotent.' );
+	fbks_org_assert( 5 === $count( 'category', $portfolio ) && is_object_in_term( $a, 'fbks_media_category', $sports ), 'Targeted removal lost inherited or unrelated membership.' );
+	$grandchild = $create( 'category', 'Grandchild', $sports ); $assign( array( $c ), 'category', array( $grandchild ) );
+	fbks_org_assert( 4 === $count( 'category', $sports ) && 5 === $count( 'category', $portfolio ), 'Grandchild union mismatch.' );
+	$cycle = $call( 'PATCH', 'terms/' . $portfolio, array( 'kind' => 'category', 'name' => $prefix . '-Portfolio', 'parent' => $grandchild ) );
+	fbks_org_assert( 400 === $cycle->get_status(), 'Hierarchy cycle was accepted.' );
+	fbks_org_assert( 400 === $call( 'POST', 'terms', array( 'kind' => 'category', 'name' => 'Invalid', 'color' => 'red' ) )->get_status(), 'Invalid color accepted.' );
+	fbks_org_assert( 400 === $call( 'POST', 'terms', array( 'kind' => 'tag', 'name' => 'Invalid', 'parent' => $portfolio ) )->get_status(), 'Hierarchical tag accepted.' );
+	wp_update_post( array( 'ID' => $b, 'post_status' => 'trash' ) ); fbks_org_assert( 4 === $count( 'category', $portfolio ), 'Trashed file was counted.' );
+	wp_update_post( array( 'ID' => $b, 'post_status' => 'inherit' ) ); fbks_org_assert( 5 === $count( 'category', $portfolio ), 'Restored file was not counted.' );
+	wp_set_current_user( $user_id ); fbks_media_library_reset_visibility();
+	fbks_org_assert( 1 === $count( 'category', $portfolio ) && 0 === $count( 'tag', $featured ), 'Restricted author counts leaked other media.' );
+	$restricted = $call( 'GET', 'items', array( 'category' => $portfolio ) )->get_data(); fbks_org_assert( 1 === $restricted['total'] && $e === $restricted['items'][0]['id'], 'Restricted query total or membership leaked.' );
+	fbks_org_assert( 403 === $call( 'POST', 'terms', array( 'kind' => 'tag', 'name' => 'Forbidden' ) )->get_status(), 'Author managed shared terms.' );
+	$partial = $assign( array( $a, $e ), 'tag', array( $getty ) ); fbks_org_assert( 'failed' === $partial[0]['status'] && 'changed' === $partial[1]['status'], 'Per-item permissions failed.' );
+	wp_set_current_user( $admin ); fbks_media_library_reset_visibility();
+	fbks_org_assert( 404 === rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/fbks_media_category' ) )->get_status(), 'Core REST taxonomy route exposed.' );
+	$deleted = $call( 'DELETE', 'terms/' . $sports, array( 'kind' => 'category' ) ); fbks_org_assert( 200 === $deleted->get_status(), 'Category deletion failed.' );
+	fbks_org_assert( $portfolio === (int) get_term( $grandchild, 'fbks_media_category' )->parent && get_post( $a ), 'Deletion did not preserve files or reparent children.' );
+	fbks_org_assert( is_object_in_term( $c, 'fbks_media_category', $grandchild ), 'Deletion lost child relationships.' );
+	wp_set_current_user( 0 ); fbks_org_assert( 403 === $call( 'GET', 'organization' )->get_status(), 'Anonymous organization access allowed.' );
+	echo "Passed: native CRUD, colors, nested/unique counts, AND filtering, idempotent additive and targeted removal, trash/restore, restricted-author totals, per-item permission failures, hidden core routes, safe deletion/reparenting.\n";
+} finally {
+	wp_set_current_user( $admin );
+	foreach ( $attachments as $id ) { wp_delete_attachment( $id, true ); }
+	foreach ( array_reverse( $terms ) as $term ) { wp_delete_term( $term[0], $term[1] ); }
+	if ( $user_id && ! is_wp_error( $user_id ) ) { wp_delete_user( $user_id ); }
+	echo "Temporary fixtures cleaned up.\n";
+}

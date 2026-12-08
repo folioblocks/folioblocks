@@ -4,6 +4,44 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-08
+### Added
+- Added playable video previews to the Advanced Media Library. Grid cards show an early video frame with a Play button and remain draggable until playback starts. Play opens native inline controls; pausing or finishing returns to the draggable preview. Table views open a larger video player in a dialog.
+- Added a Library totals card beneath Tags, with a rounded, subtly shaded background, a total file count, and a breakdown of the file types present. Counts respect media permissions, exclude trashed files, and remain independent of active collection filters.
+
+### Changed
+- Replaced manual folder HEX entry with the WordPress color palette and custom visual picker. Swatches use the active theme and custom Global Styles colors, with fallback presets when no usable palette is available. Clear restores the default, and existing folder colors remain unchanged when the theme changes.
+- Changed colored category folder icons to a solid fill. Folders without an assigned color retain their default outline.
+- Added dividers between File Types, Categories, and Tags, and removed the explanatory count text and tooltips from the organization sidebar.
+
+## [1.7.0] - 2026-12-07
+### Added
+- Added individual media deletion from the Advanced Media Library item menu, with confirmation and WordPress's native Move to Trash or Delete permanently behavior. Collection results, selection, and organization counts refresh after deletion.
+- Added drag-and-drop assignment of individual files or the current selection to categories and tags. Drops preserve existing assignments, highlight valid targets, expand collapsed categories on hover, and report failures with retry controls. Explicit assignment controls remain available for keyboard and touch users.
+
+### Fixed
+- Prevented the Preview property from being hidden, keeping media previews visible alongside the required Title property.
+- Removed duplicate selection counts and category/tag action buttons, using the DataViews selection controls consistently.
+- Kept existing collection rows visible during refresh and removed stale selected IDs when refreshed results change.
+
+## [1.7.0] - 2026-12-04
+### Added
+- Added an opt-in Advanced Media Library preview for Business and Agency plans at Media > Advanced, enabled through `FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW`. The workspace retains the WordPress administration shell and provides DataViews grid/table layouts, search, title/date sorting, pagination, and file-type filters.
+- Added hierarchical media categories and flat tags, with create, rename, delete, category reparenting, and folder color controls. Organization uses native attachment taxonomies without moving files or changing their URLs. Deleting a category preserves media and reparents its children.
+- Added category/tag filtering, exact unique category counts including subcategories, and tag counts. Category, tag, file-type, and search filters work together.
+- Added current-page multi-selection with additive category/tag assignment and targeted removal, per-file permission checks, and retryable errors. Category and tag columns are available in view properties.
+- Added protected media organization endpoints and permission-scoped counts, plus translations for the new interface in Swedish, Italian, Spanish, and French.
+
+### Changed
+- Placed the secondary Add Media button beside the Advanced Media Library heading, removed the introductory subtitle, and positioned Media > Advanced between Library and Add Media File.
+- Changed image previews to show the entire image by default, with a Fit/Fill view option and sharper responsive thumbnails that preserve the original proportions.
+- Updated the local Node version to 22.23.5 and WordPress dependencies: Scripts 37.3.0, API Fetch 8.3.0, Icons 21.1.0, and Interactivity 8.3.0. Added DataViews pinned to 22.2.0 and a separate admin app build while preserving existing block and script-module builds.
+- Scoped Advanced Media Library assets to its admin screen and included the generated app in premium-only packaging.
+
+### Fixed
+- Fixed Advanced Media Library content and pagination extending beyond the workspace border.
+- Replaced the removed `timeToRead` icon with `time` in Image and Filmstrip Gallery EXIF controls, resolving build warnings after the WordPress Icons update.
+
 ## [1.6.1] - 2026-12-04
 ### Fixed
 - Fixed a bug in Modular Gallery Block when viewed in the Safari web brwoser. 

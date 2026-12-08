@@ -239,6 +239,7 @@ const assertPremiumOnlyHeaderCoversProFiles = () => {
 		'/build/image-row',
 		'/build/image-stack/',
 		'/build/proofing-gallery-block/',
+		'/build/advanced-media-library/',
 		'/build/image-block/premium.css',
 		'/build/image-block/premium-rtl.css',
 		'/build/loupe-block/premium-view.asset.php',

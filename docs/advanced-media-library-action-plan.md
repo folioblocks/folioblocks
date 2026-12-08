@@ -4,7 +4,7 @@
 
 Build a modern media organization workspace at **Media > Advanced**, inside the traditional WordPress administration shell. Retain the WordPress toolbar and admin sidebar; modernize the content area with a custom organization sidebar and a DataViews-powered collection.
 
-Status: implementation plan, not implemented functionality. Prepared 28 October 2026. Confirmed decisions below come from the “Friendly greeting” conversation and the current project request. Proposed defaults are explicitly identified and can be refined during the prototype milestone.
+Status: implementation started 4 December 2026. The opt-in DataViews workspace now supports native categories/tags, term management, exact recursive counts, intersecting filters, and explicit assignment/removal. See [compatibility findings, implementation scope, and local setup](advanced-media-library-compatibility.md). The full feature and milestone exit criteria are not complete. Plan prepared 28 October 2026. Confirmed decisions below come from the “Friendly greeting” conversation and the current project request. Proposed defaults are explicitly identified and can be refined during the prototype milestone.
 
 The feature is for Business and Agency plans. Its native attachment organization layer should support future Dynamic Galleries and an optional enhanced media picker without coupling either to this screen.
 
@@ -36,7 +36,9 @@ The feature is for Business and Agency plans. Its native attachment organization
 | Collection | DataViews grid and table/list presentation, search, filters, sorting, pagination, multi-selection. |
 | Assignment | Drag one or multiple selected files onto a category or tag to add that relationship. Preserve existing relationships. |
 | Storage | Native attachments, attachment taxonomies, term metadata, and a protected REST layer. No physical directory moves, URL rewrites, or duplicate uploads. |
-| Roadmap | Reuse organization and queries for Dynamic Galleries and an optional media-picker replacement later. |
+| Settings | One Media Library section on the Settings page, with separate Advanced Media Library and Media Metadata groups. Site-wide choices belong here; view preferences remain in the library and are remembered per user. |
+| Editor picker | Add “Use Advanced Media Library in FolioBlocks” as an opt-in setting. New and existing FolioBlocks galleries can browse categories/tags and explicitly select media through the shared library picker. |
+| Roadmap | Reuse organization and queries for the editor picker; Dynamic Galleries remain separate future work. |
 | Access | Business and Agency premium entitlement, enforced server-side as well as in the UI. |
 
 ## Release Scope
@@ -47,15 +49,44 @@ The feature is for Business and Agency plans. Its native attachment organization
 - Category/tag creation, rename, removal, category parent editing, category colors, and safe assignment/removal operations.
 - Recursive filtering and exact unique counts, combined MIME/taxonomy/search/date/author filtering, stable sorting, paged server results.
 - Multi-selection, accessible bulk assignment, pointer drag-and-drop, feedback, retry, and compensating undo for assignments.
+- Opt-in Advanced Media Library picker for new and existing FolioBlocks galleries, sharing category/tag navigation and preserving curated gallery contents.
 - Business/Agency gating, permission enforcement, scoped assets, translations, accessibility, regression and performance coverage.
 
 ### Deferred
 
-- Default replacement of the native Media Library or WordPress media modal.
+- Site-wide replacement of the native Media Library or WordPress media modal. The opt-in FolioBlocks editor picker is planned below and does not replace other WordPress media callers.
 - Dynamic Gallery block rendering, external providers, cloud sync, physical file organization, AI tagging, and external folder-plugin migration.
 - Dragging categories to reparent them; use an explicit parent field first.
 - Saved shared views, global “select all matching” jobs, and background indexing unless profiling makes them necessary.
 - A destructive “move to category” command. A future move must explicitly name source assignments being removed; the MVP drop action always adds.
+
+## Next Implementation Priorities — 8 December 2026
+
+1. Profile large-library loading, queries, permission-scoped counts, search, pagination, and assignment refreshes using representative data such as a staging copy of campanella.se. Optimize measured bottlenecks before expanding the UI.
+2. Persist per-user workspace preferences and add URL query state with browser Back/Forward support.
+3. Implement the opt-in FolioBlocks editor picker described below, starting with new and existing Masonry galleries, and introduce the shared Media Library settings section for its toggle. This takes priority over the three-column single-media workspace and must not depend on that view being built first.
+4. Develop the three-column single-media workspace (organization sidebar, central preview, details sidebar), reusing the shared organization/query services established for the library and picker.
+5. Complete upload refresh, assignment Undo, and previews/fallbacks for audio, documents, and other files. Resolve cross-page selection separately.
+6. Complete compatibility, accessibility, permission, packaging, bundle-size, and controlled large-library beta checks before removing the preview gate.
+
+### Confirmed Editor Picker Workflow
+
+- Add a setting labeled **Use Advanced Media Library in FolioBlocks**. When enabled for an entitled Business/Agency site, FolioBlocks gallery Media Library actions open the advanced picker. When disabled, retain the native picker. Do not intercept unrelated WordPress blocks or media dialogs.
+- New galleries, including Masonry Gallery, open the picker from their initial Media Library action. Existing galleries open the same picker when adding images.
+- Show the organization sidebar, category hierarchy, tags, search, file-type restrictions, and reusable collection previews. For example, navigate Portfolio > Sports, select images, then confirm with **Add selected images**.
+- Selecting Portfolio includes its descendants; selecting Sports narrows the collection using the existing category query semantics. Browsing or cancelling does not change gallery contents or taxonomy assignments.
+- Adding to an existing gallery preserves its current images, order, and settings. Append confirmed additions through the block's existing insertion contract; verify duplicate handling and ordered selection for each caller. Editing/replacing an existing selection must use an explicitly distinct contract.
+- This is explicit image selection for a curated gallery. Category membership changes must not automatically alter gallery contents; that behavior belongs to future Dynamic Galleries.
+- Reuse protected queries, entitlement checks, organization data, previews, and filters. Evaluate the pinned DataViewsPicker API or a selection wrapper before choosing the component; do not assume it replaces `wp.media` without an adapter.
+- Prove Masonry Gallery first, then audit and cover the other FolioBlocks gallery entry points. Exact caller coverage and picker preference scope must be settled during implementation. The toggle belongs in the Advanced Media Library group of the shared Media Library settings section.
+
+### Confirmed Settings Structure
+
+- Introduce one **Media Library** section on the existing FolioBlocks Settings page, with two distinct groups: **Advanced Media Library** and **Media Metadata**.
+- Place **Use Advanced Media Library in FolioBlocks** and future site-wide library choices in the Advanced Media Library group.
+- Move the existing Media Metadata controls into the Media Metadata group while preserving their names, saved values, behavior, permissions, and Business/Agency availability. Avoid duplicate controls or a flat mixture of metadata and organization settings.
+- Keep grid/table layout, thumbnail size, sorting, and similar everyday view preferences in the library itself, remembered per user rather than stored as site-wide settings.
+- Build this structure as part of the editor picker milestone so the new toggle has a clear home from the outset.
 
 ## UX Specification And Mockup Preservation
 
@@ -224,14 +255,14 @@ Traditional WP admin shell
                      |
      Native attachments / term relationships / term meta
                      |
-       Future Dynamic Galleries and optional picker adapters
+       FolioBlocks editor picker adapter / future Dynamic Galleries
 ```
 
 ### Component Responsibilities
 
 - **DataViews:** collection presentation, field definitions, controls, selection integration, actions, and pagination UI. Server queries remain authoritative; do not load all media and use client-only filtering on a single page.
 - **DataForm:** candidate for attachment/term detail editing using normalized field definitions. Keep custom hierarchy/color controls where necessary and a native-components fallback if the chosen version cannot support the required form.
-- **DataViewsPicker:** future optional selection surface, not the management workspace and not a drop-in replacement for `wp.media`. Later work must bridge selected IDs, ordering, MIME restrictions, upload, cancellation, and caller contracts.
+- **DataViewsPicker:** candidate selection surface for the planned opt-in FolioBlocks editor picker, distinct from the management workspace. Verify its pinned API and bridge selected IDs, ordering, MIME restrictions, upload, cancellation, and caller contracts; it is not a drop-in replacement for `wp.media`.
 - **Custom React sidebar:** hierarchy, icons, colors, term menus, counts, and drop targets using WordPress components and design conventions.
 - **Independent PHP services:** query normalization, descendant filtering, counts, assignment, permissions, and entitlement reusable without any DataViews dependency.
 
@@ -343,6 +374,20 @@ Tasks:
 
 Exit criteria: three selected files can be added to a nested category/tag without removing any prior membership; duplicate drops are safe; partial failures are accurate; equivalent actions work without dragging.
 
+### M3a — Opt-in FolioBlocks Editor Picker
+
+Tasks:
+
+- [ ] Audit gallery Media Library/add-images callers, starting with Masonry, and record selection, ordering, duplicate, MIME, and insertion contracts.
+- [ ] Create the shared Media Library section on the Settings page, grouping Advanced Media Library and existing Media Metadata controls separately while preserving stored metadata settings and access checks.
+- [ ] Add the opt-in picker setting in the Advanced Media Library group, with native-picker behavior when disabled and appropriate entitlement handling. Keep library view preferences per user.
+- [ ] Build a reusable picker surface with category/tag navigation, previews, search, pagination, explicit confirmation, cancellation, and focus return.
+- [ ] Connect initial selection for new galleries and additive insertion for existing galleries without changing existing order or settings.
+- [ ] Verify parent/descendant filtering, selected-ID retention during picker navigation, upload behavior, errors, and permission changes.
+- [ ] Test new and existing gallery workflows, cancellation, disabled-setting fallback, and unaffected native WordPress media callers.
+
+Exit criteria: with the setting enabled, a new Masonry Gallery can select images from Portfolio > Sports; an existing gallery can append selected images while retaining its current contents, order, and settings. Cancelling leaves the block unchanged. Disabling the setting restores the native picker. Category membership changes never alter curated gallery contents automatically. The Settings page presents both groups clearly, retains existing metadata values and behavior, and saves the site-wide picker toggle independently of per-user view preferences. Complete the agreed gallery caller coverage before release.
+
 ### M4 — Hardening And Business/Agency Beta
 
 Tasks:
@@ -358,7 +403,7 @@ Exit criteria: no critical permission/data-loss defects; agreed performance budg
 ### M5 — Future Reuse (Separate Scope)
 
 - [ ] Connect Dynamic Gallery native sources to the same query service, recursive defaults, deduplication, and invalidation contract.
-- [ ] Build an opt-in picker adapter with DataViewsPicker only after callers' selection contracts are proven.
+- [ ] Extend the M3a picker adapter to additional media callers only after their selection contracts are proven.
 - [ ] Evaluate saved views, select-all jobs, external sources, and interoperability based on measured demand.
 
 Exit criteria: future features reuse organization semantics without importing the management app or changing existing curated gallery behavior.
@@ -417,7 +462,8 @@ Resolve before the relevant milestone exits; do not treat these as already appro
 8. **Colors/order (M2):** approve palette/custom colors, default fallback, alphabetical sibling/tag order, and whether manual ordering is needed later.
 9. **Downgrade exposure (M1/M4):** settle read-only taxonomy registration and metadata access after entitlement loss; preserve data in every case.
 10. **Release capacity (M0):** assign owners and estimates after the compatibility spike; do not promise a calendar date before its results.
-11. **Future consumers (M5):** decide which FolioBlocks picker callers receive the first opt-in replacement and how dynamic gallery licensing behaves on downgrade.
+11. **Editor picker (M3a):** confirm exact gallery caller coverage after the Masonry proof, duplicate handling, and preference/selection persistence within the picker.
+12. **Future consumers (M5):** decide additional picker integrations and how dynamic gallery licensing behaves on downgrade.
 
 ## Reference Notes
 

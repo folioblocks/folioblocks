@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-11-23T14:32:10.331Z",
+  "translation-revision-date": "2026-12-08T07:29:56.223Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -9,6 +9,12 @@
         "lang": "fr_FR",
         "plural-forms": "nplurals=2; plural=(n > 1);"
       },
+      "%1$d updated, %2$d already matched, %3$d failed.": [
+        "%1$d mis à jour, %2$d déjà conformes, %3$d en échec."
+      ],
+      "%d selected files": [
+        "%d fichiers sélectionnés"
+      ],
       "%d stars": [
         "%d étoiles"
       ],
@@ -45,6 +51,9 @@
       "Add Images": [
         "Ajouter des images"
       ],
+      "Add Media": [
+        "Ajouter un média"
+      ],
       "Add Video": [
         "Ajouter une vidéo"
       ],
@@ -56,6 +65,12 @@
       ],
       "Add a visitor-facing filter bar.": [
         "Ajoutez une barre de filtre destinée aux visiteurs."
+      ],
+      "Add assignment": [
+        "Ajouter l’affectation"
+      ],
+      "Add category": [
+        "Ajouter une catégorie"
       ],
       "Add content…": [
         "Ajouter du contenu…"
@@ -75,6 +90,15 @@
       "Add rounded corners.": [
         "Ajoutez des coins arrondis."
       ],
+      "Add subcategory": [
+        "Ajouter une sous-catégorie"
+      ],
+      "Add tag": [
+        "Ajouter une étiquette"
+      ],
+      "Add to %s": [
+        "Ajouter à %s"
+      ],
       "Add to Cart": [
         "Ajouter au panier"
       ],
@@ -89,6 +113,9 @@
       ],
       "Add to Image Stack": [
         "Ajouter à Image Stack"
+      ],
+      "Adding assignment…": [
+        "Ajout de l’affectation…"
       ],
       "Adds a soft blur overlay behind the title or product info.": [
         "Ajoute une superposition légèrement floutée derrière le titre ou les informations du produit."
@@ -126,6 +153,9 @@
       "Advanced Comparison Controls": [
         "Contrôles de comparaison avancés"
       ],
+      "Advanced Media Library": [
+        "Médiathèque avancée"
+      ],
       "After": [
         "Après"
       ],
@@ -137,6 +167,12 @@
       ],
       "All Images": [
         "Toutes les images"
+      ],
+      "All categories": [
+        "Toutes les catégories"
+      ],
+      "All tags": [
+        "Toutes les étiquettes"
       ],
       "Allows video to open in a Lightbox while editing.": [
         "Permet d’ouvrir la vidéo dans une visionneuse pendant la modification."
@@ -176,6 +212,9 @@
       ],
       "Assign multiple categories to videos.": [
         "Attribuez plusieurs catégories aux vidéos."
+      ],
+      "Audio": [
+        "Audio"
       ],
       "Automatic": [
         "Automatique"
@@ -234,6 +273,9 @@
       "Black": [
         "Noir"
       ],
+      "Blue": [
+        "Bleu"
+      ],
       "Bluesky": [
         "Bluesky"
       ],
@@ -264,6 +306,9 @@
       "Camera Model": [
         "Modèle de l’appareil"
       ],
+      "Cancel": [
+        "Annuler"
+      ],
       "Carousel Control Styles": [
         "Styles des contrôles de Carousel"
       ],
@@ -281,6 +326,15 @@
       ],
       "Carousel Styles": [
         "Styles de Carousel"
+      ],
+      "Categories": [
+        "Catégories"
+      ],
+      "Category": [
+        "Catégorie"
+      ],
+      "Category: %s ×": [
+        "Catégorie : %s ×"
       ],
       "Center": [
         "Centre"
@@ -438,6 +492,9 @@
       "Choose which gallery block is used for layout. Columns, gap, row height, and resolution are edited on that nested gallery.": [
         "Choisissez le bloc galerie utilisé pour la disposition. Les colonnes, l’espacement, la hauteur des lignes et la résolution se règlent dans cette galerie imbriquée."
       ],
+      "Choose…": [
+        "Choisir…"
+      ],
       "Circle": [
         "Cercle"
       ],
@@ -458,6 +515,9 @@
       ],
       "Close lightbox": [
         "Fermer la Lightbox"
+      ],
+      "Collapse %s": [
+        "Replier %s"
       ],
       "Collapse layout on Mobile": [
         "Réduire la mise en page sur mobile"
@@ -501,6 +561,21 @@
       "Copy Link": [
         "Copier le lien"
       ],
+      "Could not delete this media file.": [
+        "Impossible de supprimer ce fichier multimédia."
+      ],
+      "Could not finish the assignment. Completed batches have been refreshed; retrying is safe.": [
+        "Impossible de terminer l’affectation. Les lots terminés ont été actualisés ; vous pouvez réessayer sans risque."
+      ],
+      "Could not load media.": [
+        "Impossible de charger les médias."
+      ],
+      "Could not load organization.": [
+        "Impossible de charger l’organisation."
+      ],
+      "Could not save this change.": [
+        "Impossible d’enregistrer cette modification."
+      ],
       "Create a brighter or more cinematic presentation.": [
         "Créez une présentation plus lumineuse ou plus cinématographique."
       ],
@@ -516,11 +591,17 @@
       "Create a richer, more polished viewing experience for your videos.": [
         "Créez une expérience de visionnage plus riche et soignée pour vos vidéos."
       ],
+      "Create category": [
+        "Créer une catégorie"
+      ],
       "Create distinctive interactions for your video thumbnails.": [
         "Créez des interactions uniques pour vos miniatures vidéo."
       ],
       "Create richer interactions and reveal useful image information.": [
         "Créez des interactions plus riches et affichez des informations utiles sur les images."
+      ],
+      "Create tag": [
+        "Créer une étiquette"
       ],
       "Custom Height": [
         "Hauteur personnalisée"
@@ -581,6 +662,27 @@
       ],
       "Default Watermark": [
         "Filigrane par défaut"
+      ],
+      "Delete": [
+        "Supprimer"
+      ],
+      "Delete category": [
+        "Supprimer la catégorie"
+      ],
+      "Delete permanently": [
+        "Supprimer définitivement"
+      ],
+      "Delete tag": [
+        "Supprimer l’étiquette"
+      ],
+      "Delete “%s”? Files remain in the library. Only this category’s assignments are removed; subcategories are reparented to its parent.": [
+        "Supprimer « %s » ? Les fichiers restent dans la médiathèque. Seules les affectations de cette catégorie sont supprimées ; les sous-catégories sont rattachées à sa catégorie parente."
+      ],
+      "Delete “%s”? Files remain in the library. Only this tag’s assignments are removed.": [
+        "Supprimer « %s » ? Les fichiers restent dans la médiathèque. Seules les affectations de cette étiquette sont supprimées."
+      ],
+      "Deleted. Files remain in the library.": [
+        "Supprimé. Les fichiers restent dans la médiathèque."
       ],
       "Desaturate": [
         "Désaturer"
@@ -669,6 +771,9 @@
       "Displays the overlay content over a subtle gradient at the bottom of the image.": [
         "Affiche le contenu de superposition sur un dégradé subtil en bas de l’image."
       ],
+      "Documents": [
+        "Documents"
+      ],
       "Done": [
         "Terminé"
       ],
@@ -690,6 +795,9 @@
       "Drop Shadow": [
         "Ombre portée"
       ],
+      "Drop onto a category or tag to add an assignment.": [
+        "Déposez sur une catégorie ou une étiquette pour ajouter une affectation."
+      ],
       "E-Commerce Settings": [
         "Réglages e-commerce"
       ],
@@ -710,6 +818,12 @@
       ],
       "Edit WooCommerce Product": [
         "Modifier le produit WooCommerce"
+      ],
+      "Edit category": [
+        "Modifier la catégorie"
+      ],
+      "Edit tag": [
+        "Modifier l’étiquette"
       ],
       "Elevated": [
         "Élevé"
@@ -804,6 +918,12 @@
       "Enter a valid client email address before creating the proofing gallery.": [
         "Saisissez une adresse e-mail client valide avant de créer la galerie de sélection."
       ],
+      "Existing category and tag assignments are preserved.": [
+        "Les affectations existantes de catégories et d’étiquettes sont conservées."
+      ],
+      "Expand %s": [
+        "Déplier %s"
+      ],
       "Extra Bold": [
         "Extra gras"
       ],
@@ -821,6 +941,9 @@
       ],
       "Fades in a clean title overlay when hovering over the image.": [
         "Fait apparaître une superposition de titre nette au survol de l’image."
+      ],
+      "File Types": [
+        "Types de fichiers"
       ],
       "Filmstrip Color Mode": [
         "Mode couleur de la pellicule"
@@ -869,6 +992,9 @@
       ],
       "Focal Point Y (Up - Down)": [
         "Point focal Y (haut - bas)"
+      ],
+      "Folder color": [
+        "Couleur du dossier"
       ],
       "FolioBlocks Page Settings": [
         "Paramètres de la page FolioBlocks"
@@ -965,6 +1091,9 @@
       ],
       "Gradient Overlay": [
         "Superposition avec dégradé"
+      ],
+      "Gray": [
+        "Gris"
       ],
       "Green": [
         "Vert"
@@ -1068,6 +1197,9 @@
       "Image text and EXIF data refreshed from the Media Library.": [
         "Texte de l’image et données EXIF actualisés depuis la médiathèque."
       ],
+      "Images": [
+        "Images"
+      ],
       "Images without a URL will not be linked.": [
         "Les images sans URL ne seront pas liées."
       ],
@@ -1152,6 +1284,9 @@
       "Letter spacing": [
         "Espacement des lettres"
       ],
+      "Library totals": [
+        "Totaux de la médiathèque"
+      ],
       "Lift": [
         "Élévation"
       ],
@@ -1218,6 +1353,12 @@
       "LinkedIn": [
         "LinkedIn"
       ],
+      "Loading media…": [
+        "Chargement des médias…"
+      ],
+      "Loading organization…": [
+        "Chargement de l’organisation…"
+      ],
       "Loop": [
         "Boucle"
       ],
@@ -1251,6 +1392,9 @@
       "Main Image Resolution": [
         "Résolution de l'image principale"
       ],
+      "Manage %s": [
+        "Gérer %s"
+      ],
       "Masonry": [
         "Maçonnerie"
       ],
@@ -1275,6 +1419,18 @@
       "Media Protection": [
         "Protection des médias"
       ],
+      "Media collection": [
+        "Collection de médias"
+      ],
+      "Media moved to the Trash.": [
+        "Média déplacé dans la corbeille."
+      ],
+      "Media navigation": [
+        "Navigation des médias"
+      ],
+      "Media permanently deleted.": [
+        "Média supprimé définitivement."
+      ],
       "Medium": [
         "Moyen"
       ],
@@ -1290,6 +1446,15 @@
       "Mobile": [
         "Mobile"
       ],
+      "Move to Trash": [
+        "Déplacer dans la corbeille"
+      ],
+      "Move “%s” to the Trash? You can restore it from the WordPress Media Library.": [
+        "Déplacer « %s » dans la corbeille ? Vous pouvez le restaurer depuis la médiathèque WordPress."
+      ],
+      "Name": [
+        "Nom"
+      ],
       "Next": [
         "Suivant"
       ],
@@ -1302,11 +1467,17 @@
       "No Thumbnail Selected": [
         "Aucune miniature sélectionnée"
       ],
+      "No categories yet.": [
+        "Aucune catégorie pour le moment."
+      ],
       "No colors are enabled in this palette. Choose another palette or enable colors in Settings.": [
         "Aucune couleur n’est activée dans cette palette. Choisissez une autre palette ou activez des couleurs dans les Réglages."
       ],
       "No saved watermarks are available. Create and save a watermark in FolioBlocks Settings before enabling watermarking.": [
         "Aucun filigrane enregistré disponible. Créez et enregistrez un filigrane dans les Réglages de FolioBlocks avant d’activer les filigranes."
+      ],
+      "No tags yet.": [
+        "Aucune étiquette pour le moment."
       ],
       "No theme fonts found. Add font families in theme.json or Global Styles.": [
         "Aucune police de thème trouvée. Ajoutez des familles de polices dans theme.json ou les Styles globaux."
@@ -1314,11 +1485,20 @@
       "None": [
         "Aucun"
       ],
+      "None (top level)": [
+        "Aucune (premier niveau)"
+      ],
       "Offer downloads or connect WooCommerce products.": [
         "Proposez des téléchargements ou connectez des produits WooCommerce."
       ],
       "On Hover": [
         "Au survol"
+      ],
+      "Only the selected direct assignment is removed. Membership through subcategories is preserved.": [
+        "Seule l’affectation directe sélectionnée est supprimée. L’appartenance via les sous-catégories est conservée."
+      ],
+      "Only this tag is removed. Other category and tag assignments are preserved.": [
+        "Seule cette étiquette est retirée. Les autres affectations de catégories et d’étiquettes sont conservées."
       ],
       "Open Fullscreen": [
         "Ouvrir en plein écran"
@@ -1344,6 +1524,9 @@
       "Open in new tab": [
         "Ouvrir dans un nouvel onglet"
       ],
+      "Open media details": [
+        "Ouvrir les détails du média"
+      ],
       "Open the custom URL in a new browser tab.": [
         "Ouvre l’URL personnalisée dans un nouvel onglet du navigateur."
       ],
@@ -1358,6 +1541,9 @@
       ],
       "Orange Flag": [
         "Marqueur orange"
+      ],
+      "Other files": [
+        "Autres fichiers"
       ],
       "Overlay Colors": [
         "Couleurs de superposition"
@@ -1416,6 +1602,9 @@
       "Pan": [
         "Panoramique"
       ],
+      "Parent category": [
+        "Catégorie parente"
+      ],
       "Password Protect Page": [
         "Page de protection par mot de passe"
       ],
@@ -1443,6 +1632,12 @@
       "Per-Image Gallery Overrides": [
         "Remplacements de la galerie par image"
       ],
+      "Permanently delete “%s”? This removes the media file from your site and cannot be undone.": [
+        "Supprimer définitivement « %s » ? Le fichier multimédia sera supprimé de votre site et cette action est irréversible."
+      ],
+      "Pink": [
+        "Rose"
+      ],
       "Pinterest": [
         "Pinterest"
       ],
@@ -1454,6 +1649,9 @@
       ],
       "Play autoplay": [
         "Reprendre la lecture automatique"
+      ],
+      "Play video": [
+        "Lire la vidéo"
       ],
       "Playback": [
         "Lecture"
@@ -1481,6 +1679,12 @@
       ],
       "Prevents visitors from right-clicking.": [
         "Empêche les visiteurs d'utiliser le clic droit."
+      ],
+      "Preview": [
+        "Aperçu"
+      ],
+      "Preview video": [
+        "Aperçu de la vidéo"
       ],
       "Previous image": [
         "Image précédente"
@@ -1517,6 +1721,9 @@
       ],
       "Protection and Performance": [
         "Protection et performances"
+      ],
+      "Purple": [
+        "Violet"
       ],
       "Randomize Gallery Order": [
         "Randomiser l'ordre de la galerie"
@@ -1566,8 +1773,17 @@
       "Remove Product": [
         "Supprimer le produit"
       ],
+      "Remove assignment": [
+        "Retirer l’affectation"
+      ],
+      "Remove category": [
+        "Retirer la catégorie"
+      ],
       "Remove gap between images.": [
         "Supprimer l'espace entre les images."
+      ],
+      "Remove tag": [
+        "Retirer l’étiquette"
       ],
       "Replace After Image": [
         "Remplacer l'image après"
@@ -1596,6 +1812,9 @@
       "Responsive Gallery Gaps": [
         "Lacunes de la galerie réactive"
       ],
+      "Retry": [
+        "Réessayer"
+      ],
       "Right": [
         "Droite"
       ],
@@ -1604,6 +1823,9 @@
       ],
       "SVG files are not supported for the Loupe effect. Please select a raster image (JPG/PNG).": [
         "Les fichiers SVG ne sont pas pris en charge pour l’effet loupe. Veuillez sélectionner une image matricielle (JPG/PNG)."
+      ],
+      "Save": [
+        "Enregistrer"
       ],
       "Save & Continue": [
         "Enregistrer et continuer"
@@ -1619,6 +1841,9 @@
       ],
       "Saved palette": [
         "Palette enregistrée"
+      ],
+      "Saved.": [
+        "Enregistré."
       ],
       "Search pages or posts...": [
         "Rechercher des pages ou articles..."
@@ -1950,6 +2175,15 @@
       "Tablet and mobile inherit this value.": [
         "Les tablettes et mobiles héritent de cette valeur."
       ],
+      "Tag": [
+        "Étiquette"
+      ],
+      "Tag: %s ×": [
+        "Étiquette : %s ×"
+      ],
+      "Tags": [
+        "Étiquettes"
+      ],
       "Text": [
         "Texte"
       ],
@@ -1986,20 +2220,32 @@
       "Time between automatic slide transitions.": [
         "Temps entre les transitions automatiques de diapositives."
       ],
+      "Title": [
+        "Titre"
+      ],
       "Toggle visibility of navigation arrows.": [
         "Afficher ou masquer les flèches de navigation."
       ],
       "Top": [
         "Haut"
       ],
+      "Total files": [
+        "Total des fichiers"
+      ],
       "Turn video galleries into engaging product showcases.": [
         "Transformez les galeries vidéo en présentations de produits attrayantes."
+      ],
+      "Type": [
+        "Type"
       ],
       "Typography": [
         "Typographie"
       ],
       "Unknown": [
         "Inconnu"
+      ],
+      "Untitled": [
+        "Sans titre"
       ],
       "Upload a video, select one from your media library, or insert a URL (including Vimeo).": [
         "Téléversez une vidéo, sélectionnez-en une dans la médiathèque ou insérez une URL (y compris Vimeo)."
@@ -2027,6 +2273,9 @@
       ],
       "Upload, select from media library, or insert from URL.": [
         "Téléversez, sélectionnez dans la médiathèque ou insérez depuis une URL."
+      ],
+      "Uploaded": [
+        "Téléversé"
       ],
       "Use a light or dark loupe frame.": [
         "Utilisez une monture de loupe claire ou foncée."
@@ -2124,6 +2373,9 @@
       "Video URL": [
         "URL de la vidéo"
       ],
+      "Video preview unavailable.": [
+        "Aperçu vidéo indisponible."
+      ],
       "View Password": [
         "Afficher le mot de passe"
       ],
@@ -2165,6 +2417,9 @@
       ],
       "X": [
         "X"
+      ],
+      "Yellow": [
+        "Jaune"
       ],
       "Zoom In": [
         "Zoom avant"

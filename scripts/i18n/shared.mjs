@@ -537,6 +537,10 @@ export function listTranslationScriptAssets() {
 			handle: "folioblocks-page-media-settings",
 			filePath: path.join(projectRoot, "includes/pro/js/page-media-settings.js"),
 		},
+		{
+			handle: "fbks-advanced-media",
+			filePath: path.join(projectRoot, "build/advanced-media-library/index.js"),
+		},
 	];
 }
 

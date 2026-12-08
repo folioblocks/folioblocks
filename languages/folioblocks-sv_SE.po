@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FolioBlocks 1.6.1\n"
+"Project-Id-Version: FolioBlocks 1.7.0\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-12-04 09:45:39+0000\n"
-"PO-Revision-Date: 2026-12-04 09:45:39+0000\n"
+"POT-Creation-Date: 2026-12-08 07:29:55+0000\n"
+"PO-Revision-Date: 2026-12-08 07:29:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -35,10 +35,20 @@ msgstr "* Korrekturgalleriblock är tillgängligt i planerna Business och Agency
 msgid "%1$d — %2$s"
 msgstr "%1$d — %2$s"
 
+#: src/advanced-media-library/index.js:273
+#, php-format
+msgid "%1$d updated, %2$d already matched, %3$d failed."
+msgstr "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
+
 #: includes/admin/review-request.php:177
 #, php-format
 msgid "%1$sIf FolioBlocks has helped you create better galleries, would you mind leaving a review? Your feedback helps other photographers and potential users find the plugin and supports its continued development.%2$s%1$s%3$s &nbsp;&middot;&nbsp; %4$s &nbsp;&middot;&nbsp; %5$s%2$s"
 msgstr "%1$sOm FolioBlocks har hjälpt dig att skapa bättre gallerier, skulle du ha något emot att lämna en recension? Din feedback hjälper andra fotografer och potentiella användare att hitta plugin-programmet och stödjer dess fortsatta utveckling.%2$s%1$s%3$s  ·  %4$s  ·  %5$s%2$s"
+
+#: src/advanced-media-library/index.js:394 src/advanced-media-library/organization.js:502 src/advanced-media-library/use-media-drag.js:77
+#, php-format
+msgid "%d selected files"
+msgstr "%d valda filer"
 
 #: includes/pro/admin/media-metadata.php:23 src/proofing-gallery-block/render.php:108
 #, php-format
@@ -119,6 +129,10 @@ msgstr "En kund granskar bilder på den här sidan. Undvik att uppdatera sidan t
 msgid "A container block capable of displaying a background video (Self-Hosted or Vimeo)."
 msgstr "Ett containerblock som kan visa en bakgrundsvideo (egenhostad eller Vimeo)."
 
+#: includes/pro/php/media-library-access.php:16
+msgid "A media organization taxonomy is already registered by another component."
+msgstr "En taxonomi för medieorganisation är redan registrerad av en annan komponent."
+
 #: includes/pro/php/proofing-gallery.php:543
 msgid "A proofing gallery session has been submitted."
 msgstr "En bildgranskningssession har skickats in."
@@ -126,6 +140,10 @@ msgstr "En bildgranskningssession har skickats in."
 #: includes/pro/php/proofing-gallery.php:946
 msgid "A proofing session is active or unfinished. Avoid updating this page until the client submits their selections."
 msgstr "En bildgranskningssession är aktiv eller oavslutad. Undvik att uppdatera sidan tills kunden har skickat in sitt urval."
+
+#: includes/pro/php/media-library-organization.php:158 includes/pro/php/media-library-rest.php:65
+msgid "A selected category or tag no longer exists."
+msgstr "En vald kategori eller etikett finns inte längre."
 
 #: includes/pro/php/media-metadata.php:550
 msgid "A valid attachment is required."
@@ -155,9 +173,17 @@ msgstr "Lägg till en kontroll på sidnivå som motverkar kopiering av visade me
 msgid "Add a visitor-facing filter bar."
 msgstr "Lägg till ett filterfält som riktar sig mot besökare."
 
+#: src/advanced-media-library/organization.js:548
+msgid "Add assignment"
+msgstr "Lägg till tilldelning"
+
 #: src/background-video-block/edit.js:959
 msgid "Add Background Video"
 msgstr "Lägg till bakgrundsvideo"
+
+#: src/advanced-media-library/index.js:335 src/advanced-media-library/organization.js:454
+msgid "Add category"
+msgstr "Lägg till kategori"
 
 #: src/background-video-block/edit.js:160 src/background-video-block/edit.js:418
 msgid "Add content…"
@@ -195,6 +221,10 @@ msgstr "Lagg till bildstapel"
 msgid "Add Images"
 msgstr "Lägg till bilder"
 
+#: src/advanced-media-library/index.js:370
+msgid "Add Media"
+msgstr "Lägg till media"
+
 #: includes/pro/admin/global-settings.php:1343
 msgid "Add New Watermark"
 msgstr "Lägg till ny vattenstämpel"
@@ -210,6 +240,19 @@ msgstr "Lägg till produkt- och kundvagnsåtgärder."
 #: src/fbks-helpers/imageProFeatureNotices.js:112 src/video-gallery-block/edit.js:738
 msgid "Add rounded corners."
 msgstr "Lägg till rundade hörn."
+
+#: src/advanced-media-library/organization.js:403
+msgid "Add subcategory"
+msgstr "Lägg till underkategori"
+
+#: src/advanced-media-library/index.js:336 src/advanced-media-library/organization.js:455
+msgid "Add tag"
+msgstr "Lägg till etikett"
+
+#: src/advanced-media-library/organization.js:364
+#, php-format
+msgid "Add to %s"
+msgstr "Lägg till i %s"
 
 #: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:473 src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1058 src/image-block/premium.js:1074 src/image-block/premium.js:1343 src/image-block/premium.js:1359 src/image-block/premium.js:1730 src/image-block/render.php:924 src/video-block/premium.js:611 src/video-block/premium.js:627 src/video-block/premium.js:847 src/video-block/render.php:324 src/video-gallery-block/premium.js:150
 msgid "Add to Cart"
@@ -242,6 +285,10 @@ msgstr "Lägg till videor"
 #: includes/pro/admin/global-settings.php:797
 msgid "Add Watermark"
 msgstr "Lägg till vattenstämpel"
+
+#: src/advanced-media-library/index.js:291
+msgid "Adding assignment…"
+msgstr "Lägger till tilldelning…"
 
 #: includes/admin/free-pro.php:273 includes/admin/free-pro.php:296 includes/admin/settings-page.php:729
 msgid "Additional video providers: Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia"
@@ -289,7 +336,7 @@ msgstr "Justera vertikala fokuspunkter per enhet."
 msgid "Administrators always retain access. Attachment permissions are checked in addition to the selected role."
 msgstr "Administratörer behåller alltid åtkomsten. Bilagebehörigheter kontrolleras utöver den valda rollen."
 
-#: includes/pro/php/block-defaults.php:264 src/proofing-gallery-block/edit.js:1102
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/php/block-defaults.php:264 src/proofing-gallery-block/edit.js:1102
 msgid "Advanced"
 msgstr "Avancerat"
 
@@ -317,6 +364,10 @@ msgstr "Avancerade klickåtgärder för bilder och video: ljuslåda, nedladdning
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr "Avancerade ljuslådekontroller: ljust/mörkt tema, helskärm, bildräknare, zoom, bildtexter, EXIF, produktinformation och social delning"
 
+#: includes/pro/admin/advanced-media-library.php:7 src/advanced-media-library/index.js:368
+msgid "Advanced Media Library"
+msgstr "Avancerat mediebibliotek"
+
 #: includes/admin/settings-page.php:726
 msgid "Advanced styling: borders, rounded corners, drop shadows, icon colors, overlay colors, typography, and control styling"
 msgstr "Avancerad formgivning: ramar, rundade hörn, skuggor, ikonfärger, överläggsfärger, typografi och kontrollernas utseende"
@@ -337,13 +388,21 @@ msgstr "Agency"
 msgid "Alignment & Style Controls for Save & Continue and Submit buttons"
 msgstr "Justerings- och stilkontroller för knapparna Spara och fortsätt och Skicka in"
 
-#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/fbks-helpers/filteringPremiumControls.js:226
+#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:24 src/fbks-helpers/filteringPremiumControls.js:226
 msgid "All"
 msgstr "Alla"
+
+#: src/advanced-media-library/organization.js:38
+msgid "All categories"
+msgstr "Alla kategorier"
 
 #: src/proofing-gallery-block/edit.js:57 src/proofing-gallery-block/render.php:86
 msgid "All Images"
 msgstr "Alla bilder"
+
+#: src/advanced-media-library/organization.js:45
+msgid "All tags"
+msgstr "Alla etiketter"
 
 #: includes/pro/admin/global-settings.php:1055
 msgid "Allow FolioBlocks Media Library tools to retain supported camera and exposure fields."
@@ -412,6 +471,10 @@ msgstr "Tilldela flera kategorier till bilder."
 #: src/video-gallery-block/edit.js:667
 msgid "Assign multiple categories to videos."
 msgstr "Tilldela flera kategorier till videor."
+
+#: src/advanced-media-library/index.js:27
+msgid "Audio"
+msgstr "Ljud"
 
 #: includes/pro/php/block-defaults.php:436 src/carousel-gallery-block/edit.js:732
 msgid "Automatic"
@@ -537,7 +600,7 @@ msgstr "Block Transformerar mellan kompatibla videoblock"
 msgid "Block Transforms: Between compatible image blocks"
 msgstr "Blockomvandlingar: mellan kompatibla bildblock"
 
-#: includes/pro/php/media-metadata.php:56 includes/pro/php/media-metadata.php:82 includes/pro/php/media-metadata.php:96
+#: includes/pro/php/media-metadata.php:56 includes/pro/php/media-metadata.php:82 includes/pro/php/media-metadata.php:96 src/advanced-media-library/organization.js:50
 msgid "Blue"
 msgstr "Blå"
 
@@ -637,6 +700,10 @@ msgstr "Kamera"
 msgid "Camera Model"
 msgstr "Kameramodell"
 
+#: src/advanced-media-library/delete-media.js:63 src/advanced-media-library/organization.js:180 src/advanced-media-library/organization.js:538
+msgid "Cancel"
+msgstr "Avbryt"
+
 #: includes/pro/php/media-metadata.php:90
 msgid "Capture One"
 msgstr "Capture One"
@@ -672,6 +739,19 @@ msgstr "Karusellens uppspelningskontroller: med anpassade stilkontroller"
 #: src/carousel-gallery-block/premium.js:330
 msgid "Carousel Styles"
 msgstr "Karusellstilar"
+
+#: src/advanced-media-library/index.js:351 src/advanced-media-library/organization.js:34
+msgid "Categories"
+msgstr "Kategorier"
+
+#: src/advanced-media-library/organization.js:506
+msgid "Category"
+msgstr "Kategori"
+
+#: src/advanced-media-library/index.js:472
+#, php-format
+msgid "Category: %s ×"
+msgstr "Kategori: %s ×"
 
 #: includes/pro/admin/global-settings.php:668 includes/pro/admin/global-settings.php:1408 includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:450 src/before-after-block/premium.js:76 src/before-after-block/premium.js:93 src/carousel-gallery-block/premium.js:275 src/fbks-helpers/filteringPremiumControls.js:168 src/proofing-gallery-block/edit.js:189
 msgid "Center"
@@ -757,6 +837,10 @@ msgstr "Välj ett ljust eller mörkt utseende för filmremsan."
 #: includes/pro/php/block-defaults.php:31
 msgid "Choose a self-hosted video or a Vimeo video."
 msgstr "Välj en egenhostad video eller en Vimeo-video."
+
+#: includes/pro/php/media-library-organization.php:129
+msgid "Choose a valid parent category outside this category’s descendants."
+msgstr "Välj en giltig överordnad kategori som inte är en underkategori till denna kategori."
 
 #: includes/pro/php/block-defaults.php:93
 msgid "Choose an effect for the thumbnail on hover."
@@ -970,6 +1054,10 @@ msgstr "Välj vilket galleriblock som används för layouten. Kolumner, avstånd
 msgid "Choose WooCommerce products from the individual Image Block settings."
 msgstr "Välj WooCommerce-produkter från inställningarna för varje bildblock."
 
+#: src/advanced-media-library/organization.js:513
+msgid "Choose…"
+msgstr "Välj…"
+
 #: includes/pro/admin/global-settings.php:1201
 msgid "Choosing a preset copies its mapping below. Editing a row changes the selection to Custom."
 msgstr "När du väljer en förinställning kopieras dess mappning nedan. Om du redigerar en rad ändras valet till Anpassad."
@@ -1036,6 +1124,11 @@ msgstr "Stäng"
 #: src/video-block/edit.js:1236
 msgid "Close lightbox"
 msgstr "Stäng Lightbox"
+
+#: src/advanced-media-library/organization.js:328
+#, php-format
+msgid "Collapse %s"
+msgstr "Fäll ihop %s"
 
 #: includes/pro/php/block-defaults.php:366 src/modular-gallery-block/edit.js:961
 msgid "Collapse layout on Mobile"
@@ -1135,6 +1228,26 @@ msgstr "Kopiera länk"
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
 
+#: src/advanced-media-library/delete-media.js:28
+msgid "Could not delete this media file."
+msgstr "Kunde inte ta bort mediefilen."
+
+#: src/advanced-media-library/organization.js:481
+msgid "Could not finish the assignment. Completed batches have been refreshed; retrying is safe."
+msgstr "Kunde inte slutföra tilldelningen. Slutförda omgångar har uppdaterats; du kan försöka igen."
+
+#: src/advanced-media-library/index.js:199
+msgid "Could not load media."
+msgstr "Kunde inte läsa in media."
+
+#: src/advanced-media-library/index.js:162
+msgid "Could not load organization."
+msgstr "Kunde inte läsa in organiseringen."
+
+#: src/advanced-media-library/index.js:305 src/advanced-media-library/organization.js:88
+msgid "Could not save this change."
+msgstr "Kunde inte spara ändringen."
+
 #: folioblocks.php:620
 msgid "Could not save. Please try again."
 msgstr "Det gick inte att spara. Försök igen."
@@ -1163,6 +1276,10 @@ msgstr "Skapa en rikare och mer genomarbetad visningsupplevelse för dina videor
 msgid "Create and customize individual blocks and galleries in the block editor, then use Settings to manage reusable defaults and site-wide FolioBlocks features. Settings inherited from Settings can still be overridden where supported on individual pages, posts, and blocks."
 msgstr "Skapa och anpassa enskilda block och gallerier i blockredigeraren. Använd sedan Inställningar för återanvändbara standardvärden och webbplatsövergripande FolioBlocks-funktioner. Ärvda inställningar kan åsidosättas på enskilda sidor, inlägg och block där det stöds."
 
+#: src/advanced-media-library/organization.js:35
+msgid "Create category"
+msgstr "Skapa kategori"
+
 #: src/video-gallery-block/edit.js:579
 msgid "Create distinctive interactions for your video thumbnails."
 msgstr "Skapa unika interaktioner för dina videominiatyrer."
@@ -1174,6 +1291,10 @@ msgstr "Skapa återanvändbara vattenstämplar och välj standard för nya kompa
 #: src/fbks-helpers/imageProFeatureNotices.js:50
 msgid "Create richer interactions and reveal useful image information."
 msgstr "Skapa rikare interaktioner och visa användbar bildinformation."
+
+#: src/advanced-media-library/organization.js:42
+msgid "Create tag"
+msgstr "Skapa etikett"
 
 #: src/justified-gallery-block/block.json:9
 msgid "Creates a justified gallery layout where rows are dynamically sized for balance."
@@ -1311,9 +1432,31 @@ msgstr "Standardbeteende för produktlänk"
 msgid "Default Watermark"
 msgstr "Standardvattenstämpel"
 
-#: includes/pro/admin/proofing-sessions.php:86
+#: includes/pro/admin/proofing-sessions.php:86 src/advanced-media-library/organization.js:189
 msgid "Delete"
 msgstr "Ta bort"
+
+#: src/advanced-media-library/organization.js:117
+#, php-format
+msgid "Delete “%s”? Files remain in the library. Only this category’s assignments are removed; subcategories are reparented to its parent."
+msgstr "Ta bort ”%s”? Filerna finns kvar i biblioteket. Endast denna kategoris tilldelningar tas bort; underkategorier flyttas till dess överordnade kategori."
+
+#: src/advanced-media-library/organization.js:121
+#, php-format
+msgid "Delete “%s”? Files remain in the library. Only this tag’s assignments are removed."
+msgstr "Ta bort ”%s”? Filerna finns kvar i biblioteket. Endast denna etiketts tilldelningar tas bort."
+
+#: src/advanced-media-library/organization.js:37
+msgid "Delete category"
+msgstr "Ta bort kategori"
+
+#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:529
+msgid "Delete permanently"
+msgstr "Ta bort permanent"
+
+#: src/advanced-media-library/organization.js:44
+msgid "Delete tag"
+msgstr "Ta bort etikett"
 
 #: includes/pro/admin/proofing-sessions.php:79
 msgid "Delete this proofing session permanently? This only deletes the saved proofing results, not the Media Library images."
@@ -1326,6 +1469,10 @@ msgstr "Ta bort den här vattenstämpeln"
 #: folioblocks.php:623
 msgid "Delete this watermark? This change will be saved immediately."
 msgstr "Ta bort den här vattenstämpeln? Ändringen sparas omedelbart."
+
+#: src/advanced-media-library/index.js:258
+msgid "Deleted. Files remain in the library."
+msgstr "Borttagen. Filerna finns kvar i biblioteket."
 
 #: includes/admin/settings-page.php:503 includes/admin/settings-page.php:521 includes/admin/settings-page.php:540 includes/admin/settings-page.php:560 includes/admin/settings-page.php:572 includes/admin/settings-page.php:591 includes/admin/settings-page.php:603 includes/admin/settings-page.php:623 includes/admin/settings-page.php:641 includes/admin/settings-page.php:657 includes/admin/settings-page.php:668 includes/admin/settings-page.php:691
 msgid "Demo"
@@ -1499,6 +1646,10 @@ msgstr "Visar överläggsinnehållet över en diskret toning längst ned på bil
 msgid "Displays videos in a responsive grid with thumbnails, titles, and lightbox playback."
 msgstr "Visar videor i ett responsivt rutnät med miniatyrer, titlar och uppspelning i lightbox."
 
+#: src/advanced-media-library/index.js:28
+msgid "Documents"
+msgstr "Dokument"
+
 #: src/fbks-helpers/ProofingStarControl.js:164 src/image-block/edit.js:491 src/image-block/render.php:810 src/image-block/render.php:844
 msgid "Done"
 msgstr "Klart"
@@ -1543,6 +1694,10 @@ msgstr "Startposition för draghandtag (%)"
 msgid "Dramatic"
 msgstr "Dramatisk"
 
+#: src/advanced-media-library/index.js:395
+msgid "Drop onto a category or tag to add an assignment."
+msgstr "Släpp på en kategori eller etikett för att lägga till en tilldelning."
+
 #: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:90
 msgid "Drop Shadow"
 msgstr "Skugga"
@@ -1575,6 +1730,10 @@ msgstr "E-handelsstilar"
 msgid "Edit"
 msgstr "Redigera"
 
+#: src/advanced-media-library/organization.js:36
+msgid "Edit category"
+msgstr "Redigera kategori"
+
 #: src/image-block/premium.js:886
 msgid "Edit Custom URL"
 msgstr "Redigera anpassad URL"
@@ -1582,6 +1741,10 @@ msgstr "Redigera anpassad URL"
 #: src/image-block/premium.js:978
 msgid "Edit Page/Post Link"
 msgstr "Redigera sid-/inläggslänk"
+
+#: src/advanced-media-library/organization.js:43
+msgid "Edit tag"
+msgstr "Redigera etikett"
 
 #: src/image-block/premium.js:1021
 msgid "Edit WooCommerce Product"
@@ -1751,6 +1914,10 @@ msgstr "Gillar du FolioBlocks?"
 msgid "Enter"
 msgstr "Ange"
 
+#: includes/pro/php/media-library-organization.php:123
+msgid "Enter a name."
+msgstr "Ange ett namn."
+
 #: includes/pro/js/page-media-settings.js:331
 msgid "Enter a password to protect this page."
 msgstr "Ange ett lösenord för att skydda den här sidan."
@@ -1795,6 +1962,15 @@ msgstr "Stöd för EXIF-metadata i överlägg/ljuslådor och metadatasynkroniser
 msgid "EXIF Metadata Support: EXIF fields displayed in the Image Block inspector"
 msgstr "Stöd för EXIF-metadata: EXIF-fält visas i bildblockets inspektör"
 
+#: src/advanced-media-library/organization.js:531
+msgid "Existing category and tag assignments are preserved."
+msgstr "Befintliga kategori- och etiketttilldelningar behålls."
+
+#: src/advanced-media-library/organization.js:327
+#, php-format
+msgid "Expand %s"
+msgstr "Fäll ut %s"
+
 #: includes/admin/free-pro.php:261
 msgid "Export Submitted Proofing session reports as PDF"
 msgstr "Exportera rapporter från inskickade bildgranskningssessioner som PDF"
@@ -1830,6 +2006,10 @@ msgstr "Tonar in ett rent titelöverlägg när du hovrar över bilden."
 #: includes/admin/common.php:77
 msgid "Feedback"
 msgstr "Feedback"
+
+#: src/advanced-media-library/index.js:403
+msgid "File Types"
+msgstr "Filtyper"
 
 #: src/fbks-helpers/imageProFeatureNotices.js:170
 msgid "Filmstrip Color Mode"
@@ -1910,6 +2090,10 @@ msgstr "Fokuspunkt X (vänster - höger)"
 #: src/background-video-block/edit.js:653 src/background-video-block/premium.js:51 src/background-video-block/premium.js:132
 msgid "Focal Point Y (Up - Down)"
 msgstr "Fokuspunkt Y (upp - ned)"
+
+#: src/advanced-media-library/organization.js:162 src/advanced-media-library/organization.js:164
+msgid "Folder color"
+msgstr "Mappfärg"
 
 #: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:329 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:964 includes/pro/admin/global-settings.php:965 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
 msgid "FolioBlocks"
@@ -2123,7 +2307,11 @@ msgstr "Toning"
 msgid "Gradient Overlay"
 msgstr "Tonat överlägg"
 
-#: includes/pro/php/media-metadata.php:55 includes/pro/php/media-metadata.php:81 includes/pro/php/media-metadata.php:95 includes/pro/php/proofing-gallery.php:38 src/fbks-helpers/proofingFlags.js:6
+#: src/advanced-media-library/organization.js:57
+msgid "Gray"
+msgstr "Grå"
+
+#: includes/pro/php/media-metadata.php:55 includes/pro/php/media-metadata.php:81 includes/pro/php/media-metadata.php:95 includes/pro/php/proofing-gallery.php:38 src/advanced-media-library/organization.js:51 src/fbks-helpers/proofingFlags.js:6
 msgid "Green"
 msgstr "Grön"
 
@@ -2335,7 +2523,7 @@ msgstr "Bildtext och EXIF-data har uppdaterats från mediebiblioteket."
 msgid "Image Title"
 msgstr "Bildtitel"
 
-#: includes/pro/admin/proofing-sessions.php:462
+#: includes/pro/admin/proofing-sessions.php:462 src/advanced-media-library/index.js:25
 msgid "Images"
 msgstr "Bilder"
 
@@ -2561,6 +2749,10 @@ msgstr "Skiftläge"
 msgid "Letter spacing"
 msgstr "Bokstavsavstånd"
 
+#: src/advanced-media-library/index.js:433
+msgid "Library totals"
+msgstr "Bibliotekstotaler"
+
 #: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:33 src/video-block/premium.js:37 src/video-gallery-block/premium.js:31
 msgid "Lift"
 msgstr "Lyft"
@@ -2693,6 +2885,14 @@ msgstr "Miniatyrer i listvy"
 msgid "Loading latest news..."
 msgstr "Hämtar senaste nytt..."
 
+#: src/advanced-media-library/index.js:508 src/advanced-media-library/video-preview.js:186
+msgid "Loading media…"
+msgstr "Läser in media…"
+
+#: src/advanced-media-library/organization.js:290
+msgid "Loading organization…"
+msgstr "Läser in organiseringen…"
+
 #: includes/pro/php/block-defaults.php:32 src/background-video-block/edit.js:792
 msgid "Loop"
 msgstr "Loopa"
@@ -2749,6 +2949,11 @@ msgstr "Gör mediefärgklasser tillgängliga för kompatibla verktyg och block i
 msgid "Make Media Ratings available to compatible FolioBlocks tools and blocks."
 msgstr "Gör mediebetyg tillgängliga för kompatibla verktyg och block i FolioBlocks."
 
+#: src/advanced-media-library/organization.js:394
+#, php-format
+msgid "Manage %s"
+msgstr "Hantera %s"
+
 #: includes/pro/admin/global-settings.php:1266
 msgid "Manage proofing retention, notifications, and the admin bar activity indicator."
 msgstr "Hantera lagringstid, aviseringar och aktivitetsindikatorn i adminfältet för bildgranskning."
@@ -2793,9 +2998,21 @@ msgstr "Anpassa galleriets filterfält till din webbplats design."
 msgid "Maybe later"
 msgstr "Kanske senare"
 
+#: includes/pro/php/media-library-taxonomies.php:14
+msgid "Media categories"
+msgstr "Mediekategorier"
+
+#: src/advanced-media-library/index.js:461
+msgid "Media collection"
+msgstr "Mediesamling"
+
 #: includes/pro/admin/media-metadata.php:411
 msgid "Media Color Class"
 msgstr "Mediefärgklass"
+
+#: includes/pro/php/media-library-rest.php:141
+msgid "Media deletion settings changed. Refresh and try again."
+msgstr "Inställningarna för borttagning av media har ändrats. Uppdatera och försök igen."
 
 #: includes/pro/admin/media-metadata.php:383
 msgid "Media EXIF values can be edited without rewriting the embedded originals."
@@ -2821,6 +3038,18 @@ msgstr "Mediemetadata kräver en Business- eller Agency-plan."
 msgid "Media Metadata settings are unavailable."
 msgstr "Inställningarna för mediemetadata är inte tillgängliga."
 
+#: src/advanced-media-library/index.js:569
+msgid "Media moved to the Trash."
+msgstr "Mediet har flyttats till papperskorgen."
+
+#: src/advanced-media-library/index.js:402
+msgid "Media navigation"
+msgstr "Medienavigering"
+
+#: src/advanced-media-library/index.js:568
+msgid "Media permanently deleted."
+msgstr "Mediet har tagits bort permanent."
+
 #: src/fbks-helpers/specialistProFeatureNotices.js:56
 msgid "Media Protection"
 msgstr "Mediaskydd"
@@ -2832,6 +3061,10 @@ msgstr "Medieskydd och prestandakontroller: fördröjd laddning, inaktiverat hö
 #: includes/pro/admin/media-metadata.php:390
 msgid "Media Rating"
 msgstr "Mediebetyg"
+
+#: includes/pro/php/media-library-taxonomies.php:14
+msgid "Media tags"
+msgstr "Medieetiketter"
 
 #: includes/pro/admin/media-metadata.php:368
 msgid "Media values are editable. Embedded originals remain unchanged."
@@ -2901,6 +3134,15 @@ msgstr "Modulart galleriblock"
 msgid "Modular Gallery Block (Pro Only - All Plans)"
 msgstr "Modular Gallery Block (endast Pro – alla planer)"
 
+#: src/advanced-media-library/delete-media.js:53
+#, php-format
+msgid "Move “%s” to the Trash? You can restore it from the WordPress Media Library."
+msgstr "Flytta ”%s” till papperskorgen? Du kan återställa filen från WordPress mediebibliotek."
+
+#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:528
+msgid "Move to Trash"
+msgstr "Flytta till papperskorgen"
+
 #: includes/admin/free-pro.php:103 includes/admin/free-pro.php:159 includes/admin/free-pro.php:205
 msgid "Multi-keyword Gallery Filtering: With custom typography and filter bar styles"
 msgstr "Gallerifiltrering med flera nyckelord: med anpassad typografi och filterfältsstilar"
@@ -2917,7 +3159,7 @@ msgstr "Videogallerifiltrering med flera nyckelord och anpassad typografi och fi
 msgid "Multiple Layout Options"
 msgstr "Flera layoutalternativ"
 
-#: includes/pro/admin/global-settings.php:810
+#: includes/pro/admin/global-settings.php:810 src/advanced-media-library/organization.js:131
 msgid "Name"
 msgstr "Namn"
 
@@ -2944,6 +3186,10 @@ msgstr "Nästa miniatyr"
 #: includes/pro/admin/proofing-admin-bar.php:247
 msgid "No active proofing sessions"
 msgstr "Inga aktiva bildgranskningssessioner"
+
+#: src/advanced-media-library/organization.js:295
+msgid "No categories yet."
+msgstr "Inga kategorier ännu."
 
 #: includes/admin/settings-page.php:807
 msgid "No changelog found in readme.txt."
@@ -2985,6 +3231,10 @@ msgstr "Inga sparade vattenstämplar är tillgängliga. Skapa och spara en vatte
 msgid "No saved watermarks yet. Add your first watermark below."
 msgstr "Inga sparade vattenstämplar ännu. Lägg till din första vattenstämpel nedan."
 
+#: src/advanced-media-library/organization.js:296
+msgid "No tags yet."
+msgstr "Inga etiketter ännu."
+
 #: src/fbks-helpers/filteringPremiumControls.js:319 src/fbks-helpers/overlayTypographyControls.js:204
 msgid "No theme fonts found. Add font families in theme.json or Global Styles."
 msgstr "Inga tematypsnitt hittades. Lägg till typsnittsfamiljer i theme.json eller Globala stilar."
@@ -2996,6 +3246,10 @@ msgstr "Ingen miniatyr vald"
 #: includes/pro/php/block-defaults.php:54 includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:65 includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:93 includes/pro/php/block-defaults.php:95 includes/pro/php/block-defaults.php:103 includes/pro/php/block-defaults.php:171 includes/pro/php/block-defaults.php:215 includes/pro/php/block-defaults.php:224 includes/pro/php/block-defaults.php:487 src/carousel-gallery-block/edit.js:635 src/fbks-helpers/CompactColorControl.js:227 src/fbks-helpers/ImageStyleControl.js:93 src/fbks-helpers/imageClickActionPremiumControls.js:36 src/fbks-helpers/imageClickActionPremiumControls.js:256 src/fbks-helpers/imageClickActionPremiumControls.js:510 src/fbks-helpers/imageHoverActionPremiumControls.js:13 src/fbks-helpers/imageHoverActionPremiumControls.js:30 src/fbks-helpers/watermarkOverlayControls.js:245 src/filmstrip-gallery-block/edit.js:708 src/grid-gallery-block/edit.js:559 src/image-block/edit.js:1043 src/image-block/premium.js:576 src/image-block/premium.js:657 src/image-block/premium.js:1234 src/justified-gallery-block/edit.js:568 src/masonry-gallery-block/edit.js:567 src/modular-gallery-block/edit.js:886 src/video-block/edit.js:933 src/video-block/premium.js:34 src/video-gallery-block/edit.js:602 src/video-gallery-block/premium.js:28
 msgid "None"
 msgstr "Ingen"
+
+#: src/advanced-media-library/organization.js:147
+msgid "None (top level)"
+msgstr "Ingen (översta nivån)"
 
 #: includes/pro/php/media-metadata.php:683
 msgid "Normalized FolioBlocks media rating and color-class metadata."
@@ -3020,6 +3274,14 @@ msgstr "Erbjud nedladdningar eller anslut WooCommerce-produkter."
 #: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:260 src/fbks-helpers/imageClickActionPremiumControls.js:401 src/fbks-helpers/imageClickActionPremiumControls.js:514 src/fbks-helpers/videoLightboxControls.js:168 src/image-block/premium.js:580 src/image-block/premium.js:1134 src/image-block/premium.js:1238 src/video-block/premium.js:488 src/video-gallery-block/premium.js:129
 msgid "On Hover"
 msgstr "Vid hovring"
+
+#: src/advanced-media-library/organization.js:523
+msgid "Only the selected direct assignment is removed. Membership through subcategories is preserved."
+msgstr "Endast den valda direkta tilldelningen tas bort. Tillhörighet via underkategorier behålls."
+
+#: src/advanced-media-library/organization.js:527
+msgid "Only this tag is removed. Other category and tag assignments are preserved."
+msgstr "Endast denna etikett tas bort. Övriga kategori- och etiketttilldelningar behålls."
 
 #: includes/pro/admin/global-settings.php:828 includes/pro/php/block-defaults.php:744
 msgid "Opacity"
@@ -3065,6 +3327,10 @@ msgstr "Öppna länk"
 msgid "Open Media"
 msgstr "Öppna media"
 
+#: src/advanced-media-library/video-preview.js:110
+msgid "Open media details"
+msgstr "Öppna medieinformation"
+
 #: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:477 src/image-block/premium.js:1065 src/image-block/premium.js:1081 src/image-block/premium.js:1350 src/image-block/premium.js:1366 src/video-block/premium.js:618 src/video-block/premium.js:634 src/video-gallery-block/premium.js:154
 msgid "Open Product Page"
 msgstr "Öppna produktsida"
@@ -3085,7 +3351,7 @@ msgstr "Öppna bilden i en ljuslåda när dess nedladdningsikon används separat
 msgid "Open the linked page or post in a new browser tab."
 msgstr "Öppna den länkade sidan eller inlägget i en ny webbläsarflik."
 
-#: includes/pro/php/media-metadata.php:83 includes/pro/php/media-metadata.php:93 includes/pro/php/proofing-gallery.php:37 src/fbks-helpers/proofingFlags.js:5
+#: includes/pro/php/media-metadata.php:83 includes/pro/php/media-metadata.php:93 includes/pro/php/proofing-gallery.php:37 src/advanced-media-library/organization.js:53 src/fbks-helpers/proofingFlags.js:5
 msgid "Orange"
 msgstr "Orange"
 
@@ -3100,6 +3366,10 @@ msgstr "Organiserar bilder i anpassade rader för exakt kontroll över layout oc
 #: includes/pro/php/block-defaults.php:16
 msgid "Orientation"
 msgstr "Orientering"
+
+#: src/advanced-media-library/index.js:445
+msgid "Other files"
+msgstr "Övriga filer"
 
 #: includes/pro/php/block-defaults.php:97
 msgid "Overlay background color"
@@ -3250,6 +3520,10 @@ msgstr "Palettförinställning"
 msgid "Pan"
 msgstr "Panorering"
 
+#: src/advanced-media-library/organization.js:141
+msgid "Parent category"
+msgstr "Överordnad kategori"
+
 #: includes/pro/js/page-media-settings.js:360
 msgid "Password Protect Page"
 msgstr "Lösenordsskyddad sida"
@@ -3306,6 +3580,11 @@ msgstr "Åsidosätter per bildgalleri"
 msgid "Per-Video Gallery Hover Setting Overrides"
 msgstr "Åsidosätter inställningar för svävning per videogalleri"
 
+#: src/advanced-media-library/delete-media.js:49
+#, php-format
+msgid "Permanently delete “%s”? This removes the media file from your site and cannot be undone."
+msgstr "Ta bort ”%s” permanent? Mediefilen tas bort från din webbplats och detta kan inte ångras."
+
 #: includes/admin/common.php:56 includes/admin/review-request.php:240 includes/pro/admin/proofing-sessions.php:116 includes/pro/admin/proofing-sessions.php:678
 msgid "Permission denied"
 msgstr "Åtkomst nekad"
@@ -3326,7 +3605,7 @@ msgstr "Photo Mechanic"
 msgid "picture"
 msgstr "bild"
 
-#: includes/pro/php/media-metadata.php:84 includes/pro/php/media-metadata.php:97
+#: includes/pro/php/media-metadata.php:84 includes/pro/php/media-metadata.php:97 src/advanced-media-library/organization.js:56
 msgid "Pink"
 msgstr "Rosa"
 
@@ -3342,7 +3621,7 @@ msgstr "Starta automatisk uppspelning"
 msgid "Play Button"
 msgstr "Spela-knappen"
 
-#: src/video-block/render.php:242
+#: src/advanced-media-library/video-preview.js:176 src/video-block/render.php:242
 msgid "Play video"
 msgstr "Spela video"
 
@@ -3428,9 +3707,17 @@ msgstr "Förhindra att besökare drar kompatibla FolioBlocks-bilder på den här
 msgid "Prevents visitors from right-clicking."
 msgstr "Förhindrar att besökare högerklickar."
 
+#: src/advanced-media-library/index.js:106
+msgid "Preview"
+msgstr "Förhandsvisning"
+
 #: includes/pro/admin/global-settings.php:781
 msgid "Preview aspect ratio"
 msgstr "Förhandsvisningens bildförhållande"
+
+#: src/advanced-media-library/video-preview.js:19 src/advanced-media-library/video-preview.js:209 src/advanced-media-library/video-preview.js:219
+msgid "Preview video"
+msgstr "Förhandsvisa video"
 
 #: src/filmstrip-gallery-block/edit.js:786 src/filmstrip-gallery-block/render.php:815
 msgid "Previous image"
@@ -3594,7 +3881,7 @@ msgstr "Ger ett reglage för att jämföra två bilder sida vid sida eller uppif
 msgid "Purchase a license for FolioBlocks today and enjoy the best gallery plugin for modern WordPress and the block editor."
 msgstr "Köp en licens för FolioBlocks idag och få den bästa galleripluginen för modern WordPress och blockredigeraren."
 
-#: includes/pro/php/media-metadata.php:57 includes/pro/php/media-metadata.php:98
+#: includes/pro/php/media-metadata.php:57 includes/pro/php/media-metadata.php:98 src/advanced-media-library/organization.js:55
 msgid "Purple"
 msgstr "Lila"
 
@@ -3659,7 +3946,7 @@ msgstr "readme.txt hittades inte pa %s"
 msgid "Receive email notifications when proofing sessions are submitted by clients"
 msgstr "Få e-postaviseringar när kunder skickar in bildgranskningssessioner"
 
-#: includes/pro/php/media-metadata.php:53 includes/pro/php/media-metadata.php:79 includes/pro/php/media-metadata.php:92 includes/pro/php/proofing-gallery.php:36 src/fbks-helpers/proofingFlags.js:4
+#: includes/pro/php/media-metadata.php:53 includes/pro/php/media-metadata.php:79 includes/pro/php/media-metadata.php:92 includes/pro/php/proofing-gallery.php:36 src/advanced-media-library/organization.js:54 src/fbks-helpers/proofingFlags.js:4
 msgid "Red"
 msgstr "Röd"
 
@@ -3691,6 +3978,14 @@ msgstr "Normal"
 msgid "Remove"
 msgstr "Ta bort"
 
+#: src/advanced-media-library/organization.js:452 src/advanced-media-library/organization.js:547
+msgid "Remove assignment"
+msgstr "Ta bort tilldelning"
+
+#: src/advanced-media-library/index.js:332
+msgid "Remove category"
+msgstr "Ta bort kategori"
+
 #: src/justified-gallery-block/edit.js:691 src/masonry-gallery-block/edit.js:687
 msgid "Remove gap between images."
 msgstr "Ta bort mellanrummet mellan bilderna."
@@ -3706,6 +4001,10 @@ msgstr "Ta bort länk"
 #: src/fbks-helpers/ProductSearchControl.js:144 src/fbks-helpers/ProductSearchControl.js:166
 msgid "Remove Product"
 msgstr "Ta bort produkt"
+
+#: src/advanced-media-library/index.js:333
+msgid "Remove tag"
+msgstr "Ta bort etikett"
 
 #: includes/pro/admin/global-settings.php:852
 msgid "Repeat"
@@ -3795,6 +4094,10 @@ msgstr "Responsiva Pro-kontroller för avstånd, storlekar, fokuspunkter och lay
 msgid "Resume Scan"
 msgstr "Återuppta skanning"
 
+#: src/advanced-media-library/index.js:381 src/advanced-media-library/index.js:496 src/advanced-media-library/organization.js:250
+msgid "Retry"
+msgstr "Försök igen"
+
 #: includes/pro/admin/proofing-admin-bar.php:258 includes/pro/admin/proofing-sessions.php:550 includes/pro/php/media-metadata.php:69
 msgid "Review"
 msgstr "Granska"
@@ -3815,6 +4118,10 @@ msgstr "Höger"
 #: src/justified-gallery-block/edit.js:616 src/justified-gallery-block/edit.js:666
 msgid "Row Height"
 msgstr "Radhöjd"
+
+#: src/advanced-media-library/organization.js:189
+msgid "Save"
+msgstr "Spara"
 
 #: src/proofing-gallery-block/edit.js:1384 src/proofing-gallery-block/render.php:227
 msgid "Save & Continue"
@@ -3868,7 +4175,7 @@ msgstr "Sparad palett"
 msgid "Saved Session Retention"
 msgstr "Lagringstid för sparade sessioner"
 
-#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242
+#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:259
 msgid "Saved."
 msgstr "Sparat."
 
@@ -4694,6 +5001,23 @@ msgstr "Surfplatta: fokuspunkt Y (%)"
 msgid "Tablet height (vh)"
 msgstr "Surfplatta: höjd (vh)"
 
+#: src/advanced-media-library/organization.js:507
+msgid "Tag"
+msgstr "Etikett"
+
+#: src/advanced-media-library/index.js:482
+#, php-format
+msgid "Tag: %s ×"
+msgstr "Etikett: %s ×"
+
+#: src/advanced-media-library/index.js:352 src/advanced-media-library/organization.js:41
+msgid "Tags"
+msgstr "Etiketter"
+
+#: includes/pro/php/media-library-organization.php:120
+msgid "Tags cannot have parent terms."
+msgstr "Etiketter kan inte ha överordnade termer."
+
 #: src/fbks-helpers/filteringPremiumControls.js:546 src/fbks-helpers/filteringPremiumControls.js:569 src/fbks-helpers/imageHoverActionPremiumControls.js:411 src/proofing-gallery-block/edit.js:372 src/video-block/premium.js:325 src/video-gallery-block/premium.js:416
 msgid "Text"
 msgstr "Text"
@@ -4709,6 +5033,10 @@ msgstr "Tack för att du laddade ner FolioBlocks. FolioBlocks är ett WordPress-
 #: includes/admin/settings-page.php:471
 msgid "Thank you for purchasing FolioBlocks Pro. FolioBlocks is purpose-built for the WordPress block editor and Site Editor, giving you the tools to create beautiful photo and video galleries directly in your pages, posts, and templates."
 msgstr "Tack för att du köpt FolioBlocks Pro. FolioBlocks är skapat för WordPress blockredigerare och webbplatsredigerare och ger dig verktygen för att skapa vackra foto- och videogallerier direkt i dina sidor, inlägg och mallar."
+
+#: includes/pro/php/media-library-organization.php:187
+msgid "The assignment could not be saved. Refresh and retry."
+msgstr "Tilldelningen kunde inte sparas. Uppdatera och försök igen."
 
 #: includes/pro/php/proofing-gallery.php:954
 msgid "The client has submitted this proofing session."
@@ -4758,9 +5086,17 @@ msgstr "Dessa standardvärden kan åsidosättas på varje sida eller inlägg och
 msgid "Thin"
 msgstr "Tunn"
 
+#: includes/pro/php/media-library-organization.php:119 includes/pro/php/media-library-organization.php:121 includes/pro/php/media-library-organization.php:146
+msgid "This category or tag no longer exists."
+msgstr "Denna kategori eller etikett finns inte längre."
+
 #: src/proofing-gallery-block/render.php:242
 msgid "This content is password-protected. To view it, please enter the password below."
 msgstr "Detta innehåll är lösenordsskyddat. Ange lösenordet nedan för att visa det."
+
+#: includes/pro/php/media-library-organization.php:166
+msgid "This file is unavailable or cannot be edited."
+msgstr "Filen är inte tillgänglig eller kan inte redigeras."
 
 #: src/proofing-gallery-block/edit.js:1110
 msgid "This gallery keeps a copy of the selected palette."
@@ -4810,6 +5146,10 @@ msgstr "Tid mellan automatiska bildövergångar."
 msgid "Time between automatic slide transitions."
 msgstr "Tid mellan automatiska bildväxlingar."
 
+#: src/advanced-media-library/index.js:93
+msgid "Title"
+msgstr "Titel"
+
 #: src/carousel-gallery-block/premium.js:246
 msgid "Toggle visibility of navigation arrows."
 msgstr "Växla synligheten för navigeringspilar."
@@ -4826,6 +5166,10 @@ msgstr "Uppe till vänster"
 msgid "Top Right"
 msgstr "Uppe till höger"
 
+#: src/advanced-media-library/index.js:436
+msgid "Total files"
+msgstr "Totalt antal filer"
+
 #: includes/pro/php/media-metadata.php:47 includes/pro/php/media-metadata.php:60
 msgid "Trash"
 msgstr "Papperskorg"
@@ -4833,6 +5177,10 @@ msgstr "Papperskorg"
 #: src/video-gallery-block/edit.js:684
 msgid "Turn video galleries into engaging product showcases."
 msgstr "Gör videogallerier till engagerande produktvisningar."
+
+#: src/advanced-media-library/index.js:115
+msgid "Type"
+msgstr "Typ"
 
 #: includes/pro/php/media-metadata.php:44
 msgid "Typical"
@@ -4877,6 +5225,10 @@ msgstr "Utan betyg"
 #: includes/pro/admin/global-settings.php:1176
 msgid "Unrated Label"
 msgstr "Etikett för utan betyg"
+
+#: src/advanced-media-library/delete-media.js:58 src/advanced-media-library/index.js:99
+msgid "Untitled"
+msgstr "Utan titel"
 
 #: includes/pro/admin/proofing-sessions.php:637
 msgid "Untitled image"
@@ -4949,6 +5301,10 @@ msgstr "Ladda upp, välj från mediebiblioteket eller infoga från URL."
 #: src/video-gallery-block/edit.js:407
 msgid "Upload, select from media library, or insert from URL."
 msgstr "Ladda upp, välj från mediebiblioteket eller infoga från URL."
+
+#: src/advanced-media-library/index.js:118
+msgid "Uploaded"
+msgstr "Uppladdad"
 
 #: includes/pro/admin/media-metadata.php:349
 #, php-format
@@ -5029,7 +5385,7 @@ msgstr "Prioritera stående bilder på mobil"
 msgid "video"
 msgstr "video"
 
-#: src/video-block/edit.js:1087 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
+#: src/advanced-media-library/index.js:26 src/video-block/edit.js:1087 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
 msgid "Video"
 msgstr "Video"
 
@@ -5112,6 +5468,10 @@ msgstr "Endast video"
 #: src/video-block/premium.js:135 src/video-gallery-block/premium.js:228
 msgid "Video Only"
 msgstr "Endast video"
+
+#: src/advanced-media-library/video-preview.js:108
+msgid "Video preview unavailable."
+msgstr "Videon kan inte förhandsvisas."
 
 #: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:676
 msgid "Video Settings"
@@ -5302,7 +5662,7 @@ msgstr "WooCommerce-produktlänkar för video"
 msgid "X"
 msgstr "X"
 
-#: includes/pro/php/media-metadata.php:54 includes/pro/php/media-metadata.php:80 includes/pro/php/media-metadata.php:94
+#: includes/pro/php/media-metadata.php:54 includes/pro/php/media-metadata.php:80 includes/pro/php/media-metadata.php:94 src/advanced-media-library/organization.js:52
 msgid "Yellow"
 msgstr "Gul"
 
@@ -5321,6 +5681,22 @@ msgstr "Du har inte behörighet att återställa dessa mediemetadata."
 #: src/fbks-helpers/socialSharingControls.js:136
 msgid "You can select up to 5 sources."
 msgstr "Du kan välja upp till 5 källor."
+
+#: includes/pro/admin/advanced-media-library.php:21 includes/pro/php/media-library-access.php:19
+msgid "You cannot access the Advanced Media Library."
+msgstr "Du har inte åtkomst till det avancerade mediebiblioteket."
+
+#: includes/pro/php/media-library-organization.php:154
+msgid "You cannot assign media categories or tags."
+msgstr "Du kan inte tilldela mediekategorier eller medieetiketter."
+
+#: includes/pro/php/media-library-rest.php:129
+msgid "You cannot delete this media file."
+msgstr "Du kan inte ta bort mediefilen."
+
+#: includes/pro/php/media-library-organization.php:113
+msgid "You cannot manage media categories or tags."
+msgstr "Du kan inte hantera mediekategorier eller medieetiketter."
 
 #: includes/pro/php/proofing-gallery.php:707
 msgid "You cannot view proofing sessions for this page."

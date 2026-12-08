@@ -1,0 +1,24 @@
+<?php
+/** Development preview; assets are restricted to Media > Advanced. */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+add_action( 'admin_menu', function () {
+	if ( ! fbks_media_library_preview_enabled() || ! fbks_can_use_advanced_media_library() ) { return; }
+	$hook = add_media_page( __( 'Advanced Media Library', 'folioblocks' ), __( 'Advanced', 'folioblocks' ), 'upload_files', 'fbks-advanced-media', 'fbks_render_advanced_media_library', 1 );
+	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $hook ) {
+		if ( $screen !== $hook || true !== fbks_media_library_permission_check() ) { return; }
+		$base = 'build/advanced-media-library/index';
+		if ( ! file_exists( FBKS_PLUGIN_DIR . $base . '.asset.php' ) ) { return; }
+		$asset = require FBKS_PLUGIN_DIR . $base . '.asset.php';
+		wp_enqueue_script( 'fbks-advanced-media', FBKS_PLUGIN_URL . $base . '.js', $asset['dependencies'], $asset['version'], true );
+		wp_enqueue_style( 'fbks-advanced-media', FBKS_PLUGIN_URL . 'build/advanced-media-library/style-index' . ( is_rtl() ? '-rtl.css' : '.css' ), array( 'wp-components' ), $asset['version'] );
+		fbks_register_script_handle_translations( 'fbks-advanced-media' );
+	} );
+} );
+
+function fbks_render_advanced_media_library() {
+	if ( true !== fbks_media_library_permission_check() ) {
+		wp_die( esc_html__( 'You cannot access the Advanced Media Library.', 'folioblocks' ), '', array( 'response' => 403 ) );
+	}
+	echo '<div class="wrap" id="fbks-advanced-media"></div>';
+}

@@ -27,7 +27,7 @@ import {
 	capturePhoto,
 	plus,
 	fullscreen,
-	timeToRead,
+	time,
 } from '@wordpress/icons';
 import { decodeEntities } from '@wordpress/html-entities';
 import { IconFilmstripGallery, IconPBSpinner } from '../fbks-helpers/icons';
@@ -68,7 +68,7 @@ const FilmstripExifOverlay = ( { attributes, hideUnknownFields = false } ) => {
 	const fields = [
 		{ icon: capturePhoto, value: attributes.exifCamera },
 		{ icon: aspectRatio, value: attributes.exifFocalLength },
-		{ icon: timeToRead, value: attributes.exifShutterSpeed },
+		{ icon: time, value: attributes.exifShutterSpeed },
 		{ icon: apertureIcon, value: attributes.exifAperture },
 		{ icon: 'iso', value: attributes.exifIso },
 	]

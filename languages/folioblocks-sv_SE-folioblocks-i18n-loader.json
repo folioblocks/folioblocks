@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-11-23T14:32:09.724Z",
+  "translation-revision-date": "2026-12-08T07:29:55.549Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -9,6 +9,12 @@
         "lang": "sv_SE",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "%1$d updated, %2$d already matched, %3$d failed.": [
+        "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
+      ],
+      "%d selected files": [
+        "%d valda filer"
+      ],
       "%d stars": [
         "%d stjärnor"
       ],
@@ -45,6 +51,9 @@
       "Add Images": [
         "Lägg till bilder"
       ],
+      "Add Media": [
+        "Lägg till media"
+      ],
       "Add Video": [
         "Lägg till video"
       ],
@@ -56,6 +65,12 @@
       ],
       "Add a visitor-facing filter bar.": [
         "Lägg till ett filterfält som riktar sig mot besökare."
+      ],
+      "Add assignment": [
+        "Lägg till tilldelning"
+      ],
+      "Add category": [
+        "Lägg till kategori"
       ],
       "Add content…": [
         "Lägg till innehåll…"
@@ -75,6 +90,15 @@
       "Add rounded corners.": [
         "Lägg till rundade hörn."
       ],
+      "Add subcategory": [
+        "Lägg till underkategori"
+      ],
+      "Add tag": [
+        "Lägg till etikett"
+      ],
+      "Add to %s": [
+        "Lägg till i %s"
+      ],
       "Add to Cart": [
         "Lägg till i Varukorgen"
       ],
@@ -89,6 +113,9 @@
       ],
       "Add to Image Stack": [
         "Lägg till Image Stack"
+      ],
+      "Adding assignment…": [
+        "Lägger till tilldelning…"
       ],
       "Adds a soft blur overlay behind the title or product info.": [
         "Lägger till ett mjukt oskärpeöverlägg bakom titeln eller produktinformationen."
@@ -126,6 +153,9 @@
       "Advanced Comparison Controls": [
         "Avancerade jämförelsekontroller"
       ],
+      "Advanced Media Library": [
+        "Avancerat mediebibliotek"
+      ],
       "After": [
         "Efter"
       ],
@@ -137,6 +167,12 @@
       ],
       "All Images": [
         "Alla bilder"
+      ],
+      "All categories": [
+        "Alla kategorier"
+      ],
+      "All tags": [
+        "Alla etiketter"
       ],
       "Allows video to open in a Lightbox while editing.": [
         "Tillåter att videon öppnas i en ljuslåda under redigering."
@@ -176,6 +212,9 @@
       ],
       "Assign multiple categories to videos.": [
         "Tilldela flera kategorier till videor."
+      ],
+      "Audio": [
+        "Ljud"
       ],
       "Automatic": [
         "Automatisk"
@@ -234,6 +273,9 @@
       "Black": [
         "Svart"
       ],
+      "Blue": [
+        "Blå"
+      ],
       "Bluesky": [
         "Bluesky"
       ],
@@ -264,6 +306,9 @@
       "Camera Model": [
         "Kameramodell"
       ],
+      "Cancel": [
+        "Avbryt"
+      ],
       "Carousel Control Styles": [
         "Stilar för karusellkontroller"
       ],
@@ -281,6 +326,15 @@
       ],
       "Carousel Styles": [
         "Karusellstilar"
+      ],
+      "Categories": [
+        "Kategorier"
+      ],
+      "Category": [
+        "Kategori"
+      ],
+      "Category: %s ×": [
+        "Kategori: %s ×"
       ],
       "Center": [
         "Centrera"
@@ -438,6 +492,9 @@
       "Choose which gallery block is used for layout. Columns, gap, row height, and resolution are edited on that nested gallery.": [
         "Välj vilket galleriblock som används för layouten. Kolumner, avstånd, radhöjd och upplösning redigeras i det nästlade galleriet."
       ],
+      "Choose…": [
+        "Välj…"
+      ],
       "Circle": [
         "Cirkel"
       ],
@@ -458,6 +515,9 @@
       ],
       "Close lightbox": [
         "Stäng Lightbox"
+      ],
+      "Collapse %s": [
+        "Fäll ihop %s"
       ],
       "Collapse layout on Mobile": [
         "Fäll ihop layouten på mobil"
@@ -501,6 +561,21 @@
       "Copy Link": [
         "Kopiera länk"
       ],
+      "Could not delete this media file.": [
+        "Kunde inte ta bort mediefilen."
+      ],
+      "Could not finish the assignment. Completed batches have been refreshed; retrying is safe.": [
+        "Kunde inte slutföra tilldelningen. Slutförda omgångar har uppdaterats; du kan försöka igen."
+      ],
+      "Could not load media.": [
+        "Kunde inte läsa in media."
+      ],
+      "Could not load organization.": [
+        "Kunde inte läsa in organiseringen."
+      ],
+      "Could not save this change.": [
+        "Kunde inte spara ändringen."
+      ],
       "Create a brighter or more cinematic presentation.": [
         "Skapa en ljusare eller mer filmisk presentation."
       ],
@@ -516,11 +591,17 @@
       "Create a richer, more polished viewing experience for your videos.": [
         "Skapa en rikare och mer genomarbetad visningsupplevelse för dina videor."
       ],
+      "Create category": [
+        "Skapa kategori"
+      ],
       "Create distinctive interactions for your video thumbnails.": [
         "Skapa unika interaktioner för dina videominiatyrer."
       ],
       "Create richer interactions and reveal useful image information.": [
         "Skapa rikare interaktioner och visa användbar bildinformation."
+      ],
+      "Create tag": [
+        "Skapa etikett"
       ],
       "Custom Height": [
         "Anpassad höjd"
@@ -581,6 +662,27 @@
       ],
       "Default Watermark": [
         "Standardvattenstämpel"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Delete category": [
+        "Ta bort kategori"
+      ],
+      "Delete permanently": [
+        "Ta bort permanent"
+      ],
+      "Delete tag": [
+        "Ta bort etikett"
+      ],
+      "Delete “%s”? Files remain in the library. Only this category’s assignments are removed; subcategories are reparented to its parent.": [
+        "Ta bort ”%s”? Filerna finns kvar i biblioteket. Endast denna kategoris tilldelningar tas bort; underkategorier flyttas till dess överordnade kategori."
+      ],
+      "Delete “%s”? Files remain in the library. Only this tag’s assignments are removed.": [
+        "Ta bort ”%s”? Filerna finns kvar i biblioteket. Endast denna etiketts tilldelningar tas bort."
+      ],
+      "Deleted. Files remain in the library.": [
+        "Borttagen. Filerna finns kvar i biblioteket."
       ],
       "Desaturate": [
         "Minska färgmättnad"
@@ -669,6 +771,9 @@
       "Displays the overlay content over a subtle gradient at the bottom of the image.": [
         "Visar överläggsinnehållet över en diskret toning längst ned på bilden."
       ],
+      "Documents": [
+        "Dokument"
+      ],
       "Done": [
         "Klart"
       ],
@@ -690,6 +795,9 @@
       "Drop Shadow": [
         "Skugga"
       ],
+      "Drop onto a category or tag to add an assignment.": [
+        "Släpp på en kategori eller etikett för att lägga till en tilldelning."
+      ],
       "E-Commerce Settings": [
         "E-handelsinställningar"
       ],
@@ -710,6 +818,12 @@
       ],
       "Edit WooCommerce Product": [
         "Redigera WooCommerce-produkt"
+      ],
+      "Edit category": [
+        "Redigera kategori"
+      ],
+      "Edit tag": [
+        "Redigera etikett"
       ],
       "Elevated": [
         "Upphöjd"
@@ -804,6 +918,12 @@
       "Enter a valid client email address before creating the proofing gallery.": [
         "Ange en giltig e-postadress för kunden innan du skapar bildgranskningsgalleriet."
       ],
+      "Existing category and tag assignments are preserved.": [
+        "Befintliga kategori- och etiketttilldelningar behålls."
+      ],
+      "Expand %s": [
+        "Fäll ut %s"
+      ],
       "Extra Bold": [
         "Extra fet"
       ],
@@ -821,6 +941,9 @@
       ],
       "Fades in a clean title overlay when hovering over the image.": [
         "Tonar in ett rent titelöverlägg när du hovrar över bilden."
+      ],
+      "File Types": [
+        "Filtyper"
       ],
       "Filmstrip Color Mode": [
         "Färgläge för filmremsor"
@@ -869,6 +992,9 @@
       ],
       "Focal Point Y (Up - Down)": [
         "Fokuspunkt Y (upp - ned)"
+      ],
+      "Folder color": [
+        "Mappfärg"
       ],
       "FolioBlocks Page Settings": [
         "FolioBlocks sidinställningar"
@@ -965,6 +1091,9 @@
       ],
       "Gradient Overlay": [
         "Tonat överlägg"
+      ],
+      "Gray": [
+        "Grå"
       ],
       "Green": [
         "Grön"
@@ -1068,6 +1197,9 @@
       "Image text and EXIF data refreshed from the Media Library.": [
         "Bildtext och EXIF-data har uppdaterats från mediebiblioteket."
       ],
+      "Images": [
+        "Bilder"
+      ],
       "Images without a URL will not be linked.": [
         "Bilder utan URL kommer inte att länkas."
       ],
@@ -1152,6 +1284,9 @@
       "Letter spacing": [
         "Bokstavsavstånd"
       ],
+      "Library totals": [
+        "Bibliotekstotaler"
+      ],
       "Lift": [
         "Lyft"
       ],
@@ -1218,6 +1353,12 @@
       "LinkedIn": [
         "LinkedIn"
       ],
+      "Loading media…": [
+        "Läser in media…"
+      ],
+      "Loading organization…": [
+        "Läser in organiseringen…"
+      ],
       "Loop": [
         "Loopa"
       ],
@@ -1251,6 +1392,9 @@
       "Main Image Resolution": [
         "Upplösning för huvudbild"
       ],
+      "Manage %s": [
+        "Hantera %s"
+      ],
       "Masonry": [
         "Murverk"
       ],
@@ -1275,6 +1419,18 @@
       "Media Protection": [
         "Mediaskydd"
       ],
+      "Media collection": [
+        "Mediesamling"
+      ],
+      "Media moved to the Trash.": [
+        "Mediet har flyttats till papperskorgen."
+      ],
+      "Media navigation": [
+        "Medienavigering"
+      ],
+      "Media permanently deleted.": [
+        "Mediet har tagits bort permanent."
+      ],
       "Medium": [
         "Medium"
       ],
@@ -1290,6 +1446,15 @@
       "Mobile": [
         "Mobil"
       ],
+      "Move to Trash": [
+        "Flytta till papperskorgen"
+      ],
+      "Move “%s” to the Trash? You can restore it from the WordPress Media Library.": [
+        "Flytta ”%s” till papperskorgen? Du kan återställa filen från WordPress mediebibliotek."
+      ],
+      "Name": [
+        "Namn"
+      ],
       "Next": [
         "Nästa"
       ],
@@ -1302,11 +1467,17 @@
       "No Thumbnail Selected": [
         "Ingen miniatyr vald"
       ],
+      "No categories yet.": [
+        "Inga kategorier ännu."
+      ],
       "No colors are enabled in this palette. Choose another palette or enable colors in Settings.": [
         "Inga färger är aktiverade i den här paletten. Välj en annan palett eller aktivera färger i Inställningar."
       ],
       "No saved watermarks are available. Create and save a watermark in FolioBlocks Settings before enabling watermarking.": [
         "Inga sparade vattenstämplar är tillgängliga. Skapa och spara en vattenstämpel i FolioBlocks inställningar innan du aktiverar vattenstämpling."
+      ],
+      "No tags yet.": [
+        "Inga etiketter ännu."
       ],
       "No theme fonts found. Add font families in theme.json or Global Styles.": [
         "Inga tematypsnitt hittades. Lägg till typsnittsfamiljer i theme.json eller Globala stilar."
@@ -1314,11 +1485,20 @@
       "None": [
         "Ingen"
       ],
+      "None (top level)": [
+        "Ingen (översta nivån)"
+      ],
       "Offer downloads or connect WooCommerce products.": [
         "Erbjud nedladdningar eller anslut WooCommerce-produkter."
       ],
       "On Hover": [
         "Vid hovring"
+      ],
+      "Only the selected direct assignment is removed. Membership through subcategories is preserved.": [
+        "Endast den valda direkta tilldelningen tas bort. Tillhörighet via underkategorier behålls."
+      ],
+      "Only this tag is removed. Other category and tag assignments are preserved.": [
+        "Endast denna etikett tas bort. Övriga kategori- och etiketttilldelningar behålls."
       ],
       "Open Fullscreen": [
         "Öppna helskärm"
@@ -1344,6 +1524,9 @@
       "Open in new tab": [
         "Öppna i ny flik"
       ],
+      "Open media details": [
+        "Öppna medieinformation"
+      ],
       "Open the custom URL in a new browser tab.": [
         "Öppna den anpassade URL:en i en ny webbläsarflik."
       ],
@@ -1358,6 +1541,9 @@
       ],
       "Orange Flag": [
         "Orange flagga"
+      ],
+      "Other files": [
+        "Övriga filer"
       ],
       "Overlay Colors": [
         "Överläggs-färger"
@@ -1416,6 +1602,9 @@
       "Pan": [
         "Panorering"
       ],
+      "Parent category": [
+        "Överordnad kategori"
+      ],
       "Password Protect Page": [
         "Lösenordsskyddad sida"
       ],
@@ -1443,6 +1632,12 @@
       "Per-Image Gallery Overrides": [
         "Åsidosätter per bildgalleri"
       ],
+      "Permanently delete “%s”? This removes the media file from your site and cannot be undone.": [
+        "Ta bort ”%s” permanent? Mediefilen tas bort från din webbplats och detta kan inte ångras."
+      ],
+      "Pink": [
+        "Rosa"
+      ],
       "Pinterest": [
         "Pinterest"
       ],
@@ -1454,6 +1649,9 @@
       ],
       "Play autoplay": [
         "Starta automatisk uppspelning"
+      ],
+      "Play video": [
+        "Spela video"
       ],
       "Playback": [
         "Uppspelning"
@@ -1481,6 +1679,12 @@
       ],
       "Prevents visitors from right-clicking.": [
         "Förhindrar att besökare högerklickar."
+      ],
+      "Preview": [
+        "Förhandsvisning"
+      ],
+      "Preview video": [
+        "Förhandsvisa video"
       ],
       "Previous image": [
         "Föregående bild"
@@ -1517,6 +1721,9 @@
       ],
       "Protection and Performance": [
         "Skydd och prestanda"
+      ],
+      "Purple": [
+        "Lila"
       ],
       "Randomize Gallery Order": [
         "Randomisera galleriordning"
@@ -1566,8 +1773,17 @@
       "Remove Product": [
         "Ta bort produkt"
       ],
+      "Remove assignment": [
+        "Ta bort tilldelning"
+      ],
+      "Remove category": [
+        "Ta bort kategori"
+      ],
       "Remove gap between images.": [
         "Ta bort mellanrummet mellan bilderna."
+      ],
+      "Remove tag": [
+        "Ta bort etikett"
       ],
       "Replace After Image": [
         "Ersätt efter-bild"
@@ -1596,6 +1812,9 @@
       "Responsive Gallery Gaps": [
         "Responsiva galleriluckor"
       ],
+      "Retry": [
+        "Försök igen"
+      ],
       "Right": [
         "Höger"
       ],
@@ -1604,6 +1823,9 @@
       ],
       "SVG files are not supported for the Loupe effect. Please select a raster image (JPG/PNG).": [
         "SVG-filer stöds inte för luppeffekten. Välj en rasterbild (JPG/PNG)."
+      ],
+      "Save": [
+        "Spara"
       ],
       "Save & Continue": [
         "Spara och fortsätt"
@@ -1619,6 +1841,9 @@
       ],
       "Saved palette": [
         "Sparad palett"
+      ],
+      "Saved.": [
+        "Sparat."
       ],
       "Search pages or posts...": [
         "Sök sidor eller inlägg..."
@@ -1950,6 +2175,15 @@
       "Tablet and mobile inherit this value.": [
         "Surfplatta och mobil ärver detta värde."
       ],
+      "Tag": [
+        "Etikett"
+      ],
+      "Tag: %s ×": [
+        "Etikett: %s ×"
+      ],
+      "Tags": [
+        "Etiketter"
+      ],
       "Text": [
         "Text"
       ],
@@ -1986,20 +2220,32 @@
       "Time between automatic slide transitions.": [
         "Tid mellan automatiska bildväxlingar."
       ],
+      "Title": [
+        "Titel"
+      ],
       "Toggle visibility of navigation arrows.": [
         "Växla synligheten för navigeringspilar."
       ],
       "Top": [
         "Överst"
       ],
+      "Total files": [
+        "Totalt antal filer"
+      ],
       "Turn video galleries into engaging product showcases.": [
         "Gör videogallerier till engagerande produktvisningar."
+      ],
+      "Type": [
+        "Typ"
       ],
       "Typography": [
         "Typografi"
       ],
       "Unknown": [
         "Okänd"
+      ],
+      "Untitled": [
+        "Utan titel"
       ],
       "Upload a video, select one from your media library, or insert a URL (including Vimeo).": [
         "Ladda upp en video, välj en från mediebiblioteket eller infoga en URL (inklusive Vimeo)."
@@ -2027,6 +2273,9 @@
       ],
       "Upload, select from media library, or insert from URL.": [
         "Ladda upp, välj från mediebiblioteket eller infoga från URL."
+      ],
+      "Uploaded": [
+        "Uppladdad"
       ],
       "Use a light or dark loupe frame.": [
         "Använd en ljus eller mörk luppram."
@@ -2124,6 +2373,9 @@
       "Video URL": [
         "Video-URL"
       ],
+      "Video preview unavailable.": [
+        "Videon kan inte förhandsvisas."
+      ],
       "View Password": [
         "Visa lösenord"
       ],
@@ -2165,6 +2417,9 @@
       ],
       "X": [
         "X"
+      ],
+      "Yellow": [
+        "Gul"
       ],
       "Zoom In": [
         "Zooma in"
