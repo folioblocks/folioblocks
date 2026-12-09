@@ -1416,6 +1416,8 @@
     "Gray": "Gris",
     "Library totals": "Totaux de la médiathèque",
     "Total files": "Total des fichiers",
-    "Other files": "Autres fichiers"
+    "Other files": "Autres fichiers",
+    "Could not save workspace preferences.": "Impossible d’enregistrer les préférences de l’espace de travail.",
+    "Format": "Format"
   }
 }

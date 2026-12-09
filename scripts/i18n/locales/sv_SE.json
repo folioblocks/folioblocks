@@ -1416,6 +1416,8 @@
     "Gray": "Grå",
     "Library totals": "Bibliotekstotaler",
     "Total files": "Totalt antal filer",
-    "Other files": "Övriga filer"
+    "Other files": "Övriga filer",
+    "Could not save workspace preferences.": "Det gick inte att spara arbetsytans inställningar.",
+    "Format": "Format"
   }
 }

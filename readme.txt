@@ -145,7 +145,10 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 
 == Changelog ==
 
-= 1.6.0 =
+= 1.7.0 =
+* Adds Advanced Media Library for Business & Agency users. 
+
+= 1.6.1 =
 * Fixes a bug in Safari with the Modular Gallery Block
 
 = 1.6.0 =

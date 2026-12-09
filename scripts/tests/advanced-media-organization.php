@@ -2,7 +2,6 @@
 /** Local integration fixtures: only temporary attachments, terms and a user are written. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 require dirname( __DIR__, 5 ) . '/wp-load.php';
-if ( ! defined( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW' ) ) { define( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW', true ); }
 require_once ABSPATH . 'wp-admin/includes/user.php';
 function fbks_org_assert( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } }
 $admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
@@ -35,10 +34,12 @@ try {
 	$user_id = wp_insert_user( array( 'user_login' => $prefix, 'user_pass' => wp_generate_password( 30 ), 'role' => 'author', 'user_email' => $prefix . '@example.invalid' ) );
 	fbks_org_assert( ! is_wp_error( $user_id ), 'Could not create fixture author.' );
 	foreach ( range( 0, 4 ) as $index ) {
-		$id = wp_insert_attachment( array( 'post_title' => $prefix . '-' . $index, 'post_status' => 'inherit', 'post_author' => 4 === $index ? $user_id : $admin, 'post_mime_type' => $index < 2 ? 'image/jpeg' : 'application/pdf' ), false, 0, true );
+		$id = wp_insert_attachment( array( 'post_title' => $prefix . '-' . $index, 'post_status' => 'inherit', 'post_author' => 4 === $index ? $user_id : $admin, 'post_mime_type' => $index < 2 ? ( 0 === $index ? 'image/jpeg' : 'image/png' ) : 'application/pdf' ), false, 0, true );
 		fbks_org_assert( ! is_wp_error( $id ), 'Fixture attachment creation failed.' ); $attachments[] = $id;
 	}
 	list( $a, $b, $c, $d, $e ) = $attachments;
+	$format_counts = array_column( fbks_media_library_totals( $attachments )['formats'], 'count', 'mime' );
+	fbks_org_assert( array( 'application/pdf' => 3, 'image/jpeg' => 1, 'image/png' => 1 ) === $format_counts, 'Exact format totals mismatch.' );
 	$totals = fbks_media_library_totals( $attachments );
 	fbks_org_assert( 5 === $totals['total'] && 2 === $totals['types']['image'] && 3 === $totals['types']['document'], 'File-type totals mismatch.' );
 	fbks_org_assert( 0 === fbks_media_library_totals( array() )['total'], 'Empty totals mismatch.' );
@@ -57,6 +58,19 @@ try {
 	remove_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
 	$items = $call( 'GET', 'items', array( 'category' => $portfolio, 'tag' => $featured, 'file_type' => 'image' ) )->get_data();
 	fbks_org_assert( 2 === $items['total'] && 2 === count( array_unique( array_column( $items['items'], 'id' ) ) ), 'Combined filters or deduplication failed.' );
+	$png = $call( 'GET', 'items', array( 'category' => $portfolio, 'tag' => $featured, 'file_type' => 'image', 'formats' => array( 'image/png' ) ) )->get_data();
+	fbks_org_assert( array( $b ) === array_column( $png['items'], 'id' ) && 1 === $png['total'], 'PNG/category/tag intersection failed.' );
+	$both = $call( 'GET', 'items', array( 'category' => $portfolio, 'formats' => array( 'image/jpeg', 'image/png' ), 'per_page' => 1, 'page' => 2 ) )->get_data();
+	fbks_org_assert( 2 === $both['total'] && 2 === $both['total_pages'] && 1 === count( $both['items'] ), 'OR formats or server pagination failed.' );
+	$mismatch = $call( 'GET', 'items', array( 'category' => $portfolio, 'file_type' => 'audio', 'formats' => array( 'image/png' ) ) )->get_data();
+	fbks_org_assert( 0 === $mismatch['total'], 'Format broadened the selected media group.' );
+	$pdf = $call( 'GET', 'items', array( 'category' => $portfolio, 'file_type' => 'document', 'formats' => array( 'application/pdf' ) ) )->get_data();
+	fbks_org_assert( 3 === $pdf['total'], 'Document format filter failed.' );
+	fbks_org_assert( 400 === $call( 'GET', 'items', array( 'formats' => array( 'image/%' ) ) )->get_status(), 'Wildcard MIME query was accepted.' );
+	add_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
+	$restricted_png = $call( 'GET', 'items', array( 'category' => $portfolio, 'formats' => array( 'image/png' ) ) )->get_data();
+	fbks_org_assert( 0 === $restricted_png['total'], 'Format filter bypassed native visibility restrictions.' );
+	remove_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
 	$unchanged = $assign( array( $a ), 'category', array( $sports ) ); fbks_org_assert( 'unchanged' === $unchanged[0]['status'], 'Repeated add was not idempotent.' );
 	fbks_org_assert( 400 === $call( 'POST', 'assignments', array( 'kind' => 'tag', 'operation' => 'add', 'term_ids' => array( $featured ), 'ids' => array_fill( 0, 101, $a ) ) )->get_status(), 'Oversized batch was accepted.' );
 	$assign( array( $a ), 'category', array( $portfolio ), 'remove' );
@@ -81,7 +95,7 @@ try {
 	fbks_org_assert( $portfolio === (int) get_term( $grandchild, 'fbks_media_category' )->parent && get_post( $a ), 'Deletion did not preserve files or reparent children.' );
 	fbks_org_assert( is_object_in_term( $c, 'fbks_media_category', $grandchild ), 'Deletion lost child relationships.' );
 	wp_set_current_user( 0 ); fbks_org_assert( 403 === $call( 'GET', 'organization' )->get_status(), 'Anonymous organization access allowed.' );
-	echo "Passed: native CRUD, colors, nested/unique counts, AND filtering, idempotent additive and targeted removal, trash/restore, restricted-author totals, per-item permission failures, hidden core routes, safe deletion/reparenting.\n";
+	echo "Passed: native CRUD, colors, nested/unique counts, AND/OR format filtering and pagination, idempotent additive and targeted removal, trash/restore, restricted-author totals, per-item permission failures, hidden core routes, safe deletion/reparenting.\n";
 } finally {
 	wp_set_current_user( $admin );
 	foreach ( $attachments as $id ) { wp_delete_attachment( $id, true ); }

@@ -205,10 +205,11 @@ export function OrganizationSidebar({
 	activeTag,
 	onSelect,
 	onSaved,
+	collapsed,
+	setCollapsed,
 	drag,
 }) {
 	const [editor, setEditor] = useState(null);
-	const [collapsed, setCollapsed] = useState(new Set());
 	const expansion = useRef(null);
 	const stopExpansion = useCallback(() => {
 		if (expansion.current) clearTimeout(expansion.current.timer);

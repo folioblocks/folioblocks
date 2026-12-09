@@ -1,8 +1,15 @@
 <?php
 /** Protected media organization endpoints and native attachment pagination. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+require_once __DIR__ . '/media-library-workspace.php';
 
 add_action( 'rest_api_init', function () {
+	register_rest_route( 'folioblocks/v1', '/media-library/workspace', array(
+		'methods' => WP_REST_Server::CREATABLE,
+		'permission_callback' => 'fbks_media_library_permission_check',
+		'callback' => 'fbks_media_library_save_workspace',
+		'args' => array( 'preferences' => array_merge( fbks_media_library_workspace_schema(), array( 'required' => true ) ) ),
+	) );
 	register_rest_route( 'folioblocks/v1', '/media-library/items', array(
 		'methods' => WP_REST_Server::READABLE,
 		'permission_callback' => 'fbks_media_library_permission_check',
@@ -11,6 +18,7 @@ add_action( 'rest_api_init', function () {
 			'page' => array( 'type' => 'integer', 'default' => 1, 'minimum' => 1 ),
 			'per_page' => array( 'type' => 'integer', 'default' => 40, 'minimum' => 1, 'maximum' => 100 ),
 			'search' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
+			'formats' => array( 'type' => 'array', 'default' => array(), 'maxItems' => 50, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'pattern' => '^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$' ) ),
 			'file_type' => array( 'type' => 'string', 'enum' => array( 'all', 'image', 'video', 'audio', 'document' ), 'default' => 'all' ),
 			'orderby' => array( 'type' => 'string', 'enum' => array( 'date', 'title' ), 'default' => 'date' ),
 			'order' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ), 'default' => 'desc' ),
@@ -76,18 +84,32 @@ function fbks_media_library_preview_items( $request ) {
 	} elseif ( 'all' !== $request['file_type'] ) {
 		$core_request->set_param( 'media_type', $request['file_type'] );
 	}
+	$formats_requested = ! empty( $request['formats'] );
+	$formats = array_values( array_filter( $request['formats'], function ( $mime ) use ( $request ) { return 'all' === $request['file_type'] || fbks_media_library_mime_group( $mime ) === $request['file_type']; } ) );
+	// Core prepares MIME arguments after rest_attachment_query on some versions.
+	// Apply exact formats as an additional SQL intersection, scoped to this request.
+	$format_scope = spl_object_hash( $core_request );
+	$format_where = function ( $where, $query ) use ( $format_scope, $formats ) {
+		if ( $query->get( 'fbks_media_format_scope' ) !== $format_scope ) { return $where; }
+		if ( ! $formats ) { return $where . ' AND 1=0'; }
+		global $wpdb;
+		$placeholders = implode( ',', array_fill( 0, count( $formats ), '%s' ) );
+		return $where . $wpdb->prepare( " AND {$wpdb->posts}.post_mime_type IN ($placeholders)", $formats );
+	};
 	// Internal REST dispatch applies core schema validation, permissions and filters.
-	$scope = function ( $args, $native_request ) use ( $core_request, $visible, $tax_query ) {
+	$scope = function ( $args, $native_request ) use ( $core_request, $visible, $tax_query, $formats_requested, $format_scope ) {
 		if ( $native_request !== $core_request ) { return $args; }
 		$ids = isset( $args['post__in'] ) && $args['post__in'] ? array_intersect( $visible, $args['post__in'] ) : $visible;
 		$args['post__in'] = $ids ? array_values( $ids ) : array( 0 );
 		if ( count( $tax_query ) > 1 ) { $args['tax_query'] = empty( $args['tax_query'] ) ? $tax_query : array( 'relation' => 'AND', $args['tax_query'], $tax_query ); }
+		if ( $formats_requested ) { $args['fbks_media_format_scope'] = $format_scope; $args['suppress_filters'] = false; }
 		$args['orderby'] = array( $core_request['orderby'] => $core_request['order'], 'ID' => $core_request['order'] );
 		return $args;
 	};
 	add_filter( 'rest_attachment_query', $scope, PHP_INT_MAX, 2 );
+	if ( $formats_requested ) { add_filter( 'posts_where', $format_where, PHP_INT_MAX, 2 ); }
 	try { $response = rest_do_request( $core_request ); }
-	finally { remove_filter( 'rest_attachment_query', $scope, PHP_INT_MAX ); }
+	finally { remove_filter( 'rest_attachment_query', $scope, PHP_INT_MAX ); if ( $formats_requested ) { remove_filter( 'posts_where', $format_where, PHP_INT_MAX ); } }
 	if ( $response->is_error() ) { return $response; }
 	$headers = $response->get_headers();
 	$items = $response->get_data();

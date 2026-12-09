@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-08T07:29:56.223Z",
+  "translation-revision-date": "2026-12-09T08:17:26.978Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -576,6 +576,9 @@
       "Could not save this change.": [
         "Impossible d’enregistrer cette modification."
       ],
+      "Could not save workspace preferences.": [
+        "Impossible d’enregistrer les préférences de l’espace de travail."
+      ],
       "Create a brighter or more cinematic presentation.": [
         "Créez une présentation plus lumineuse ou plus cinématographique."
       ],
@@ -1010,6 +1013,9 @@
       ],
       "Font Size": [
         "Taille de police"
+      ],
+      "Format": [
+        "Format"
       ],
       "Full": [
         "Taille réelle"

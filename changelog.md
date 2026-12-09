@@ -4,8 +4,21 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-09
+### Changed
+- Enabled Media > Advanced by default for Business and Agency sites. The development preview constant is no longer required.
+
+### Added
+- Added a Format filter to the Advanced Media Library, with readable file-format labels and permission-scoped counts. Choose one or several formats present in the selected file-type group; format filtering runs across the entire library and combines with categories, tags, search, and server pagination. Format selections survive refresh and browser Back/Forward through the URL.
+
+### Fixed
+- Removed the nonfunctional generic Type filter from search/filter options. Type remains available as a displayed card/table property; the new Format selector performs exact MIME filtering instead of matching extension text against MIME labels.
+
 ## [1.7.0] - 2026-12-08
 ### Added
+- Added automatic page scrolling while dragging media near the top or bottom of the Advanced Media Library viewport, allowing offscreen categories and tags to be reached on long pages. Scrolling stops when leaving the edge, cancelling, or dropping.
+- Added per-user, per-site Advanced Media Library workspace preferences for grid/table layout, thumbnail size and fit, density, visible properties, sorting, page size, and category expansion. Failed saves offer Retry.
+- Added URL-based library filters, search, sorting, and pagination, with refresh and browser Back/Forward support. Shared links restore the query, stale category/tag links and unavailable pages recover automatically, and selections remain temporary.
 - Added playable video previews to the Advanced Media Library. Grid cards show an early video frame with a Play button and remain draggable until playback starts. Play opens native inline controls; pausing or finishing returns to the draggable preview. Table views open a larger video player in a dialog.
 - Added a Library totals card beneath Tags, with a rounded, subtly shaded background, a total file count, and a breakdown of the file types present. Counts respect media permissions, exclude trashed files, and remain independent of active collection filters.
 
@@ -13,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced manual folder HEX entry with the WordPress color palette and custom visual picker. Swatches use the active theme and custom Global Styles colors, with fallback presets when no usable palette is available. Clear restores the default, and existing folder colors remain unchanged when the theme changes.
 - Changed colored category folder icons to a solid fill. Folders without an assigned color retain their default outline.
 - Added dividers between File Types, Categories, and Tags, and removed the explanatory count text and tooltips from the organization sidebar.
+
+### Fixed
+- Kept the current collection page after adding or removing category/tag assignments, including drag-and-drop and retries. Refreshing assignments no longer returns to page one when the current page is still available.
 
 ## [1.7.0] - 2026-12-07
 ### Added

@@ -2,7 +2,6 @@
 /** Deletion regression: temporary attachment records only; no uploaded files. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 require dirname( __DIR__, 5 ) . '/wp-load.php';
-if ( ! defined( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW' ) ) { define( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW', true ); }
 function fbks_delete_assert( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } }
 $admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 fbks_delete_assert( ! empty( $admins ), 'Administrator required.' );

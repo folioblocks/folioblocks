@@ -34,6 +34,6 @@ add_action( 'init', function () {
 
 add_filter( 'map_meta_cap', function ( $caps, $cap ) {
 	if ( ! in_array( $cap, array( 'fbks_manage_media_terms', 'fbks_assign_media_terms' ), true ) ) { return $caps; }
-	if ( ! fbks_media_library_preview_enabled() || ! fbks_can_use_advanced_media_library() ) { return array( 'do_not_allow' ); }
+	if ( ! fbks_can_use_advanced_media_library() ) { return array( 'do_not_allow' ); }
 	return array( 'fbks_manage_media_terms' === $cap ? 'manage_categories' : 'upload_files' );
 }, 10, 2 );

@@ -74,7 +74,6 @@
 	.fbks-media-status {
 		display: flex;
 		align-items: center;
-		min-height: 32px;
 	}
 	.fbks-media-section-heading {
 		display: flex;
@@ -174,12 +173,48 @@
 		justify-content: flex-start;
 		margin-block: 8px;
 	}
+	.fbks-media-view-actions,
+	.fbks-media-search,
+	.fbks-media-collection-status,
+	.dataviews-view-grid__bulk-actions-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+	.fbks-media-view-actions {
+		justify-content: space-between;
+	}
+	.dataviews-view-grid__bulk-actions-header {
+		background: var(--wp-dataviews-color-background, #fff);
+		border-bottom: 1px solid #dcdcde;
+	}
+	.dataviews-view-grid__bulk-actions-header > .dataviews-bulk-actions {
+		border-bottom: 0;
+		max-width: 100%;
+		flex-wrap: wrap;
+	}
+	.fbks-media-collection-status {
+		flex: 1 1 auto;
+		min-width: 0;
+		padding-inline: var(--wpds-dimension-padding-2xl, 24px);
+	}
+	.fbks-media-status {
+		margin-inline-start: auto;
+	}
+	.fbks-media-status:empty,
+	.fbks-media-collection-status:not(:has(button, .fbks-media-status:not(:empty))) {
+		display: none;
+	}
+	.fbks-media-filter-summary button {
+		white-space: normal;
+		height: auto;
+	}
 	.fbks-media-filter-summary {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
-		margin-bottom: 12px;
 	}
 	@media (max-width: 782px) {
 		.fbks-media-workspace {

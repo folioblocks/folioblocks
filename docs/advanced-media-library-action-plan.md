@@ -4,7 +4,7 @@
 
 Build a modern media organization workspace at **Media > Advanced**, inside the traditional WordPress administration shell. Retain the WordPress toolbar and admin sidebar; modernize the content area with a custom organization sidebar and a DataViews-powered collection.
 
-Status: implementation started 4 December 2026. The opt-in DataViews workspace now supports native categories/tags, term management, exact recursive counts, intersecting filters, and explicit assignment/removal. See [compatibility findings, implementation scope, and local setup](advanced-media-library-compatibility.md). The full feature and milestone exit criteria are not complete. Plan prepared 28 October 2026. Confirmed decisions below come from the “Friendly greeting” conversation and the current project request. Proposed defaults are explicitly identified and can be refined during the prototype milestone.
+Status: implementation started 4 December 2026. The DataViews workspace now supports native categories/tags, term management, exact recursive counts, intersecting filters, and explicit assignment/removal. See [compatibility findings, implementation scope, and local setup](advanced-media-library-compatibility.md). The full feature and milestone exit criteria are not complete. Plan prepared 28 October 2026. Confirmed decisions below come from the “Friendly greeting” conversation and the current project request. Proposed defaults are explicitly identified and can be refined during the prototype milestone.
 
 The feature is for Business and Agency plans. Its native attachment organization layer should support future Dynamic Galleries and an optional enhanced media picker without coupling either to this screen.
 
@@ -27,7 +27,7 @@ The feature is for Business and Agency plans. Its native attachment organization
 | Entry point | Add Media > Advanced; preserve Media Library and Add New behavior. |
 | Shell | Keep the traditional WordPress admin sidebar and toolbar visible. No full-screen Site Editor replacement. |
 | Organization sidebar | File Types first, Categories second, Tags third. |
-| File Types | All, Images, Video, Audio, Documents, each with an icon before the label. These are MIME filters, not taxonomy terms or sorting modes. |
+| File Types | All, Images, Video, Audio, Documents, each with an icon before the label. A Format selector narrows each group to one or more exact MIME formats, with readable labels and permission-scoped counts. These are MIME filters, not taxonomy terms or sorting modes. |
 | Categories | User-defined hierarchical virtual folders, nested at arbitrary supported depth; configurable folder colors. |
 | Tags | Separate, flat user-defined taxonomy. |
 | Membership | Attachments may belong to multiple categories and multiple tags. |
@@ -45,7 +45,7 @@ The feature is for Business and Agency plans. Its native attachment organization
 
 ### FolioBlocks 1.7 MVP
 
-- New Advanced screen, both collection presentations, upload entry point, attachment details editing, and responsive organization navigation.
+- New Advanced screen, both collection presentations, upload entry point, links to native attachment editing, and responsive organization navigation. The custom three-column single-media view is deferred.
 - Category/tag creation, rename, removal, category parent editing, category colors, and safe assignment/removal operations.
 - Recursive filtering and exact unique counts, combined MIME/taxonomy/search/date/author filtering, stable sorting, paged server results.
 - Multi-selection, accessible bulk assignment, pointer drag-and-drop, feedback, retry, and compensating undo for assignments.
@@ -54,20 +54,22 @@ The feature is for Business and Agency plans. Its native attachment organization
 
 ### Deferred
 
+- Three-column single-media workspace (organization sidebar, central preview, details sidebar). Revisit its design and scope alongside Maintenance Tools after the editor picker; retain native attachment editing in the meantime.
 - Site-wide replacement of the native Media Library or WordPress media modal. The opt-in FolioBlocks editor picker is planned below and does not replace other WordPress media callers.
 - Dynamic Gallery block rendering, external providers, cloud sync, physical file organization, AI tagging, and external folder-plugin migration.
 - Dragging categories to reparent them; use an explicit parent field first.
 - Saved shared views, global “select all matching” jobs, and background indexing unless profiling makes them necessary.
 - A destructive “move to category” command. A future move must explicitly name source assignments being removed; the MVP drop action always adds.
+- Possible Media Library maintenance tools: read-only file health scans, targeted thumbnail repair, and review of obsolete or potentially orphaned files. See the candidate scope below; these are not committed 1.7 MVP features.
 
-## Next Implementation Priorities — 8 December 2026
+## Next Implementation Priorities — Updated 9 December 2026
 
 1. Profile large-library loading, queries, permission-scoped counts, search, pagination, and assignment refreshes using representative data such as a staging copy of campanella.se. Optimize measured bottlenecks before expanding the UI.
-2. Persist per-user workspace preferences and add URL query state with browser Back/Forward support.
-3. Implement the opt-in FolioBlocks editor picker described below, starting with new and existing Masonry galleries, and introduce the shared Media Library settings section for its toggle. This takes priority over the three-column single-media workspace and must not depend on that view being built first.
-4. Develop the three-column single-media workspace (organization sidebar, central preview, details sidebar), reusing the shared organization/query services established for the library and picker.
-5. Complete upload refresh, assignment Undo, and previews/fallbacks for audio, documents, and other files. Resolve cross-page selection separately.
-6. Complete compatibility, accessibility, permission, packaging, bundle-size, and controlled large-library beta checks before removing the preview gate.
+2. **Implemented 8 December:** per-user/site workspace preferences and URL query state with browser Back/Forward support. Grid/table, thumbnail options, density, fields, sorting, page size and category expansion are remembered; selection remains temporary. See the compatibility notes for validation and limits.
+3. Define and implement the Advanced Media Library settings within the shared Media Library section, then connect the opt-in FolioBlocks editor picker, starting with new and existing Masonry galleries. Settings are an explicit deliverable covering controls, defaults, storage, permissions, and save/reset behavior, not just placement of the picker toggle. This work takes priority over the three-column single-media workspace and must not depend on that view being built first.
+4. Complete upload refresh, assignment Undo, and previews/fallbacks for audio, documents, and other files. Resolve cross-page selection separately.
+5. Complete compatibility, accessibility, permission, packaging, bundle-size, and controlled large-library beta checks before release.
+6. **Later review:** examine Maintenance Tools and the three-column single-media workspace together. Neither is a prerequisite for the settings/editor-picker work or a committed 1.7 release requirement.
 
 ### Confirmed Editor Picker Workflow
 
@@ -87,6 +89,15 @@ The feature is for Business and Agency plans. Its native attachment organization
 - Move the existing Media Metadata controls into the Media Metadata group while preserving their names, saved values, behavior, permissions, and Business/Agency availability. Avoid duplicate controls or a flat mixture of metadata and organization settings.
 - Keep grid/table layout, thumbnail size, sorting, and similar everyday view preferences in the library itself, remembered per user rather than stored as site-wide settings.
 - Build this structure as part of the editor picker milestone so the new toggle has a clear home from the outset.
+
+### Settings Inventory And Implementation — Clarified 9 December 2026
+
+- **Confirmed initial control:** Use Advanced Media Library in FolioBlocks, a site-wide opt-in toggle, initially off. Its value selects the gallery picker; disabling it restores native picker behavior without deleting categories, tags, assignments, or personal workspace preferences.
+- **Existing controls:** inventory the current Media Metadata settings and retain their values and behavior when regrouping them under Media Library. Reuse the Settings page's established save feedback and permission conventions.
+- **Additional settings review:** identify any other site-wide choices needed for the implemented library, documenting each control's purpose, default, storage key, validation, access, and reset behavior before adding it. Do not populate the section with speculative controls.
+- **Open decisions, not approved controls:** whether a separate user-facing library enable/disable switch is useful, and whether uploads should offer assignment to the active category. The management screen is available by default to eligible users. The editor picker is a separate opt-in setting.
+- **Personal preferences:** layout, thumbnail sizing/fit, sorting, page size, visible properties, and category expansion already belong to the per-user workspace. Do not duplicate them as site-wide Settings controls.
+- **Validation:** verify save/reload and reset, unauthorized writes, Business/Agency availability and entitlement changes, native-picker fallback, and retention of existing metadata values. Resetting configuration must not delete organization data.
 
 ## UX Specification And Mockup Preservation
 
@@ -147,7 +158,7 @@ Portfolio                         3 selected [Clear selection]
 Notice: Added 3 files to Sports. [Undo]
 ```
 
-- A title/thumbnail opens attachment details; checkbox selection is a separate action. Keyboard and screen-reader users can select and assign without dragging.
+- A title opens the native attachment edit screen while the custom single-media workspace is deferred; checkbox selection is a separate action. Keyboard and screen-reader users can select and assign without dragging.
 - Dragging an already selected item carries the current selection. Dragging an unselected item carries only that item, with a clear preview; it does not silently include unrelated selections.
 - Start dragging only after a movement threshold; ordinary clicks remain navigation or selection. Escape cancels. Highlight only valid category/tag targets, never File Types or section headings.
 - A drop adds membership to exactly the target term. Assigning Sports does not persist a second Portfolio relationship merely because Portfolio is its parent.
@@ -356,10 +367,10 @@ Tasks:
 - [ ] Register Media > Advanced and load assets only there.
 - [ ] Build the ordered sidebar, tree navigation, colors, tag rows, and counts.
 - [ ] Connect grid/list, fields, server search/filters/sort, pagination, active chips, and URL navigation.
-- [ ] Add per-user preferences, upload refresh, attachment details, and term editing dialogs.
+- [ ] Add per-user preferences, upload refresh, native attachment edit links, and term editing dialogs. Defer the custom single-media workspace to the later Maintenance Tools review.
 - [ ] Implement loading/empty/error/locked states and responsive drawer.
 
-Exit criteria: both views show identical query results; filter combinations and Back/Forward work; details save/reload accurately; WordPress admin navigation and native library remain functional.
+Exit criteria: both views show identical query results; filter combinations and Back/Forward work; native attachment edit links remain usable; WordPress admin navigation and native library remain functional. The deferred custom single-media view does not block this milestone.
 
 ### M3 — Selection And Assignment
 
@@ -374,17 +385,19 @@ Tasks:
 
 Exit criteria: three selected files can be added to a nested category/tag without removing any prior membership; duplicate drops are safe; partial failures are accurate; equivalent actions work without dragging.
 
-### M3a — Opt-in FolioBlocks Editor Picker
+### M3a — Media Library Settings And Opt-in Editor Picker
 
 Tasks:
 
 - [ ] Audit gallery Media Library/add-images callers, starting with Masonry, and record selection, ordering, duplicate, MIME, and insertion contracts.
+- [ ] Inventory existing metadata settings and define the initial Advanced Media Library controls, defaults, option storage, validation, permissions, and save/reset behavior. Resolve additional settings explicitly rather than treating placement of the picker toggle as the entire settings task.
 - [ ] Create the shared Media Library section on the Settings page, grouping Advanced Media Library and existing Media Metadata controls separately while preserving stored metadata settings and access checks.
 - [ ] Add the opt-in picker setting in the Advanced Media Library group, with native-picker behavior when disabled and appropriate entitlement handling. Keep library view preferences per user.
 - [ ] Build a reusable picker surface with category/tag navigation, previews, search, pagination, explicit confirmation, cancellation, and focus return.
 - [ ] Connect initial selection for new galleries and additive insertion for existing galleries without changing existing order or settings.
 - [ ] Verify parent/descendant filtering, selected-ID retention during picker navigation, upload behavior, errors, and permission changes.
 - [ ] Test new and existing gallery workflows, cancellation, disabled-setting fallback, and unaffected native WordPress media callers.
+- [ ] Verify settings save/reload, reset, unauthorized-write rejection, entitlement changes, and preservation of metadata values and organization data.
 
 Exit criteria: with the setting enabled, a new Masonry Gallery can select images from Portfolio > Sports; an existing gallery can append selected images while retaining its current contents, order, and settings. Cancelling leaves the block unchanged. Disabling the setting restores the native picker. Category membership changes never alter curated gallery contents automatically. The Settings page presents both groups clearly, retains existing metadata values and behavior, and saves the site-wide picker toggle independently of per-user view preferences. Complete the agreed gallery caller coverage before release.
 
@@ -407,6 +420,20 @@ Exit criteria: no critical permission/data-loss defects; agreed performance budg
 - [ ] Evaluate saved views, select-all jobs, external sources, and interoperability based on measured demand.
 
 Exit criteria: future features reuse organization semantics without importing the management app or changing existing curated gallery behavior.
+
+## Possible Future Features — Media Library Maintenance
+
+Recorded 8 December 2026 after testing on campanella.se exposed missing upload folders and stale thumbnail metadata. These are candidates for a separate maintenance milestone after the editor picker, not approved implementation or release commitments.
+
+Priority clarification, 9 December 2026: review the deferred three-column single-media view at the same time as these maintenance candidates. Its organization sidebar, central preview, and editable details sidebar remain the intended concept, but implementation scope and sequencing will be decided in that later review. The management workspace continues to link to native attachment editing until then.
+
+- **Read-only media health scan:** distinguish attachment records with missing originals from missing generated thumbnails, including sizes still recorded in attachment metadata but no longer registered by the current theme/plugins. Report affected attachment IDs, paths, and sizes; offer upload-date, category, and tag filters. Missing originals need restoration from backup rather than thumbnail regeneration.
+- **Targeted thumbnail repair:** regenerate selected attachments or affected groups using current registered sizes and refresh attachment metadata. Distinguish missing-size repair from full regeneration and from recreating an obsolete historical size. Show progress, failures, retry controls, and a final report.
+- **Large-library jobs:** use bounded, resumable server-side batches with persisted progress, pause/resume, and cancellation between batches. Jobs should survive closing the browser and avoid overlapping writes to the same attachment. Account for limited disk space and scope work before starting rather than defaulting to whole-library regeneration.
+- **Potentially orphaned-file review:** identify files in uploads with no matching attachment record or size metadata. Keep this distinct from missing-file detection. Uploads can contain directly referenced historical thumbnails, plugin-generated images, WebP/AVIF copies, PDFs, exports, and generated CSS/cache assets. Lack of registration does not establish that a file is unused.
+- **Optional cleanup, later:** review obsolete thumbnail sizes and suspected orphan files separately from repair. Show estimated space savings and usage evidence, state the limits of reference scans, and require explicit selection/confirmation before deleting files. Consider a recoverable quarantine where disk space permits. Never automatically delete originals, unregistered sizes, or plugin-managed files merely because they lack an attachment/metadata reference.
+
+Suggested sequence: read-only health reporting first, targeted thumbnail repair second, and reviewed cleanup only after reference detection and recovery behavior are proven. Decide the UI entry point within the shared Media Library settings/maintenance area, permissions, background-job mechanism, and offloaded-media support before implementation.
 
 ## Acceptance And Testing Matrix
 

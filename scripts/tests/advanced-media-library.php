@@ -2,7 +2,6 @@
 /** Read-only integration check against the local WordPress installation. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 require dirname( __DIR__, 5 ) . '/wp-load.php';
-if ( ! defined( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW' ) ) { define( 'FBKS_ADVANCED_MEDIA_LIBRARY_PREVIEW', true ); }
 
 function fbks_media_check( $condition, $message ) {
 	if ( ! $condition ) { throw new RuntimeException( $message ); }

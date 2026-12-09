@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-08T07:29:55.549Z",
+  "translation-revision-date": "2026-12-09T08:17:26.298Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -576,6 +576,9 @@
       "Could not save this change.": [
         "Kunde inte spara ändringen."
       ],
+      "Could not save workspace preferences.": [
+        "Det gick inte att spara arbetsytans inställningar."
+      ],
       "Create a brighter or more cinematic presentation.": [
         "Skapa en ljusare eller mer filmisk presentation."
       ],
@@ -1010,6 +1013,9 @@
       ],
       "Font Size": [
         "Teckenstorlek"
+      ],
+      "Format": [
+        "Format"
       ],
       "Full": [
         "Full storlek"

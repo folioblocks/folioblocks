@@ -1,6 +1,8 @@
 import {
 	createContext,
 	createRoot,
+	createPortal,
+	useLayoutEffect,
 	useContext,
 	useEffect,
 	useRef,
@@ -18,6 +20,13 @@ import { OrganizationSidebar, AssignmentDialog } from './organization.js';
 import { DeleteMediaDialog } from './delete-media';
 import { useMediaDrag } from './use-media-drag';
 import { VideoPreview } from './video-preview';
+import { useWorkspace } from './use-workspace';
+import {
+	selectedFormats,
+	formatFilters,
+	formatOptions,
+	formatLabel,
+} from './formats.mjs';
 import './style.scss';
 
 const fileTypes = [
@@ -27,7 +36,6 @@ const fileTypes = [
 	['audio', __('Audio', 'folioblocks'), audio],
 	['document', __('Documents', 'folioblocks'), file],
 ];
-const defaultLayouts = { grid: { layout: { mediaFit: 'contain' } }, table: {} };
 const viewConfig = { perPageSizes: [20, 40, 100], mediaFitControl: true };
 const MediaDragContext = createContext(null);
 
@@ -113,15 +121,33 @@ const fields = [
 		id: 'mime_type',
 		type: 'text',
 		label: __('Type', 'folioblocks'),
+		filterBy: false,
 		enableSorting: false,
 	},
 	{ id: 'date', type: 'datetime', label: __('Uploaded', 'folioblocks') },
 ];
 
 function App() {
-	const [fileType, setFileType] = useState('all');
-	const [category, setCategory] = useState(0);
-	const [activeTag, setActiveTag] = useState(0);
+	const {
+		view,
+		setView,
+		rememberView,
+		fileType,
+		setFileType,
+		category,
+		setCategory,
+		activeTag,
+		setActiveTag,
+		collapsed,
+		setCollapsed,
+		navigation,
+		saveError,
+		retrySave,
+		replaceNextUrl,
+		defaultLayouts,
+	} = useWorkspace();
+	const formats = selectedFormats(view);
+	const formatsKey = formats.join(',');
 	const [organization, setOrganization] = useState(null);
 	const [organizationLoading, setOrganizationLoading] = useState(true);
 	const [organizationError, setOrganizationError] = useState('');
@@ -130,17 +156,6 @@ function App() {
 	const [assignment, setAssignment] = useState(null);
 	const [deletion, setDeletion] = useState(null);
 	const [notice, setNotice] = useState(null);
-	const [view, setView] = useState({
-		type: 'grid',
-		search: '',
-		page: 1,
-		perPage: 40,
-		sort: { field: 'date', direction: 'desc' },
-		titleField: 'title',
-		mediaField: 'preview',
-		layout: { mediaFit: 'contain' },
-		fields: ['mime_type', 'date'],
-	});
 	const [result, setResult] = useState({ items: [], total: 0, total_pages: 0 });
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState('');
@@ -179,6 +194,7 @@ function App() {
 						per_page: view.perPage,
 						search: view.search,
 						file_type: fileType,
+						formats,
 						orderby: view.sort.field,
 						order: view.sort.direction,
 						category,
@@ -187,6 +203,15 @@ function App() {
 					signal: controller.signal,
 				});
 				if (!controller.signal.aborted) {
+					if (view.page > Math.max(1, response.total_pages)) {
+						replaceNextUrl();
+						setView((previous) => ({
+							...previous,
+							page: Math.max(1, response.total_pages),
+						}));
+						setSelection([]);
+						return;
+					}
 					setResult(response);
 					const visible = new Set(
 						response.items.map((item) => String(item.id))
@@ -194,6 +219,16 @@ function App() {
 					setSelection((previous) => previous.filter((id) => visible.has(id)));
 				}
 			} catch (failure) {
+				if (
+					!controller.signal.aborted &&
+					failure.code === 'rest_post_invalid_page_number' &&
+					view.page > 1
+				) {
+					replaceNextUrl();
+					setView((previous) => ({ ...previous, page: 1 }));
+					setSelection([]);
+					return;
+				}
 				if (!controller.signal.aborted)
 					setError(
 						failure.message || __('Could not load media.', 'folioblocks')
@@ -208,6 +243,7 @@ function App() {
 		};
 	}, [
 		fileType,
+		formatsKey,
 		category,
 		activeTag,
 		view.page,
@@ -217,8 +253,36 @@ function App() {
 		view.sort.direction,
 		refresh,
 	]);
+	useEffect(() => {
+		setSelection([]);
+	}, [navigation]);
+	useEffect(() => {
+		if (!organization || organizationLoading || organizationError) return;
+		if (
+			category &&
+			!organization.categories.some((term) => term.id === category)
+		) {
+			replaceNextUrl();
+			setCategory(0);
+			setView((previous) => ({ ...previous, page: 1 }));
+			setSelection([]);
+		}
+		if (activeTag && !organization.tags.some((term) => term.id === activeTag)) {
+			replaceNextUrl();
+			setActiveTag(0);
+			setView((previous) => ({ ...previous, page: 1 }));
+			setSelection([]);
+		}
+	}, [
+		organization,
+		organizationLoading,
+		organizationError,
+		category,
+		activeTag,
+	]);
 	const changeView = (next) => {
 		if (
+			selectedFormats(next).join(',') !== formatsKey ||
 			next.page !== view.page ||
 			next.perPage !== view.perPage ||
 			next.search !== view.search ||
@@ -226,16 +290,17 @@ function App() {
 			next.sort.direction !== view.sort.direction
 		)
 			setSelection([]);
-		setView((previous) => ({
+		rememberView({
 			...next,
 			page:
-				next.search !== previous.search ||
-				next.perPage !== previous.perPage ||
-				next.sort.field !== previous.sort.field ||
-				next.sort.direction !== previous.sort.direction
+				selectedFormats(next).join(',') !== formatsKey ||
+				next.search !== view.search ||
+				next.perPage !== view.perPage ||
+				next.sort.field !== view.sort.field ||
+				next.sort.direction !== view.sort.direction
 					? 1
 					: next.page,
-		}));
+		});
 	};
 	const selectTerm = (kind, id) => {
 		if (kind === 'category') setCategory(id);
@@ -283,7 +348,6 @@ function App() {
 		setSelection(failed.map((entry) => String(entry.id)));
 		setRefresh((value) => value + 1);
 		setOrganizationRefresh((value) => value + 1);
-		setView((previous) => ({ ...previous, page: 1 }));
 	};
 	const performDrop = async ({ kind, termId, ids }) => {
 		setNotice({
@@ -347,6 +411,17 @@ function App() {
 		: [];
 	const collectionFields = [
 		...fields,
+		{
+			id: 'format',
+			label: __('Format', 'folioblocks'),
+			type: 'text',
+			getValue: ({ item }) => item.mime_type,
+			render: ({ item }) => formatLabel(item.mime_type),
+			elements: formatOptions(organization?.totals?.formats, fileType, formats),
+			filterBy: { operators: ['isAny'] },
+			enableGlobalSearch: false,
+			enableSorting: false,
+		},
 		...[
 			['fbks_categories', 'categories', __('Categories', 'folioblocks')],
 			['fbks_tags', 'tags', __('Tags', 'folioblocks')],
@@ -362,6 +437,54 @@ function App() {
 					.join(', '),
 		})),
 	];
+	const collectionRef = useRef(null);
+	const [selectionToolbar, setSelectionToolbar] = useState(null);
+	useLayoutEffect(() => {
+		setSelectionToolbar(
+			view.type === 'grid'
+				? (collectionRef.current?.querySelector(
+						'.dataviews-view-grid__bulk-actions-header'
+					) ?? null)
+				: null
+		);
+	}, [view.type, loading, result, organization?.can_assign]);
+	const collectionStatus = (
+		<div className="fbks-media-collection-status">
+			{category || activeTag ? (
+				<div className="fbks-media-filter-summary">
+					{category ? (
+						<Button
+							variant="tertiary"
+							onClick={() => selectTerm('category', 0)}
+						>
+							{sprintf(
+								__('Category: %s ×', 'folioblocks'),
+								organization?.categories.find((term) => term.id === category)
+									?.name || '…'
+							)}
+						</Button>
+					) : null}
+					{activeTag ? (
+						<Button variant="tertiary" onClick={() => selectTerm('tag', 0)}>
+							{sprintf(
+								__('Tag: %s ×', 'folioblocks'),
+								organization?.tags.find((term) => term.id === activeTag)
+									?.name || '…'
+							)}
+						</Button>
+					) : null}
+				</div>
+			) : null}
+			<div role="status" className="fbks-media-status">
+				{loading ? (
+					<>
+						<Spinner />
+						{__('Loading media…', 'folioblocks')}
+					</>
+				) : null}
+			</div>
+		</div>
+	);
 	return (
 		<>
 			<header className="fbks-media-header">
@@ -370,6 +493,15 @@ function App() {
 					{__('Add Media', 'folioblocks')}
 				</Button>
 			</header>
+			{saveError && (
+				<Notice
+					status="warning"
+					isDismissible={false}
+					actions={[{ label: __('Retry', 'folioblocks'), onClick: retrySave }]}
+				>
+					{__('Could not save workspace preferences.', 'folioblocks')}
+				</Notice>
+			)}
 			{notice && (
 				<Notice
 					status={notice.status}
@@ -409,7 +541,20 @@ function App() {
 							onClick={() => {
 								setFileType(value);
 								setSelection([]);
-								setView((previous) => ({ ...previous, page: 1 }));
+								setView((previous) => ({
+									...previous,
+									page: 1,
+									filters: formatFilters(
+										formats.filter(
+											(mime) =>
+												value === 'all' ||
+												organization?.totals?.formats?.some(
+													(entry) =>
+														entry.mime === mime && entry.group === value
+												)
+										)
+									),
+								}));
 							}}
 						>
 							{label}
@@ -424,6 +569,8 @@ function App() {
 						activeTag={activeTag}
 						onSelect={selectTerm}
 						onSaved={termSaved}
+						collapsed={collapsed}
+						setCollapsed={setCollapsed}
 						drag={drag}
 					/>
 					<section
@@ -458,57 +605,10 @@ function App() {
 					</section>
 				</aside>
 				<main
+					ref={collectionRef}
 					aria-label={__('Media collection', 'folioblocks')}
 					aria-busy={loading}
 				>
-					{category || activeTag ? (
-						<div className="fbks-media-filter-summary">
-							{category ? (
-								<Button
-									variant="tertiary"
-									onClick={() => selectTerm('category', 0)}
-								>
-									{sprintf(
-										__('Category: %s ×', 'folioblocks'),
-										organization?.categories.find(
-											(term) => term.id === category
-										)?.name || '…'
-									)}
-								</Button>
-							) : null}
-							{activeTag ? (
-								<Button variant="tertiary" onClick={() => selectTerm('tag', 0)}>
-									{sprintf(
-										__('Tag: %s ×', 'folioblocks'),
-										organization?.tags.find((term) => term.id === activeTag)
-											?.name || '…'
-									)}
-								</Button>
-							) : null}
-						</div>
-					) : null}
-					{error && (
-						<Notice
-							status="error"
-							isDismissible={false}
-							actions={[
-								{
-									label: __('Retry', 'folioblocks'),
-									onClick: () => setRefresh((value) => value + 1),
-								},
-							]}
-						>
-							{error}
-						</Notice>
-					)}
-					<div role="status" className="fbks-media-status">
-						{loading ? (
-							<>
-								<Spinner />
-								{__('Loading media…', 'folioblocks')}
-							</>
-						) : null}
-					</div>
 					<MediaDragContext.Provider value={{ ...drag, viewType: view.type }}>
 						<DataViews
 							data={result.items}
@@ -541,7 +641,35 @@ function App() {
 							}}
 							isLoading={loading}
 							getItemId={(item) => String(item.id)}
-						/>
+						>
+							<div className="dataviews__view-actions fbks-media-view-actions">
+								<div className="dataviews__search fbks-media-search">
+									<DataViews.Search />
+									<DataViews.FiltersToggle />
+								</div>
+								<DataViews.ViewConfig />
+							</div>
+							<DataViews.FiltersToggled className="dataviews-filters__container" />
+							{error && (
+								<Notice
+									status="error"
+									isDismissible={false}
+									actions={[
+										{
+											label: __('Retry', 'folioblocks'),
+											onClick: () => setRefresh((value) => value + 1),
+										},
+									]}
+								>
+									{error}
+								</Notice>
+							)}
+							{selectionToolbar
+								? createPortal(collectionStatus, selectionToolbar)
+								: collectionStatus}
+							<DataViews.Layout />
+							<DataViews.Footer />
+						</DataViews>
 					</MediaDragContext.Provider>
 				</main>
 			</div>

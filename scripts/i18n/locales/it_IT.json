@@ -1416,6 +1416,8 @@
     "Gray": "Grigio",
     "Library totals": "Totali della libreria",
     "Total files": "File totali",
-    "Other files": "Altri file"
+    "Other files": "Altri file",
+    "Could not save workspace preferences.": "Impossibile salvare le preferenze dello spazio di lavoro.",
+    "Format": "Formato"
   }
 }

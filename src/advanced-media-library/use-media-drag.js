@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { draggedMediaIds, MEDIA_DRAG_TYPE } from './drag.mjs';
+import { createDragScroller } from './drag-scroll.mjs';
 
 export function useMediaDrag({ selection, enabled, onDrop }) {
 	const session = useRef(null);
 	const ghost = useRef(null);
 	const pending = useRef(false);
+	const scroller = useRef(null);
 	const [count, setCount] = useState(0);
 	const [target, setTarget] = useState('');
 	const [busy, setBusy] = useState(false);
 	const finish = useCallback(() => {
+		scroller.current?.stop();
 		session.current = null;
 		ghost.current?.remove();
 		ghost.current = null;
@@ -17,17 +20,81 @@ export function useMediaDrag({ selection, enabled, onDrop }) {
 		setTarget('');
 	}, []);
 	useEffect(() => {
+		scroller.current = createDragScroller({
+			viewport: () => {
+				const toolbar = document
+					.getElementById('wpadminbar')
+					?.getBoundingClientRect();
+				return {
+					top: toolbar && toolbar.top <= 0 ? Math.max(0, toolbar.bottom) : 0,
+					bottom: window.innerHeight,
+					width: window.innerWidth,
+				};
+			},
+			scroll: (distance) => {
+				const before = window.scrollY;
+				window.scrollBy({ top: distance, behavior: 'instant' });
+				return window.scrollY !== before;
+			},
+			requestFrame: (callback) => window.requestAnimationFrame(callback),
+			cancelFrame: (frame) => window.cancelAnimationFrame(frame),
+		});
+		const move = (event) => {
+			if (
+				!session.current ||
+				pending.current ||
+				!Array.from(event.dataTransfer?.types || []).includes(MEDIA_DRAG_TYPE)
+			) {
+				scroller.current.stop();
+				return;
+			}
+			const workspace = document
+				.getElementById('fbks-advanced-media')
+				?.getBoundingClientRect();
+			if (
+				!workspace ||
+				event.clientX < workspace.left ||
+				event.clientX > workspace.right
+			) {
+				scroller.current.stop();
+				return;
+			}
+			scroller.current.update({ x: event.clientX, y: event.clientY });
+		};
+		const leave = (event) => {
+			if (
+				!event.relatedTarget &&
+				(event.target === document.documentElement ||
+					event.clientX <= 0 ||
+					event.clientY <= 0 ||
+					event.clientX >= window.innerWidth ||
+					event.clientY >= window.innerHeight)
+			)
+				scroller.current.stop();
+		};
+		const visibility = () => {
+			if (document.hidden) finish();
+		};
 		const cancel = (event) => {
 			if (event.key === 'Escape') finish();
 		};
 		document.addEventListener('keydown', cancel);
+		document.addEventListener('dragover', move);
+		document.addEventListener('dragleave', leave);
+		document.addEventListener('visibilitychange', visibility);
+		window.addEventListener('blur', finish);
 		document.addEventListener('dragend', finish);
 		document.addEventListener('drop', finish);
 		return () => {
 			document.removeEventListener('keydown', cancel);
+			document.removeEventListener('dragover', move);
+			document.removeEventListener('dragleave', leave);
+			document.removeEventListener('visibilitychange', visibility);
+			window.removeEventListener('blur', finish);
 			document.removeEventListener('dragend', finish);
 			document.removeEventListener('drop', finish);
 			ghost.current?.remove();
+			scroller.current.stop();
 		};
 	}, [finish]);
 	useEffect(() => {

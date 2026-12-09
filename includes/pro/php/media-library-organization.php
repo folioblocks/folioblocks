@@ -63,21 +63,31 @@ function fbks_media_library_document_mimes() {
 		);
 }
 
+/** One classification shared by totals and format intersections. */
+function fbks_media_library_mime_group( $mime ) {
+	$type = explode( '/', $mime )[0];
+	return in_array( $type, array( 'image', 'video', 'audio' ), true ) ? $type : ( in_array( $mime, fbks_media_library_document_mimes(), true ) ? 'document' : 'other' );
+}
+
 /** Count only the same visible, non-trashed attachments as the library. */
 function fbks_media_library_totals( $ids ) {
 	global $wpdb;
 	$counts = array_fill_keys( array( 'image', 'video', 'audio', 'document', 'other' ), 0 );
-	$documents = fbks_media_library_document_mimes();
+	$formats = array();
 	foreach ( array_chunk( $ids, 500 ) as $chunk ) {
 		$placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_mime_type AS mime, COUNT(*) AS quantity FROM {$wpdb->posts} WHERE ID IN ($placeholders) GROUP BY post_mime_type", $chunk ) );
 		foreach ( $rows as $row ) {
-			$type = explode( '/', $row->mime )[0];
-			$key = in_array( $type, array( 'image', 'video', 'audio' ), true ) ? $type : ( in_array( $row->mime, $documents, true ) ? 'document' : 'other' );
+			$key = fbks_media_library_mime_group( $row->mime );
+			if ( '' !== $row->mime ) {
+				if ( ! isset( $formats[ $row->mime ] ) ) { $formats[ $row->mime ] = array( 'mime' => $row->mime, 'group' => $key, 'count' => 0 ); }
+				$formats[ $row->mime ]['count'] += (int) $row->quantity;
+			}
 			$counts[ $key ] += (int) $row->quantity;
 		}
 	}
-	return array( 'total' => array_sum( $counts ), 'types' => $counts );
+	ksort( $formats );
+	return array( 'total' => array_sum( $counts ), 'types' => $counts, 'formats' => array_values( $formats ) );
 }
 
 function fbks_media_library_organization() {
