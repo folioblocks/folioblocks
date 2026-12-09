@@ -1,6 +1,14 @@
 import { normalizeFormats, formatFilters } from './formats.mjs';
 /** Versioned, allowlisted workspace state. URLs contain queries, never selections. */
-const fields = ['mime_type', 'date', 'fbks_categories', 'fbks_tags', 'format'];
+export const mediaPageSizes = [10, 20, 50, 100];
+export const defaultMediaPageSize = 50;
+const normalizePageSize = (value, fallback = defaultMediaPageSize) =>
+	value === 40
+		? defaultMediaPageSize
+		: mediaPageSizes.includes(value)
+			? value
+			: fallback;
+const fields = ['format', 'date', 'fbks_categories', 'fbks_tags'];
 const integer = (value, fallback, min, max) => {
 	const number = Number(value);
 	return Number.isSafeInteger(number) && number >= min && number <= max
@@ -28,7 +36,7 @@ export function normalizePreferences(value) {
 	return {
 		version: 1,
 		type: source.type === 'table' ? 'table' : 'grid',
-		perPage: [20, 40, 100].includes(source.perPage) ? source.perPage : 40,
+		perPage: normalizePageSize(source.perPage),
 		sort: {
 			field: source.sort?.field === 'title' ? 'title' : 'date',
 			direction: source.sort?.direction === 'asc' ? 'asc' : 'desc',
@@ -38,8 +46,14 @@ export function normalizePreferences(value) {
 			table: normalizeLayout(source.layouts?.table),
 		},
 		fields: Array.isArray(source.fields)
-			? [...new Set(source.fields.filter((field) => fields.includes(field)))]
-			: ['mime_type', 'date'],
+			? [
+					...new Set(
+						source.fields
+							.map((field) => (field === 'mime_type' ? 'format' : field))
+							.filter((field) => fields.includes(field))
+					),
+				]
+			: ['format', 'date'],
 		collapsed: Array.isArray(source.collapsed)
 			? [
 					...new Set(
@@ -69,9 +83,10 @@ export function readQuery(href, preferences) {
 		page: integer(params.get('fbks_page'), 1, 1, 1000000),
 		search: (params.get('fbks_search') || '').slice(0, 1000),
 		formats: normalizeFormats((params.get('fbks_formats') || '').split(',')),
-		perPage: ['20', '40', '100'].includes(params.get('fbks_per_page'))
-			? Number(params.get('fbks_per_page'))
-			: preferences.perPage,
+		perPage: normalizePageSize(
+			Number(params.get('fbks_per_page')),
+			preferences.perPage
+		),
 		sort: {
 			field: ['date', 'title'].includes(params.get('fbks_orderby'))
 				? params.get('fbks_orderby')

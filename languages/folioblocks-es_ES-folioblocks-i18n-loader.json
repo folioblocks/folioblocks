@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-09T08:17:26.762Z",
+  "translation-revision-date": "2026-12-09T13:56:59.178Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -2240,9 +2240,6 @@
       ],
       "Turn video galleries into engaging product showcases.": [
         "Convierte las galerías de vídeo en escaparates de productos atractivos."
-      ],
-      "Type": [
-        "Tipo"
       ],
       "Typography": [
         "Tipografía"

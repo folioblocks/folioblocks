@@ -1,3 +1,4 @@
+import { openBlockMedia } from '../fbks-helpers/mediaPicker';
 /**
  * PB Image Row Block
  * Edit JS
@@ -49,15 +50,7 @@ export default function Edit({ clientId }) {
 			return;
 		}
 
-		const mediaFrame = wp.media({
-			title: __("Select Image", "folioblocks"),
-			multiple: false,
-			library: { type: "image" },
-			button: { text: __("Add Image", "folioblocks") },
-		});
-
-		mediaFrame.on("select", async () => {
-			const image = mediaFrame.state().get("selection").first().toJSON();
+		openBlockMedia("image", __("Select Image", "folioblocks"), __("Add Image", "folioblocks"), async (image) => {
 
 			// Fetch the full media object to get the title
 			try {
@@ -86,8 +79,6 @@ export default function Edit({ clientId }) {
 				console.error("Failed to fetch image title:", error);
 			}
 		});
-
-		mediaFrame.open();
 	};
 
 	useEffect(() => {

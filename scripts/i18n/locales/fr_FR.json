@@ -1391,7 +1391,6 @@
     "This category or tag no longer exists.": "Cette catégorie ou cette étiquette n’existe plus.",
     "This file is unavailable or cannot be edited.": "Ce fichier est indisponible ou ne peut pas être modifié.",
     "Title": "Titre",
-    "Type": "Type",
     "Untitled": "Sans titre",
     "Uploaded": "Téléversé",
     "You cannot access the Advanced Media Library.": "Vous ne pouvez pas accéder à la médiathèque avancée.",
@@ -1418,6 +1417,11 @@
     "Total files": "Total des fichiers",
     "Other files": "Autres fichiers",
     "Could not save workspace preferences.": "Impossible d’enregistrer les préférences de l’espace de travail.",
-    "Format": "Format"
+    "Format": "Format",
+    "Enable Advanced Media Library": "Activer la médiathèque avancée",
+    "Use Advanced Media Library in FolioBlock's blocks": "Utiliser la médiathèque avancée dans les blocs FolioBlocks",
+    "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Remplace la fenêtre de la médiathèque WordPress par celle de la médiathèque avancée",
+    "Manage how you browse and select media with FolioBlocks.": "Gérez la navigation et la sélection des médias avec FolioBlocks.",
+    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Affichez la médiathèque avancée dans le menu Médias de WordPress pour parcourir les fichiers par catégorie et par étiquette."
   }
 }

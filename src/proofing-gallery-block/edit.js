@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 import { getProofingFlags, captureProofingPalette, getProofingFlagOutline, getProofingPaletteOptions, getProofingPaletteId } from '../fbks-helpers/proofingFlags';
@@ -9,7 +10,6 @@ import ProofingRatingFilter from '../fbks-helpers/ProofingRatingFilter';
 import { __, sprintf } from '@wordpress/i18n';
 import {
 	InspectorControls,
-	MediaPlaceholder,
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
@@ -1212,7 +1212,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								>
 									{ __( 'Back', 'folioblocks' ) }
 								</Button>
-								<MediaPlaceholder
+								<FolioMediaPlaceholder
 									icon={ <IconProofingGallery /> }
 									labels={ {
 										title: __(

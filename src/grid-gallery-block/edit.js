@@ -1,3 +1,4 @@
+import { openGalleryImages, FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 /**
@@ -9,7 +10,6 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
-	MediaPlaceholder,
 	BlockControls,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
@@ -580,11 +580,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const currentBlocks = wp.data
 			.select( 'core/block-editor' )
 			.getBlocks( clientId );
-		const existingImageIds = currentBlocks.map(
-			( block ) => block.attributes.id
+		const existingImageIds = new Set(
+			currentBlocks.map( ( block ) => Number( block.attributes.id ) )
 		);
 		const newMedia = media.filter(
-			( image ) => ! existingImageIds.includes( image.id )
+			( image ) => ! existingImageIds.has( Number( image.id ) )
 		);
 
 		if ( newMedia.length === 0 ) {
@@ -597,11 +597,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const titleMap = {};
 		const mediaMap = {};
 		try {
-			const responses = await wp.apiFetch( {
-				path: `/wp/v2/media?include=${ imageIds.join(
-					','
-				) }&per_page=100`,
-			} );
+			const responses = [];
+			for ( let offset = 0; offset < imageIds.length; offset += 100 ) {
+				const batch = imageIds.slice( offset, offset + 100 );
+				responses.push(
+					...( await wp.apiFetch( {
+						path: `/wp/v2/media?include=${ batch.join( ',' ) }&per_page=100`,
+					} ) )
+				);
+			}
 
 			responses.forEach( ( item ) => {
 				mediaMap[ item.id ] = item;
@@ -635,7 +639,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		} );
 
 		// Replace inner blocks
-		replaceInnerBlocks( clientId, [ ...currentBlocks, ...newBlocks ] );
+		const latestBlocks = wp.data
+			.select( 'core/block-editor' )
+			.getBlocks( clientId );
+		const latestIds = new Set(
+			latestBlocks.map( ( block ) => Number( block.attributes.id ) )
+		);
+		replaceInnerBlocks( clientId, [
+			...latestBlocks,
+			...newBlocks.filter(
+				( block ) => ! latestIds.has( Number( block.attributes.id ) )
+			),
+		] );
 
 		// Trigger layout recalculation
 		setTimeout( () => {
@@ -658,24 +673,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<ToolbarButton
 						icon={ plus }
 						label={ __( 'Add Images', 'folioblocks' ) }
-						onClick={ () => {
-							wp.media( {
-								title: __( 'Select Images', 'folioblocks' ),
-								multiple: true,
-								library: { type: 'image' },
-								button: {
-									text: __( 'Add to Gallery', 'folioblocks' ),
-								},
-							} )
-								.on( 'select', () => {
-									const selection = wp.media.frame
-										.state()
-										.get( 'selection' )
-										.toJSON();
-									onSelectImages( selection );
-								} )
-								.open();
-						} }
+						onClick={ () => openGalleryImages(
+							onSelectImages,
+							innerBlocks.map( ( block ) => block.attributes.id ),
+							__( 'Select Images', 'folioblocks' ),
+							__( 'Add to Gallery', 'folioblocks' )
+						) }
 					>
 						{ __( 'Add Images', 'folioblocks' ) }
 					</ToolbarButton>
@@ -914,7 +917,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</div>
 				) }
 				{ ! isLoading && innerBlocks.length === 0 ? (
-					<MediaPlaceholder
+					<FolioMediaPlaceholder
 						icon={ <IconGridGallery /> }
 						labels={ {
 							title: __( 'Grid Gallery', 'folioblocks' ),

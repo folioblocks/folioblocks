@@ -1,3 +1,4 @@
+import { openGalleryImages, FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 import { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
@@ -11,7 +12,6 @@ import {
 	useInnerBlocksProps,
 	InspectorControls,
 	BlockControls,
-	MediaPlaceholder,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
 import {
@@ -653,24 +653,12 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					<ToolbarButton
 						icon={ plus }
 						label={ __( 'Add Images', 'folioblocks' ) }
-						onClick={ () => {
-							wp.media( {
-								title: __( 'Select Images', 'folioblocks' ),
-								multiple: true,
-								library: { type: 'image' },
-								button: {
-									text: __( 'Add to Gallery', 'folioblocks' ),
-								},
-							} )
-								.on( 'select', () => {
-									const selection = wp.media.frame
-										.state()
-										.get( 'selection' )
-										.toJSON();
-									onSelectImages( selection );
-								} )
-								.open();
-						} }
+						onClick={ () => openGalleryImages(
+							onSelectImages,
+							innerBlocks.map( ( block ) => block.attributes.id ),
+							__( 'Select Images', 'folioblocks' ),
+							__( 'Add to Gallery', 'folioblocks' )
+						) }
 					>
 						{ __( 'Add Images', 'folioblocks' ) }
 					</ToolbarButton>
@@ -899,7 +887,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					</div>
 				) }
 				{ ! isLoading && innerBlocks.length === 0 ? (
-					<MediaPlaceholder
+					<FolioMediaPlaceholder
 						icon={ <IconCarouselGallery /> }
 						labels={ {
 							title: __( 'Carousel Gallery', 'folioblocks' ),

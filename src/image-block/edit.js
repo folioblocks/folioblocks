@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder, FolioMediaUpload } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
 import blockMetadata from "./block.json";
 import { getProofingFlags } from '../fbks-helpers/proofingFlags';
@@ -10,9 +11,7 @@ import ProofingStarControl from '../fbks-helpers/ProofingStarControl';
 import {
 	useBlockProps,
 	InspectorControls,
-	MediaPlaceholder,
 	BlockControls,
-	MediaUpload,
 } from '@wordpress/block-editor';
 import { useSelect } from '@wordpress/data';
 import {
@@ -193,7 +192,7 @@ const ImagePreviewControl = ( { id, selectedSrc, title, onSelectImage } ) => {
 			<div className="pb-imgage-block-thumbnail-preview">
 				<img src={ selectedSrc } alt={ title || '' } />
 			</div>
-			<MediaUpload
+			<FolioMediaUpload
 				onSelect={ onSelectImage }
 				allowedTypes={ [ 'image' ] }
 				value={ id }
@@ -1090,7 +1089,7 @@ export default function Edit( {
                 { configuredImageClickAction === 'video_lightbox' && applyFilters( 'folioBlocks.imageBlock.videoToolbar', null, { attributes, setAttributes } ) }
 				{ src && (
 					<ToolbarGroup>
-						<MediaUpload
+						<FolioMediaUpload
 							onSelect={ onSelectImage }
 							allowedTypes={ [ 'image' ] }
 							value={ id }
@@ -1530,7 +1529,7 @@ export default function Edit( {
 							style={ figureStyle }
 						>
 							{ ! src ? (
-								<MediaPlaceholder
+								<FolioMediaPlaceholder
 									icon={ <IconImageBlock /> }
 									labels={ {
 										title: __(
@@ -1673,7 +1672,7 @@ export default function Edit( {
 						style={ figureStyle }
 					>
 						{ ! src ? (
-							<MediaPlaceholder
+							<FolioMediaPlaceholder
 								icon={ <IconImageBlock /> }
 								labels={ {
 									title: __( 'Select Image', 'folioblocks' ),

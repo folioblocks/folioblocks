@@ -9,6 +9,7 @@ $license = new class {
 	function can_use_premium_code__premium_only() { return $this->premium; }
 	function is_plan( $plan ) { return $this->plan === $plan; }
 };
+function get_option( $key, $default ) { global $enabled; return $enabled ?? $default; }
 function fbks_fs() { global $license; return $license; }
 function current_user_can( $cap ) { global $upload; return $upload && 'upload_files' === $cap; }
 require dirname( __DIR__, 2 ) . '/includes/pro/php/media-library-access.php';
@@ -24,4 +25,12 @@ foreach ( array( 'free', 'starter', 'personal', 'business', 'agency' ) as $plan 
 		}
 	}
 }
-echo "Passed: premium/plan/upload capability matrix.\n";
+$enabled = '0';
+if ( ! fbks_can_use_advanced_media_library() || true === fbks_media_library_permission_check() ) {
+	throw new RuntimeException( 'The master switch should block library use without changing eligibility.' );
+}
+$enabled = '1';
+if ( true !== fbks_media_library_permission_check() ) {
+	throw new RuntimeException( 'Re-enabling the library should restore access.' );
+}
+echo "Passed: premium/plan/upload capability and master switch matrix.\n";

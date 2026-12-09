@@ -1,7 +1,8 @@
+import { FolioMediaUpload } from './mediaPicker';
 import { __ } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
 import { createInterpolateElement } from '@wordpress/element';
-import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
+import { MediaUploadCheck } from '@wordpress/block-editor';
 import {
 	Button,
 	TextControl,
@@ -70,7 +71,7 @@ export const VideoLightboxSourceControl = ( {
 						{ openMedia ? (
 							renderHelp( openMedia )
 						) : (
-							<MediaUpload
+							<FolioMediaUpload
 								allowedTypes={ [ 'video' ] }
 								onSelect={ ( media ) =>
 									setAttributes( {
@@ -195,7 +196,7 @@ export const registerVideoLightboxControls = ( {
 
 export const VideoLightboxToolbar = ( props ) => (
 	<ToolbarGroup>
-		<MediaUpload
+		<FolioMediaUpload
 			allowedTypes={ [ 'video' ] }
 			onSelect={ ( media ) =>
 				props.setAttributes( { videoLightboxUrl: media.url || '' } )

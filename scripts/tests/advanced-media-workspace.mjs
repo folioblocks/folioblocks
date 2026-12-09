@@ -29,7 +29,7 @@ test('preferences reject stale versions, unknown fields, hidden required fields 
 		collapsed: [1, 1, '2', -4, 3],
 		selection: [9],
 	});
-	assert.equal(prefs.perPage, 40);
+	assert.equal(prefs.perPage, 50);
 	assert.deepEqual(prefs.fields, ['date']);
 	assert.deepEqual(prefs.collapsed, [1, 3]);
 	assert.equal(prefs.layouts.grid.previewSize, 430);
@@ -103,7 +103,25 @@ test('invalid query input falls back safely instead of forwarding arbitrary REST
 	assert.equal(query.page, 1);
 	assert.equal(query.category, 0);
 	assert.equal(query.activeTag, 0);
-	assert.equal(query.perPage, 40);
+	assert.equal(query.perPage, 50);
 	assert.equal(query.fileType, 'all');
 	assert.equal(query.sort.field, 'date');
+});
+
+test('legacy 40-item preferences and links migrate to 50', () => {
+	const saved = normalizePreferences({ version: 1, perPage: 40 });
+	assert.equal(saved.perPage, 50);
+	assert.equal(
+		readQuery('https://example.test/?fbks_per_page=40', {
+			...saved,
+			perPage: 20,
+		}).perPage,
+		50
+	);
+	for (const size of [10, 20, 50, 100]) {
+		assert.equal(
+			readQuery(`https://example.test/?fbks_per_page=${size}`, saved).perPage,
+			size
+		);
+	}
 });

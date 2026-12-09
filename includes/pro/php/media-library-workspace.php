@@ -14,7 +14,7 @@ function fbks_media_library_workspace_schema() {
 	return array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'version', 'type', 'perPage', 'sort', 'layouts', 'fields', 'collapsed' ), 'properties' => array(
 		'version' => array( 'type' => 'integer', 'enum' => array( 1 ) ),
 		'type' => array( 'type' => 'string', 'enum' => array( 'grid', 'table' ) ),
-		'perPage' => array( 'type' => 'integer', 'enum' => array( 20, 40, 100 ) ),
+		'perPage' => array( 'type' => 'integer', 'enum' => array( 10, 20, 50, 100 ) ),
 		'sort' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'field', 'direction' ), 'properties' => array(
 			'field' => array( 'type' => 'string', 'enum' => array( 'date', 'title' ) ), 'direction' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ) ),
 		) ),
@@ -26,6 +26,7 @@ function fbks_media_library_workspace_schema() {
 
 function fbks_media_library_workspace_preferences() {
 	$value = get_user_meta( get_current_user_id(), fbks_media_library_workspace_key(), true );
+	if ( is_array( $value ) && 40 === ( $value['perPage'] ?? null ) ) { $value['perPage'] = 50; }
 	return true === rest_validate_value_from_schema( $value, fbks_media_library_workspace_schema() ) ? $value : null;
 }
 

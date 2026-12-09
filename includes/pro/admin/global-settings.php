@@ -244,6 +244,14 @@ if (! function_exists('fbks_ajax_save_global_settings_section')) {
 				));
 				break;
 
+			case 'advanced_media_library':
+				if (!fbks_can_use_advanced_media_library()) {
+					wp_send_json_error(array('message' => __('You cannot access the Advanced Media Library.', 'folioblocks')), 403);
+				}
+				update_option('fbks_enable_advanced_media_library', '1' === ($_POST['fbks_enable_advanced_media_library'] ?? '0') ? '1' : '0');
+				update_option('fbks_use_advanced_editor_picker', '1' === ($_POST['fbks_use_advanced_editor_picker'] ?? '0') ? '1' : '0');
+				break;
+
 			case 'media_metadata':
                 if (!fbks_can_use_media_metadata()) { wp_send_json_error(array('message' => __('Media Metadata requires a Business or Agency plan.', 'folioblocks')), 403); }
 				if (! function_exists('fbks_sanitize_media_metadata_settings') || ! defined('FBKS_MEDIA_METADATA_SETTINGS_OPTION')) {
@@ -920,6 +928,10 @@ if (! function_exists('fbks_render_global_settings_page')) {
 				$media_metadata_settings = fbks_sanitize_media_metadata_settings(wp_unslash($_POST['fbks_media_metadata']));
 				update_option(FBKS_MEDIA_METADATA_SETTINGS_OPTION, $media_metadata_settings);
 			}
+			if (fbks_can_use_advanced_media_library() && isset($_POST['fbks_enable_advanced_media_library'])) {
+				update_option('fbks_enable_advanced_media_library', '1' === $_POST['fbks_enable_advanced_media_library'] ? '1' : '0');
+				update_option('fbks_use_advanced_editor_picker', '1' === ($_POST['fbks_use_advanced_editor_picker'] ?? '0') ? '1' : '0');
+			}
 			$notice = __('Global settings saved.', 'folioblocks');
 		}
 
@@ -982,50 +994,36 @@ if (! function_exists('fbks_render_global_settings_page')) {
 
 <h2 class="fbks-global-settings-section-title"><?php esc_html_e('General Settings', 'folioblocks'); ?></h2>
                         <p class="fbks-global-settings-section-description"><?php esc_html_e('Manage site-wide preferences for media, sharing, proofing, and watermarks. Open a card to adjust its settings; changes are saved automatically.', 'folioblocks'); ?></p>
-						<details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="page_media_defaults">
-							<summary class="fbks-global-settings-panel__summary">
-								<span class="fbks-global-settings-panel__heading">
-									<span class="fbks-block-default-title-group">
-										<span class="fbks-global-settings-panel__title"><?php esc_html_e('Page/Post Defaults', 'folioblocks'); ?></span>
-										<span class="fbks-block-default-customized" data-block-default-customized <?php if (! in_array(true, $page_media_defaults, true)) { echo 'hidden'; } ?>><?php esc_html_e('Customized', 'folioblocks'); ?></span>
+						<?php if (fbks_can_use_advanced_media_library()) : ?>
+							<details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="advanced_media_library">
+								<summary class="fbks-global-settings-panel__summary">
+									<span class="fbks-global-settings-panel__heading">
+										<span class="fbks-global-settings-panel__title"><?php esc_html_e('Advanced Media Library', 'folioblocks'); ?></span>
+										<span class="fbks-global-settings-panel__description"><?php esc_html_e('Manage how you browse and select media with FolioBlocks.', 'folioblocks'); ?></span>
 									</span>
-									<span class="fbks-global-settings-panel__description"><?php esc_html_e('Set the starting Page/Post Settings for newly added compatible FolioBlocks content.', 'folioblocks'); ?></span>
-								</span>
-								<span class="fbks-global-settings-panel__status" data-autosave-status aria-live="polite"></span>
-							</summary>
-							<div class="fbks-global-settings-panel__content">
-								<p>
-									<?php esc_html_e('These defaults can be overridden on each page or post and do not change existing FolioBlocks content.', 'folioblocks'); ?>
-								</p>
+									<span class="fbks-global-settings-panel__status" data-autosave-status aria-live="polite"></span>
+								</summary>
+								<div class="fbks-global-settings-panel__content">
+									<label class="fbks-settings-toggle">
+										<input type="hidden" name="fbks_enable_advanced_media_library" value="0" />
+										<input type="checkbox" name="fbks_enable_advanced_media_library" value="1" aria-labelledby="fbks-advanced-media-enable-label" aria-describedby="fbks-advanced-media-enable-help" <?php checked(fbks_media_library_enabled()); ?> />
+										<span class="fbks-settings-toggle-copy">
+											<span id="fbks-advanced-media-enable-label"><?php esc_html_e('Enable Advanced Media Library', 'folioblocks'); ?></span>
+											<span id="fbks-advanced-media-enable-help" class="fbks-settings-field-help"><?php esc_html_e('Show the Advanced library in the WordPress Media menu to browse files by category and tag.', 'folioblocks'); ?></span>
+										</span>
+									</label>
 
-							<label class="fbks-settings-toggle">
-								<input type="hidden" name="fbks_page_media_defaults[lazyLoad]" value="0" />
-								<input type="checkbox" name="fbks_page_media_defaults[lazyLoad]" value="1" <?php checked($page_media_defaults['lazyLoad']); ?> />
-								<span class="fbks-settings-toggle-copy">
-									<span><?php esc_html_e('Enable Lazy Load of Images', 'folioblocks'); ?></span>
-									<span class="fbks-settings-field-help"><?php esc_html_e('Lazy load compatible FolioBlocks images and thumbnails by default.', 'folioblocks'); ?></span>
-								</span>
-							</label>
-
-							<label class="fbks-settings-toggle">
-								<input type="hidden" name="fbks_page_media_defaults[disableRightClick]" value="0" />
-								<input type="checkbox" name="fbks_page_media_defaults[disableRightClick]" value="1" <?php checked($page_media_defaults['disableRightClick']); ?> />
-								<span class="fbks-settings-toggle-copy">
-									<span><?php esc_html_e('Disable Right-Click on Page/Post', 'folioblocks'); ?></span>
-									<span class="fbks-settings-field-help"><?php esc_html_e('Prevent right-clicking on compatible FolioBlocks media by default.', 'folioblocks'); ?></span>
-								</span>
-							</label>
-
-							<label class="fbks-settings-toggle">
-								<input type="hidden" name="fbks_page_media_defaults[disableDragToSave]" value="0" />
-								<input type="checkbox" name="fbks_page_media_defaults[disableDragToSave]" value="1" <?php checked($page_media_defaults['disableDragToSave']); ?> />
-								<span class="fbks-settings-toggle-copy">
-									<span><?php esc_html_e('Disable Drag To Save', 'folioblocks'); ?></span>
-									<span class="fbks-settings-field-help"><?php esc_html_e('Prevent dragging compatible FolioBlocks images by default.', 'folioblocks'); ?></span>
-								</span>
-							</label>
-							</div>
-						</details>
+									<label class="fbks-settings-toggle">
+										<input type="hidden" name="fbks_use_advanced_editor_picker" value="0" />
+										<input type="checkbox" name="fbks_use_advanced_editor_picker" value="1" aria-labelledby="fbks-advanced-editor-picker-label" aria-describedby="fbks-advanced-editor-picker-help" <?php checked((bool) get_option('fbks_use_advanced_editor_picker', false)); ?> />
+										<span class="fbks-settings-toggle-copy">
+											<span id="fbks-advanced-editor-picker-label"><?php esc_html_e("Use Advanced Media Library in FolioBlock's blocks", 'folioblocks'); ?></span>
+											<span id="fbks-advanced-editor-picker-help" class="fbks-settings-field-help"><?php esc_html_e('Replaced the default WordPress Media Library modal with the Advanced Media Library Modal', 'folioblocks'); ?></span>
+										</span>
+									</label>
+								</div>
+							</details>
+						<?php endif; ?>
 
 						<?php if (fbks_can_use_media_metadata()) : ?>
                         <details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="media_metadata" data-media-metadata-settings>
@@ -1234,28 +1232,49 @@ if (! function_exists('fbks_render_global_settings_page')) {
 						</details>
 
 						<?php endif; ?>
-                        <details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="social_sharing">
+
+						<details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="page_media_defaults">
 							<summary class="fbks-global-settings-panel__summary">
 								<span class="fbks-global-settings-panel__heading">
-									<span class="fbks-global-settings-panel__title"><?php esc_html_e('Social Sharing', 'folioblocks'); ?></span>
-									<span class="fbks-global-settings-panel__description"><?php esc_html_e('Choose the social networks available in lightbox and overlay sharing controls.', 'folioblocks'); ?></span>
+									<span class="fbks-block-default-title-group">
+										<span class="fbks-global-settings-panel__title"><?php esc_html_e('Page/Post Defaults', 'folioblocks'); ?></span>
+										<span class="fbks-block-default-customized" data-block-default-customized <?php if (! in_array(true, $page_media_defaults, true)) { echo 'hidden'; } ?>><?php esc_html_e('Customized', 'folioblocks'); ?></span>
+									</span>
+									<span class="fbks-global-settings-panel__description"><?php esc_html_e('Set the starting Page/Post Settings for newly added compatible FolioBlocks content.', 'folioblocks'); ?></span>
 								</span>
 								<span class="fbks-global-settings-panel__status" data-autosave-status aria-live="polite"></span>
 							</summary>
 							<div class="fbks-global-settings-panel__content">
 								<p>
-									<?php esc_html_e('Choose up to 5 social sharing sources used when Social Media is selected for lightbox or overlay content.', 'folioblocks'); ?>
+									<?php esc_html_e('These defaults can be overridden on each page or post and do not change existing FolioBlocks content.', 'folioblocks'); ?>
 								</p>
 
-							<input type="hidden" name="fbks_social_sharing[enabled]" value="1" />
-							<div class="fbks-watermark-checkboxes" data-social-share-sources data-social-share-max="5">
-								<?php foreach ($social_services as $source => $service) : ?>
-									<label>
-										<input type="checkbox" name="fbks_social_sharing[sources][]" value="<?php echo esc_attr($source); ?>" <?php checked(in_array($source, $social_settings['sources'], true)); ?> />
-										<?php echo esc_html($service['label']); ?>
-									</label>
-								<?php endforeach; ?>
-							</div>
+							<label class="fbks-settings-toggle">
+								<input type="hidden" name="fbks_page_media_defaults[lazyLoad]" value="0" />
+								<input type="checkbox" name="fbks_page_media_defaults[lazyLoad]" value="1" <?php checked($page_media_defaults['lazyLoad']); ?> />
+								<span class="fbks-settings-toggle-copy">
+									<span><?php esc_html_e('Enable Lazy Load of Images', 'folioblocks'); ?></span>
+									<span class="fbks-settings-field-help"><?php esc_html_e('Lazy load compatible FolioBlocks images and thumbnails by default.', 'folioblocks'); ?></span>
+								</span>
+							</label>
+
+							<label class="fbks-settings-toggle">
+								<input type="hidden" name="fbks_page_media_defaults[disableRightClick]" value="0" />
+								<input type="checkbox" name="fbks_page_media_defaults[disableRightClick]" value="1" <?php checked($page_media_defaults['disableRightClick']); ?> />
+								<span class="fbks-settings-toggle-copy">
+									<span><?php esc_html_e('Disable Right-Click on Page/Post', 'folioblocks'); ?></span>
+									<span class="fbks-settings-field-help"><?php esc_html_e('Prevent right-clicking on compatible FolioBlocks media by default.', 'folioblocks'); ?></span>
+								</span>
+							</label>
+
+							<label class="fbks-settings-toggle">
+								<input type="hidden" name="fbks_page_media_defaults[disableDragToSave]" value="0" />
+								<input type="checkbox" name="fbks_page_media_defaults[disableDragToSave]" value="1" <?php checked($page_media_defaults['disableDragToSave']); ?> />
+								<span class="fbks-settings-toggle-copy">
+									<span><?php esc_html_e('Disable Drag To Save', 'folioblocks'); ?></span>
+									<span class="fbks-settings-field-help"><?php esc_html_e('Prevent dragging compatible FolioBlocks images by default.', 'folioblocks'); ?></span>
+								</span>
+							</label>
 							</div>
 						</details>
 
@@ -1303,6 +1322,31 @@ if (! function_exists('fbks_render_global_settings_page')) {
 									<span class="fbks-settings-field-help"><?php esc_html_e("Display the Proofing Gallery Block's status component in the Admin bar and see in real time when clients are interacting the proofing galleries.", 'folioblocks'); ?></span>
 								</span>
 							</label>
+							</div>
+						</details>
+
+                        <details class="fbks-dashboard-box fbks-global-settings-panel" data-settings-section="social_sharing">
+							<summary class="fbks-global-settings-panel__summary">
+								<span class="fbks-global-settings-panel__heading">
+									<span class="fbks-global-settings-panel__title"><?php esc_html_e('Social Sharing', 'folioblocks'); ?></span>
+									<span class="fbks-global-settings-panel__description"><?php esc_html_e('Choose the social networks available in lightbox and overlay sharing controls.', 'folioblocks'); ?></span>
+								</span>
+								<span class="fbks-global-settings-panel__status" data-autosave-status aria-live="polite"></span>
+							</summary>
+							<div class="fbks-global-settings-panel__content">
+								<p>
+									<?php esc_html_e('Choose up to 5 social sharing sources used when Social Media is selected for lightbox or overlay content.', 'folioblocks'); ?>
+								</p>
+
+							<input type="hidden" name="fbks_social_sharing[enabled]" value="1" />
+							<div class="fbks-watermark-checkboxes" data-social-share-sources data-social-share-max="5">
+								<?php foreach ($social_services as $source => $service) : ?>
+									<label>
+										<input type="checkbox" name="fbks_social_sharing[sources][]" value="<?php echo esc_attr($source); ?>" <?php checked(in_array($source, $social_settings['sources'], true)); ?> />
+										<?php echo esc_html($service['label']); ?>
+									</label>
+								<?php endforeach; ?>
+							</div>
 							</div>
 						</details>
 

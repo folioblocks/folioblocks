@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 /**
@@ -11,7 +12,6 @@ import {
 	useInnerBlocksProps,
 	BlockControls,
 	store as blockEditorStore,
-	MediaPlaceholder,
 } from "@wordpress/block-editor";
 import {
 	PanelBody,
@@ -344,7 +344,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 	if (innerBlocks.length === 0) {
 		return (
 			<div {...blockProps}>
-				<MediaPlaceholder
+				<FolioMediaPlaceholder
 					icon={<IconVideoGallery />}
 					labels={{
 						title: __("Video Gallery", "folioblocks"),
@@ -401,7 +401,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					title={__("Select or Insert Video", "folioblocks")}
 					onRequestClose={() => setIsVideoModalOpen(false)}
 				>
-					<MediaPlaceholder
+					<FolioMediaPlaceholder
 						labels={{
 							title: __("Select or Insert Video", "folioblocks"),
 							instructions: __(

@@ -1,3 +1,4 @@
+import { FolioMediaUpload } from '../fbks-helpers/mediaPicker';
 import { getBeforeAfterLabelPosition } from "../fbks-helpers/beforeAfterLabelPosition";
 import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
 import blockMetadata from "./block.json";
@@ -8,7 +9,6 @@ import blockMetadata from "./block.json";
 import { __ } from "@wordpress/i18n";
 import {
 	useBlockProps,
-	MediaUpload,
 	BlockControls,
 	InspectorControls,
 } from "@wordpress/block-editor";
@@ -50,7 +50,7 @@ function CustomPlaceholder({
 			<div className="pb-placeholder-fields">
 				<div>
 					<p>{__("Before Image", "folioblocks")}</p>
-					<MediaUpload
+					<FolioMediaUpload
 						onSelect={onSelectBefore}
 						allowedTypes={["image"]}
 						render={({ open }) =>
@@ -75,7 +75,7 @@ function CustomPlaceholder({
 				</div>
 				<div>
 					<p>{__("After Image", "folioblocks")}</p>
-					<MediaUpload
+					<FolioMediaUpload
 						onSelect={onSelectAfter}
 						allowedTypes={["image"]}
 						render={({ open }) =>
@@ -212,7 +212,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 	const toolbarControls = (
 		<BlockControls>
 			<ToolbarGroup>
-				<MediaUpload
+				<FolioMediaUpload
 					onSelect={handleBeforeSelect}
 					allowedTypes={["image"]}
 					render={({ open }) => (
@@ -225,7 +225,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 						</ToolbarButton>
 					)}
 				/>
-				<MediaUpload
+				<FolioMediaUpload
 					onSelect={handleAfterSelect}
 					allowedTypes={["image"]}
 					render={({ open }) => (

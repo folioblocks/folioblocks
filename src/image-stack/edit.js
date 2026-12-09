@@ -1,3 +1,4 @@
+import { openBlockMedia } from '../fbks-helpers/mediaPicker';
 /**
  * PB Image Stack Block
  * Edit JS
@@ -50,15 +51,7 @@ export default function Edit({ clientId }) {
 			return;
 		}
 
-		const mediaFrame = wp.media({
-			title: __("Select Image", "folioblocks"),
-			multiple: false,
-			library: { type: "image" },
-			button: { text: __("Add Image", "folioblocks") },
-		});
-
-		mediaFrame.on("select", async () => {
-			const image = mediaFrame.state().get("selection").first().toJSON();
+		openBlockMedia("image", __("Select Image", "folioblocks"), __("Add Image", "folioblocks"), async (image) => {
 
 			// Fetch the full media object to get the title
 			try {
@@ -87,22 +80,12 @@ export default function Edit({ clientId }) {
 				console.error("Failed to fetch image title:", error);
 			}
 		});
-
-		mediaFrame.open();
 	};
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			if (innerBlocks.length === 0 && !hasOpenedMediaFrame.current) {
-				const mediaFrame = wp.media({
-					title: __("Select Image", "folioblocks"),
-					multiple: false,
-					library: { type: "image" },
-					button: { text: __("Add Image", "folioblocks") },
-				});
-
-				mediaFrame.on("select", () => {
-					const image = mediaFrame.state().get("selection").first().toJSON();
+				openBlockMedia("image", __("Select Image", "folioblocks"), __("Add Image", "folioblocks"), (image) => {
 					const newBlock = createBlock("folioblocks/pb-image-block", {
 						id: image.id,
 						src: image.url,
@@ -115,11 +98,8 @@ export default function Edit({ clientId }) {
 					});
 
 					replaceInnerBlocks(clientId, [newBlock], false);
-					mediaFrame.close();
 					hasOpenedMediaFrame.current = true;
 				});
-
-				mediaFrame.open();
 			}
 		}, 50); // Allow React updates to settle
 

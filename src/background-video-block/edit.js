@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder, FolioMediaUpload } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
 import blockMetadata from "./block.json";
 import { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspector';
@@ -10,8 +11,6 @@ import { ResponsiveLayoutInspector } from '../fbks-helpers/ResponsiveRangeInspec
 import { __ } from "@wordpress/i18n";
 import {
 	InspectorControls,
-	MediaPlaceholder,
-	MediaUpload,
 	MediaUploadCheck,
 	useBlockProps,
 	useInnerBlocksProps,
@@ -697,7 +696,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					{desktopProvider === "self" && (
 						<>
 							<MediaUploadCheck>
-								<MediaUpload
+								<FolioMediaUpload
 									onSelect={onSelectDesktopVideo}
 									allowedTypes={["video"]}
 									value={mediaDesktop?.id || undefined}
@@ -838,7 +837,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 					)}
 
 					<MediaUploadCheck>
-						<MediaUpload
+						<FolioMediaUpload
 							onSelect={onSelectDesktopPoster}
 							allowedTypes={["image"]}
 							value={posterDesktop?.id || undefined}
@@ -953,7 +952,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 				<div className="pb-bgvid__content alignfull" style={rootLayerStyle}>
 					<div {...innerBlocksProps}>
 						{showInitialPlaceholder && (
-							<MediaPlaceholder
+							<FolioMediaPlaceholder
 								icon={<IconBackgroundVideo />}
 								labels={{
 									title: __("Add Background Video", "folioblocks"),

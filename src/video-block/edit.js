@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder, FolioMediaUpload, openBlockMedia } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
 import blockMetadata from "./block.json";
 /**
@@ -8,10 +9,8 @@ import { __ } from "@wordpress/i18n";
 import {
 	useBlockProps,
 	InspectorControls,
-	MediaUpload,
 	MediaUploadCheck,
 	BlockControls,
-	MediaPlaceholder,
 } from "@wordpress/block-editor";
 import {
 	PanelBody,
@@ -618,19 +617,11 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 		thumbnailData?.media_details?.sizes?.[effectiveThumbnailSize]?.source_url ||
 		thumbnail;
 	const openMediaLibrary = () => {
-		const frame = wp.media({
-			title: __("Select a video", "folioblocks"),
-			library: { type: "video" },
-			multiple: false,
-			button: { text: __("Use this video", "folioblocks") },
-		});
-		frame.on("select", () => {
-			const media = frame.state().get("selection").first().toJSON();
+		openBlockMedia("video", __("Select a video", "folioblocks"), __("Use this video", "folioblocks"), (media) => {
 			if (media && media.url) {
 				setAttributes({ videoUrl: media.url });
 			}
 		});
-		frame.open();
 	};
 	const blockProps = useBlockProps({
 		className: isHidden ? "is-hidden" : undefined,
@@ -650,7 +641,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 						<img src={resolvedThumbnailUrl} alt={title || ""} />
 					</div>
 					<MediaUploadCheck>
-						<MediaUpload
+						<FolioMediaUpload
 							onSelect={setThumbnail}
 							allowedTypes={["image"]}
 							render={({ open }) => (
@@ -749,7 +740,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 						{__("Change Video", "folioblocks")}
 					</ToolbarButton>
 					<MediaUploadCheck>
-						<MediaUpload
+						<FolioMediaUpload
 							onSelect={(media) => {
 								if (!media || !media.id || !media.url) {
 									return;
@@ -776,7 +767,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 							title={__("Select or Insert Video", "folioblocks")}
 							onRequestClose={() => setIsVideoModalOpen(false)}
 						>
-							<MediaPlaceholder
+							<FolioMediaPlaceholder
 								labels={{
 									title: __("Select or Insert Video", "folioblocks"),
 									instructions: __(
@@ -1119,7 +1110,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 								{__("No Thumbnail Selected", "folioblocks")}
 							</span>
 							<MediaUploadCheck>
-								<MediaUpload
+								<FolioMediaUpload
 									onSelect={(media) => {
 										setThumbnail(media);
 									}}
@@ -1134,7 +1125,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 						</div>
 					</div>
 				) : !videoUrl ? (
-					<MediaPlaceholder
+					<FolioMediaPlaceholder
 						icon="format-video"
 						labels={{ title: __("Add Video", "folioblocks") }}
 						allowedTypes={["video"]}

@@ -5,14 +5,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.7.0] - 2026-12-09
-### Changed
-- Enabled Media > Advanced by default for Business and Agency sites. The development preview constant is no longer required.
-
 ### Added
-- Added a Format filter to the Advanced Media Library, with readable file-format labels and permission-scoped counts. Choose one or several formats present in the selected file-type group; format filtering runs across the entire library and combines with categories, tags, search, and server pagination. Format selections survive refresh and browser Back/Forward through the URL.
+- Added an opt-in Advanced Media Library picker for FolioBlocks in the block editor. Browse categories and tags, search attachments, and select images or videos according to the block. Gallery image selection works across pages and supports adding to existing galleries.
+- Added a separate Advanced Media Library settings panel. The library is enabled by default on eligible sites. Turning it off hides Media > Advanced and restores WordPress media selection in the editor.
+- Added Format to the Advanced Media Library's filter menu, with readable format names and counts for media the user can access. Select one or more formats within the current file type. Format filtering combines with categories, tags, and search across all pages. Selections survive refresh and browser Back/Forward through the URL.
+
+### Changed
+- Alphabetized the panels within General Settings and Global Block Defaults. The Advanced Media Library panel now includes a description and help text beneath each checkbox.
+- Standardized the Items per page options to 10, 20, 50, and 100 in the Advanced Media Library dashboard and editor picker.
+- Expanded the Advanced Media Library editor picker to use the available screen space with compact thumbnails. Moved Upload Media into the header and pinned pagination, the item count, page selection, and the Select button to the footer.
+- Enabled Media > Advanced by default on Business and Agency sites for users with media upload permission. The development preview constant is no longer required.
+- Moved active category and tag filters and loading feedback beside Select all in grid view, with wrapping on narrow screens. Search and the filter icon stay at the top, and errors appear on a separate row with Retry. Removed the empty space previously reserved for loading.
 
 ### Fixed
-- Removed the nonfunctional generic Type filter from search/filter options. Type remains available as a displayed card/table property; the new Format selector performs exact MIME filtering instead of matching extension text against MIME labels.
+- Fixed the editor picker’s Appearance controls so attachment titles can be displayed and categories and tags show their names.
+- Replaced the nonfunctional Type filter with Format in the filter menu. Type remains available as a displayed property in grid and table views.
 
 ## [1.7.0] - 2026-12-08
 ### Added

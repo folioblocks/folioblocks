@@ -16,7 +16,7 @@ add_action( 'rest_api_init', function () {
 		'callback' => 'fbks_media_library_preview_items',
 		'args' => array(
 			'page' => array( 'type' => 'integer', 'default' => 1, 'minimum' => 1 ),
-			'per_page' => array( 'type' => 'integer', 'default' => 40, 'minimum' => 1, 'maximum' => 100 ),
+			'per_page' => array( 'type' => 'integer', 'default' => 50, 'minimum' => 1, 'maximum' => 100 ),
 			'search' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
 			'formats' => array( 'type' => 'array', 'default' => array(), 'maxItems' => 50, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'pattern' => '^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$' ) ),
 			'file_type' => array( 'type' => 'string', 'enum' => array( 'all', 'image', 'video', 'audio', 'document' ), 'default' => 'all' ),

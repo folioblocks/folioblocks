@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder, FolioMediaUpload } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from "../fbks-helpers/useGlobalBlockDefaults";
 import blockMetadata from "./block.json";
 /**
@@ -8,9 +9,7 @@ import { __ } from "@wordpress/i18n";
 import {
 	BlockControls,
 	useBlockProps,
-	MediaPlaceholder,
 	InspectorControls,
-	MediaUpload,
 } from "@wordpress/block-editor";
 import {
 	PanelBody,
@@ -150,7 +149,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 	if (!url) {
 		return (
 			<div {...blockProps}>
-				<MediaPlaceholder
+				<FolioMediaPlaceholder
 					icon={<IconLoupe />}
 					labels={{
 						title: __("Loupe Block", "folioblocks"),
@@ -174,7 +173,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 			<BlockControls>
 				{resolution && (
 					<ToolbarGroup>
-						<MediaUpload
+						<FolioMediaUpload
 							onSelect={onSelectImage}
 							allowedTypes={["image"]}
 							value={id}
@@ -201,7 +200,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 							<div className="pb-loupe-img-thumbnail-preview">
 								<img src={url} alt={alt || ""} />
 							</div>
-							<MediaUpload
+							<FolioMediaUpload
 								onSelect={onSelectImage}
 								allowedTypes={[
 									"image/jpeg",

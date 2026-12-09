@@ -1,3 +1,4 @@
+import { FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 /**
@@ -12,7 +13,6 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
-	MediaPlaceholder,
 } from "@wordpress/block-editor";
 import {
 	ToolbarGroup,
@@ -900,7 +900,7 @@ export default function Edit(props) {
 	if (innerBlocks.length === 0) {
 		return (
 			<div {...blockProps}>
-				<MediaPlaceholder
+				<FolioMediaPlaceholder
 					icon={<IconModularGallery />}
 					labels={{ title: __("Add First Image", "folioblocks") }}
 					accept="image/*"

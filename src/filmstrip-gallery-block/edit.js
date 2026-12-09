@@ -1,3 +1,4 @@
+import { openGalleryImages, FolioMediaPlaceholder } from '../fbks-helpers/mediaPicker';
 import useGlobalBlockDefaults from '../fbks-helpers/useGlobalBlockDefaults';
 import blockMetadata from './block.json';
 /**
@@ -9,7 +10,6 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
-	MediaPlaceholder,
 	BlockControls,
 } from '@wordpress/block-editor';
 import {
@@ -460,22 +460,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setIsLoading( false );
 	};
 
-	const openMediaFrame = () => {
-		wp.media( {
-			title: __( 'Select Images', 'folioblocks' ),
-			multiple: true,
-			library: { type: 'image' },
-			button: { text: __( 'Add to Gallery', 'folioblocks' ) },
-		} )
-			.on( 'select', () => {
-				const selection = wp.media.frame
-					.state()
-					.get( 'selection' )
-					.toJSON();
-				onSelectImages( selection );
-			} )
-			.open();
-	};
+	const openMediaFrame = () => openGalleryImages(
+		onSelectImages,
+		innerBlocks.map( ( block ) => block.attributes.id ),
+		__( 'Select Images', 'folioblocks' ),
+		__( 'Add to Gallery', 'folioblocks' )
+	);
 
 	const activeBlock = innerBlocks[ activeIndex ];
 	const activeImageAttributes = activeBlock?.attributes || {};
@@ -749,7 +739,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		);
 	} else if ( innerBlocks.length === 0 ) {
 		editorContent = (
-			<MediaPlaceholder
+			<FolioMediaPlaceholder
 				icon={ <IconFilmstripGallery /> }
 				labels={ {
 					title: __( 'Filmstrip Gallery', 'folioblocks' ),

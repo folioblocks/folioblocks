@@ -1391,7 +1391,6 @@
     "This category or tag no longer exists.": "Denna kategori eller etikett finns inte längre.",
     "This file is unavailable or cannot be edited.": "Filen är inte tillgänglig eller kan inte redigeras.",
     "Title": "Titel",
-    "Type": "Typ",
     "Untitled": "Utan titel",
     "Uploaded": "Uppladdad",
     "You cannot access the Advanced Media Library.": "Du har inte åtkomst till det avancerade mediebiblioteket.",
@@ -1418,6 +1417,11 @@
     "Total files": "Totalt antal filer",
     "Other files": "Övriga filer",
     "Could not save workspace preferences.": "Det gick inte att spara arbetsytans inställningar.",
-    "Format": "Format"
+    "Format": "Format",
+    "Enable Advanced Media Library": "Aktivera Avancerat mediabibliotek",
+    "Use Advanced Media Library in FolioBlock's blocks": "Använd Avancerat mediabibliotek i FolioBlocks block",
+    "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Ersätter WordPress standarddialog för mediabiblioteket med dialogen för Avancerat mediabibliotek",
+    "Manage how you browse and select media with FolioBlocks.": "Hantera hur du bläddrar bland och väljer media med FolioBlocks.",
+    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Visa Avancerat i mediemenyn i WordPress för att bläddra bland filer efter kategori och etikett."
   }
 }

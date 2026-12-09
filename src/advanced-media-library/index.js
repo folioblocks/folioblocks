@@ -21,12 +21,8 @@ import { DeleteMediaDialog } from './delete-media';
 import { useMediaDrag } from './use-media-drag';
 import { VideoPreview } from './video-preview';
 import { useWorkspace } from './use-workspace';
-import {
-	selectedFormats,
-	formatFilters,
-	formatOptions,
-	formatLabel,
-} from './formats.mjs';
+import { selectedFormats, formatFilters, formatOptions } from './formats.mjs';
+import { mediaViewConfig, uploadedField, formatField } from './view-options';
 import './style.scss';
 
 const fileTypes = [
@@ -36,7 +32,6 @@ const fileTypes = [
 	['audio', __('Audio', 'folioblocks'), audio],
 	['document', __('Documents', 'folioblocks'), file],
 ];
-const viewConfig = { perPageSizes: [20, 40, 100], mediaFitControl: true };
 const MediaDragContext = createContext(null);
 
 function MediaPreview({ item, compact = false, onPlaybackChange }) {
@@ -117,14 +112,7 @@ const fields = [
 		enableGlobalSearch: false,
 		render: DraggableMediaPreview,
 	},
-	{
-		id: 'mime_type',
-		type: 'text',
-		label: __('Type', 'folioblocks'),
-		filterBy: false,
-		enableSorting: false,
-	},
-	{ id: 'date', type: 'datetime', label: __('Uploaded', 'folioblocks') },
+	uploadedField,
 ];
 
 function App() {
@@ -412,15 +400,9 @@ function App() {
 	const collectionFields = [
 		...fields,
 		{
-			id: 'format',
-			label: __('Format', 'folioblocks'),
-			type: 'text',
-			getValue: ({ item }) => item.mime_type,
-			render: ({ item }) => formatLabel(item.mime_type),
+			...formatField,
 			elements: formatOptions(organization?.totals?.formats, fileType, formats),
 			filterBy: { operators: ['isAny'] },
-			enableGlobalSearch: false,
-			enableSorting: false,
 		},
 		...[
 			['fbks_categories', 'categories', __('Categories', 'folioblocks')],
@@ -634,7 +616,7 @@ function App() {
 							view={view}
 							onChangeView={changeView}
 							defaultLayouts={defaultLayouts}
-							config={viewConfig}
+							config={mediaViewConfig}
 							paginationInfo={{
 								totalItems: result.total,
 								totalPages: result.total_pages,
