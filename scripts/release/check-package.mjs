@@ -286,6 +286,10 @@ const assertZipContents = (version) => {
 			'folioblocks.php',
 			'readme.txt',
 			'build/image-block/render.php',
+			'build/advanced-media-library/style-index.css',
+			'build/advanced-media-library/style-index-rtl.css',
+			'build/advanced-media-library/editor-picker.css',
+			'build/advanced-media-library/editor-picker-rtl.css',
 			'includes/pro/php/css-values.php',
 			'vendor/freemius/start.php',
 		].forEach((file) => requireFile(file, packageRoot));

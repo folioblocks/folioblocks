@@ -1,5 +1,5 @@
 <?php
-/** Assets are restricted to Media > Advanced. */
+/** Assets for Media > Advanced and the opt-in editor picker. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'admin_menu', function () {
@@ -30,7 +30,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	if ( ! is_readable( FBKS_PLUGIN_DIR . $base . '.asset.php' ) ) { return; }
 	$asset = require FBKS_PLUGIN_DIR . $base . '.asset.php';
 	wp_enqueue_script( 'fbks-editor-media-picker', FBKS_PLUGIN_URL . $base . '.js', $asset['dependencies'], $asset['version'], true );
-	$style = 'build/advanced-media-library/style-editor-picker' . ( is_rtl() ? '-rtl.css' : '.css' );
+	$style = 'build/advanced-media-library/style-index' . ( is_rtl() ? '-rtl.css' : '.css' );
 	wp_enqueue_style( 'fbks-editor-media-picker-dataviews', FBKS_PLUGIN_URL . $style, array( 'wp-components' ), $asset['version'] );
 	wp_enqueue_style( 'fbks-editor-media-picker', FBKS_PLUGIN_URL . $base . ( is_rtl() ? '-rtl.css' : '.css' ), array( 'fbks-editor-media-picker-dataviews' ), $asset['version'] );
 	fbks_register_script_handle_translations( 'fbks-editor-media-picker' );

@@ -401,8 +401,8 @@ function EditorPicker({
 					/>}
 					<span>
 						{sprintf(
-							_n('%s item', '%s items', result.total),
-							result.total.toLocaleString()
+							_n('%s item', '%s items', items.length),
+							items.length.toLocaleString()
 						)}
 					</span>
 				</div>
