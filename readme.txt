@@ -5,7 +5,7 @@ Tags: gallery, image gallery, photo gallery, video gallery, lightbox,
 Tested up to:      7.2
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag:        1.6.1
+Stable tag:        1.6.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,7 +145,10 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 
 == Changelog ==
 
-= 1.6.0 =
+= 1.6.2 =
+* Fixes a bug where certain icons were rendered incorrectly in the editor. 
+
+= 1.6.1 =
 * Fixes a bug in Safari with the Modular Gallery Block
 
 = 1.6.0 =

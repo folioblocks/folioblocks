@@ -26,8 +26,7 @@ import {
 	aspectRatio,
 	capturePhoto,
 	plus,
-	fullscreen,
-	timeToRead,
+	time,
 } from '@wordpress/icons';
 import { decodeEntities } from '@wordpress/html-entities';
 import { IconFilmstripGallery, IconPBSpinner } from '../fbks-helpers/icons';
@@ -68,7 +67,7 @@ const FilmstripExifOverlay = ( { attributes, hideUnknownFields = false } ) => {
 	const fields = [
 		{ icon: capturePhoto, value: attributes.exifCamera },
 		{ icon: aspectRatio, value: attributes.exifFocalLength },
-		{ icon: timeToRead, value: attributes.exifShutterSpeed },
+		{ icon: time, value: attributes.exifShutterSpeed },
 		{ icon: apertureIcon, value: attributes.exifAperture },
 		{ icon: 'iso', value: attributes.exifIso },
 	]
@@ -858,7 +857,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										'folioblocks'
 									) }
 								>
-									<Icon icon={ fullscreen } size={ 16 } />
+									<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+										<path d="M6 4a2 2 0 0 0-2 2v3h1.5V6a.5.5 0 0 1 .5-.5h3V4H6Zm3 14.5H6a.5.5 0 0 1-.5-.5v-3H4v3a2 2 0 0 0 2 2h3v-1.5Zm6 1.5v-1.5h3a.5.5 0 0 0 .5-.5v-3H20v3a2 2 0 0 1-2 2h-3Zm3-16a2 2 0 0 1 2 2v3h-1.5V6a.5.5 0 0 0-.5-.5h-3V4h3Z" />
+									</svg>
 								</button>
 								) }
 							</div>

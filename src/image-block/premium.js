@@ -54,9 +54,8 @@ import {
 	Icon,
 	aspectRatio,
 	capturePhoto,
-	download,
 	link,
-	timeToRead,
+	time,
 } from '@wordpress/icons';
 import { wooCartIcon } from '../fbks-helpers/icons.js';
 import { syncImageMetadataToMedia, refreshImageMetadataFromMedia } from '../fbks-helpers/syncImageMetadata.js';
@@ -232,7 +231,7 @@ const OverlayExifContent = ( { attributes, hideUnknownExifFields = false } ) => 
 	const fields = [
 		{ icon: capturePhoto, value: attributes.exifCamera || unknownValue },
 		{ icon: aspectRatio, value: attributes.exifFocalLength || unknownValue },
-		{ icon: timeToRead, value: attributes.exifShutterSpeed || unknownValue },
+		{ icon: time, value: attributes.exifShutterSpeed || unknownValue },
 		{ icon: apertureIcon, value: attributes.exifAperture || unknownValue },
 		{ icon: 'iso', value: attributes.exifIso || unknownValue },
 	].filter(
@@ -278,7 +277,7 @@ const getCameraMetadataFields = ( attributes ) => {
 			value: attributes.exifFocalLength || unknownValue,
 		},
 		{
-			icon: timeToRead,
+			icon: time,
 			label: __( 'Shutter Speed', 'folioblocks' ),
 			value: attributes.exifShutterSpeed || unknownValue,
 		},
@@ -1556,7 +1555,9 @@ addFilter(
 				onClick={ handleDownload }
 				aria-label={ __( 'Download Image', 'folioblocks' ) }
 			>
-				{ download }
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M18 11.3l-1-1.1-4 4V3h-1.5v11.3L7 10.2l-1 1.1 6.2 5.8 5.8-5.8zm.5 3.7v3.5h-13V15H4v5h16v-5h-1.5z" fill="currentColor" />
+				</svg>
 			</button>
 		);
 	}
@@ -1599,7 +1600,9 @@ addFilter(
 				} }
 				aria-label={ __( 'Open Link', 'folioblocks' ) }
 			>
-				{ link }
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M10 17.389H8.444A5.194 5.194 0 1 1 8.444 7H10v1.5H8.444a3.694 3.694 0 0 0 0 7.389H10v1.5ZM14 7h1.556a5.194 5.194 0 0 1 0 10.39H14v-1.5h1.556a3.694 3.694 0 0 0 0-7.39H14V7Zm-4.5 6h5v-1.5h-5V13Z" fill="currentColor" />
+				</svg>
 			</a>
 		);
 	}
