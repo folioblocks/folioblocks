@@ -1,3 +1,4 @@
+import { metadataFilters, normalizeMetadataChoices } from './metadata-filters.mjs';
 import { normalizeFormats, formatFilters } from './formats.mjs';
 /** Versioned, allowlisted workspace state. URLs contain queries, never selections. */
 export const mediaPageSizes = [10, 20, 50, 100];
@@ -8,7 +9,7 @@ const normalizePageSize = (value, fallback = defaultMediaPageSize) =>
 		: mediaPageSizes.includes(value)
 			? value
 			: fallback;
-const fields = ['format', 'date', 'fbks_categories', 'fbks_tags'];
+const fields = ['format', 'date', 'fbks_categories', 'fbks_tags', 'rating', 'color_class'];
 const integer = (value, fallback, min, max) => {
 	const number = Number(value);
 	return Number.isSafeInteger(number) && number >= min && number <= max
@@ -83,6 +84,12 @@ export function readQuery(href, preferences) {
 		page: integer(params.get('fbks_page'), 1, 1, 1000000),
 		search: (params.get('fbks_search') || '').slice(0, 1000),
 		formats: normalizeFormats((params.get('fbks_formats') || '').split(',')),
+		...Object.fromEntries(
+			[['ratings', 5], ['color_classes', 8]].flatMap(([key, max]) => {
+				const choices = normalizeMetadataChoices((params.get('fbks_' + key) || '').split(','), max);
+				return choices.length ? [[key, choices]] : [];
+			})
+		),
 		perPage: normalizePageSize(
 			Number(params.get('fbks_per_page')),
 			preferences.perPage
@@ -106,6 +113,8 @@ export function workspaceUrl(href, query) {
 		page: query.page,
 		search: query.search,
 		formats: normalizeFormats(query.formats).join(','),
+		ratings: normalizeMetadataChoices(query.ratings, 5).join(','),
+		color_classes: normalizeMetadataChoices(query.color_classes, 8).join(','),
 		per_page: query.perPage,
 		orderby: query.sort.field,
 		order: query.sort.direction,
@@ -132,7 +141,7 @@ export function initialWorkspace(href, saved) {
 			mediaField: 'preview',
 			layout: preferences.layouts[preferences.type],
 			fields: preferences.fields,
-			filters: formatFilters(query.formats),
+			filters: [...formatFilters(query.formats), ...metadataFilters(query)],
 		},
 	};
 }

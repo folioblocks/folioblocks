@@ -90,10 +90,23 @@ function fbks_media_library_totals( $ids ) {
 	return array( 'total' => array_sum( $counts ), 'types' => $counts, 'formats' => array_values( $formats ) );
 }
 
+function fbks_media_library_card_metadata_settings() {
+	if ( ! function_exists( 'fbks_current_user_can_view_media_metadata' ) || ! fbks_current_user_can_view_media_metadata() ) { return null; }
+	$settings = fbks_get_media_metadata_settings();
+	return array(
+		'rating' => $settings['enableStarRatings'] && in_array( 'ratings', $settings['visibleMetadata'], true ),
+		'unratedLabel' => $settings['unratedLabel'],
+		'palette' => $settings['enableColorClasses'] && in_array( 'colors', $settings['visibleMetadata'], true )
+			? $settings['palette']
+			: array(),
+	);
+}
+
 function fbks_media_library_organization() {
 	$ids = fbks_media_library_visible_ids();
 	if ( is_wp_error( $ids ) ) { return $ids; }
 	$output = array( 'can_manage' => current_user_can( 'fbks_manage_media_terms' ), 'can_assign' => current_user_can( 'fbks_assign_media_terms' ), 'totals' => fbks_media_library_totals( $ids ), 'folder_palette' => fbks_media_library_folder_palette() );
+	$output['card_metadata'] = fbks_media_library_card_metadata_settings();
 	foreach ( array( 'category' => 'categories', 'tag' => 'tags' ) as $kind => $key ) {
 		$taxonomy = fbks_media_library_taxonomy( $kind );
 		$terms = get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
@@ -176,7 +189,10 @@ function fbks_media_library_assign( $request ) {
 			$results[] = array( 'id' => $id, 'status' => 'failed', 'message' => __( 'This file is unavailable or cannot be edited.', 'folioblocks' ), 'changed' => array() ); continue;
 		}
 		$before = wp_get_object_terms( $id, $taxonomy, array( 'fields' => 'ids' ) );
-		if ( is_wp_error( $before ) ) { return $before; }
+		if ( is_wp_error( $before ) ) {
+			$results[] = array( 'id' => $id, 'status' => 'failed', 'message' => $before->get_error_message(), 'changed' => array() );
+			continue;
+		}
 		$before = array_map( 'intval', $before );
 		$changed = 'add' === $request['operation'] ? array_diff( $term_ids, $before ) : array_intersect( $term_ids, $before );
 		$changed = array_values( $changed );

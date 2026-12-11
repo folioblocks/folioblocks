@@ -1,3 +1,4 @@
+import { metadataCriteria, metadataFilters } from './metadata-filters.mjs';
 import { formatFilters, selectedFormats } from './formats.mjs';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
@@ -84,6 +85,7 @@ export function useWorkspace() {
 		page: view.page,
 		search: view.search,
 		formats: selectedFormats(view),
+		...metadataCriteria(view.filters),
 		perPage: view.perPage,
 		sort: view.sort,
 	};
@@ -134,7 +136,7 @@ export function useWorkspace() {
 				...previous,
 				page: next.page,
 				search: next.search,
-				filters: formatFilters(next.formats),
+				filters: [...formatFilters(next.formats), ...metadataFilters(next)],
 				perPage: next.perPage,
 				sort: next.sort,
 			}));

@@ -1332,7 +1332,6 @@
     "A selected category or tag no longer exists.": "En vald kategori eller etikett finns inte längre.",
     "Add assignment": "Lägg till tilldelning",
     "Add category": "Lägg till kategori",
-    "Add Media": "Lägg till media",
     "Add subcategory": "Lägg till underkategori",
     "Add tag": "Lägg till etikett",
     "Advanced Media Library": "Avancerat mediebibliotek",
@@ -1422,6 +1421,13 @@
     "Use Advanced Media Library in FolioBlock's blocks": "Använd Avancerat mediabibliotek i FolioBlocks block",
     "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Ersätter WordPress standarddialog för mediabiblioteket med dialogen för Avancerat mediabibliotek",
     "Manage how you browse and select media with FolioBlocks.": "Hantera hur du bläddrar bland och väljer media med FolioBlocks.",
-    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Visa Avancerat i mediemenyn i WordPress för att bläddra bland filer efter kategori och etikett."
+    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Visa Avancerat i mediemenyn i WordPress för att bläddra bland filer efter kategori och etikett.",
+    "Undo": "Ångra",
+    "Could not undo all assignment changes.": "Det gick inte att ångra alla tilldelningsändringar.",
+    "Assignment undone.": "Tilldelningen ångrades.",
+    "Rating": "Betyg",
+    "Color Class": "Färgklass",
+    "%d out of 5 stars": "%d av 5 stjärnor",
+    "Media uploaded.": "Media har laddats upp."
   }
 }

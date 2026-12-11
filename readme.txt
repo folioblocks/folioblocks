@@ -5,7 +5,7 @@ Tags: gallery, image gallery, photo gallery, video gallery, lightbox,
 Tested up to:      7.2
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag:        1.7.0
+Stable tag:        1.7.0-alpha
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,7 +146,10 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 == Changelog ==
 
 = 1.7.0 =
-* Adds Advanced Media Library for Business & Agency users. 
+* Adds Advanced Media Library for Business and Agency users on WordPress 7.0 or later, including the optional editor picker. FolioBlocks supports WordPress 6.5 or later. Earlier supported versions use the native WordPress Media Library and picker.
+
+= 1.6.1 =
+* Fixes a bug where certain icons were rendered incorrectly in the editor. 
 
 = 1.6.1 =
 * Fixes a bug in Safari with the Modular Gallery Block

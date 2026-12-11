@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-09T13:56:59.178Z",
+  "translation-revision-date": "2026-12-11T07:44:49.292Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -11,6 +11,9 @@
       },
       "%1$d updated, %2$d already matched, %3$d failed.": [
         "%1$d actualizados, %2$d ya coincidían, %3$d fallidos."
+      ],
+      "%d out of 5 stars": [
+        "%d de 5 estrellas"
       ],
       "%d selected files": [
         "%d archivos seleccionados"
@@ -50,9 +53,6 @@
       ],
       "Add Images": [
         "Añadir imágenes"
-      ],
-      "Add Media": [
-        "Añadir medios"
       ],
       "Add Video": [
         "Añadir vídeo"
@@ -212,6 +212,9 @@
       ],
       "Assign multiple categories to videos.": [
         "Asigne múltiples categorías a videos."
+      ],
+      "Assignment undone.": [
+        "Se deshizo la asignación."
       ],
       "Audio": [
         "Audio"
@@ -525,6 +528,9 @@
       "Color": [
         "Color"
       ],
+      "Color Class": [
+        "Clase de color"
+      ],
       "Color Mode": [
         "Modo de color"
       ],
@@ -578,6 +584,9 @@
       ],
       "Could not save workspace preferences.": [
         "No se pudieron guardar las preferencias del espacio de trabajo."
+      ],
+      "Could not undo all assignment changes.": [
+        "No se pudieron deshacer todos los cambios de asignación."
       ],
       "Create a brighter or more cinematic presentation.": [
         "Crea una presentación más brillante o más cinematográfica."
@@ -1437,6 +1446,9 @@
       "Media permanently deleted.": [
         "Medio eliminado permanentemente."
       ],
+      "Media uploaded.": [
+        "Se subieron los archivos multimedia."
+      ],
       "Medium": [
         "Mediano"
       ],
@@ -1746,6 +1758,9 @@
       "Rate image": [
         "Valorar imagen"
       ],
+      "Rating": [
+        "Valoración"
+      ],
       "Read stored EXIF metadata.": [
         "Leer metadatos EXIF ​​almacenados."
       ],
@@ -1856,6 +1871,9 @@
       ],
       "Search products…": [
         "Buscar productos…"
+      ],
+      "Select": [
+        "Seleccionar"
       ],
       "Select After Image": [
         "Seleccionar imagen después"
@@ -2244,8 +2262,14 @@
       "Typography": [
         "Tipografía"
       ],
+      "Undo": [
+        "Deshacer"
+      ],
       "Unknown": [
         "Desconocido"
+      ],
+      "Unrated": [
+        "Sin valorar"
       ],
       "Untitled": [
         "Sin título"

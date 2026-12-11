@@ -1,8 +1,12 @@
+import { InlineUploader, inlineUploaderId, supportsInlineUploader } from './inline-uploader';
+import { getCardMetadataFields, ColorClassFilterSwatches } from './card-metadata';
+import { metadataCriteria } from './metadata-filters.mjs';
 import {
 	createContext,
 	createRoot,
 	createPortal,
 	useLayoutEffect,
+	useCallback,
 	useContext,
 	useEffect,
 	useRef,
@@ -14,7 +18,7 @@ import { decodeEntities } from '@wordpress/html-entities';
 import { __, sprintf } from '@wordpress/i18n';
 import { Button, Notice, Spinner } from '@wordpress/components';
 import { Icon, stack, image, video, audio, file } from '@wordpress/icons';
-import { DataViews } from '@wordpress/dataviews/wp';
+import { DataViews } from '@wordpress/dataviews';
 import { getMediaPreview } from './preview.mjs';
 import { OrganizationSidebar, AssignmentDialog } from './organization.js';
 import { DeleteMediaDialog } from './delete-media';
@@ -136,6 +140,7 @@ function App() {
 	} = useWorkspace();
 	const formats = selectedFormats(view);
 	const formatsKey = formats.join(',');
+	const metadataKey = JSON.stringify(metadataCriteria(view.filters));
 	const [organization, setOrganization] = useState(null);
 	const [organizationLoading, setOrganizationLoading] = useState(true);
 	const [organizationError, setOrganizationError] = useState('');
@@ -143,11 +148,21 @@ function App() {
 	const [selection, setSelection] = useState([]);
 	const [assignment, setAssignment] = useState(null);
 	const [deletion, setDeletion] = useState(null);
+	const [uploadOpen, setUploadOpen] = useState(null);
+	const uploadToggleRef = useRef(null);
 	const [notice, setNotice] = useState(null);
+	const [assignmentNotice, setAssignmentNotice] = useState(null);
+	const [undoBusy, setUndoBusy] = useState(false);
+	const undoInFlight = useRef(false);
 	const [result, setResult] = useState({ items: [], total: 0, total_pages: 0 });
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState('');
 	const [refresh, setRefresh] = useState(0);
+	const refreshAfterUpload = useCallback(() => {
+		setRefresh((value) => value + 1);
+		setOrganizationRefresh((value) => value + 1);
+		setNotice({ status: 'success', text: __('Media uploaded.', 'folioblocks') });
+	}, []);
 	useEffect(() => {
 		const controller = new AbortController();
 		setOrganizationLoading(true);
@@ -171,6 +186,18 @@ function App() {
 		return () => controller.abort();
 	}, [organizationRefresh]);
 	useEffect(() => {
+		if (!organization) return;
+		const available = getCardMetadataFields(organization.card_metadata).map(({ id }) => id);
+		const imageView = fileType === 'all' || fileType === 'image';
+		const filters = (view.filters || []).filter(({ field }) =>
+			!['rating', 'color_class'].includes(field) || (imageView && available.includes(field))
+		);
+		if (filters.length !== (view.filters || []).length) {
+			setSelection([]);
+			setView((previous) => ({ ...previous, filters, page: 1 }));
+		}
+	}, [organization, fileType, view.filters, setView]);
+	useEffect(() => {
 		const controller = new AbortController();
 		setLoading(true);
 		setError('');
@@ -183,6 +210,7 @@ function App() {
 						search: view.search,
 						file_type: fileType,
 						formats,
+						...JSON.parse(metadataKey),
 						orderby: view.sort.field,
 						order: view.sort.direction,
 						category,
@@ -232,6 +260,7 @@ function App() {
 	}, [
 		fileType,
 		formatsKey,
+		metadataKey,
 		category,
 		activeTag,
 		view.page,
@@ -271,6 +300,7 @@ function App() {
 	const changeView = (next) => {
 		if (
 			selectedFormats(next).join(',') !== formatsKey ||
+			JSON.stringify(metadataCriteria(next.filters)) !== metadataKey ||
 			next.page !== view.page ||
 			next.perPage !== view.perPage ||
 			next.search !== view.search ||
@@ -280,8 +310,15 @@ function App() {
 			setSelection([]);
 		rememberView({
 			...next,
+			fields: [
+				...(next.fields || []),
+				...(view.fields || []).filter(
+					(id) => ['rating', 'color_class'].includes(id) && !metadataFields.some((field) => field.id === id)
+				),
+			],
 			page:
 				selectedFormats(next).join(',') !== formatsKey ||
+				JSON.stringify(metadataCriteria(next.filters)) !== metadataKey ||
 				next.search !== view.search ||
 				next.perPage !== view.perPage ||
 				next.sort.field !== view.sort.field ||
@@ -312,7 +349,11 @@ function App() {
 				: __('Saved.', 'folioblocks'),
 		});
 	};
-	const assignmentSaved = (outcomes, retry = null) => {
+	const assignmentSaved = (outcomes, { kind, termId, operation }, retry = null) => {
+		const undoIds = [...new Set([
+			...(retry?.undoIds || []),
+			...outcomes.filter((entry) => entry.changed?.includes(termId)).map((entry) => entry.id),
+		])];
 		const changed = outcomes.filter(
 			(entry) => entry.status === 'changed'
 		).length;
@@ -320,8 +361,11 @@ function App() {
 			(entry) => entry.status === 'unchanged'
 		).length;
 		const failed = outcomes.filter((entry) => entry.status === 'failed');
-		setNotice({
+		setAssignmentNotice({
 			status: failed.length ? 'warning' : 'success',
+			undo: undoIds.length
+				? { kind, termId, operation: operation === 'add' ? 'remove' : 'add', ids: undoIds }
+				: null,
 			text: sprintf(
 				__('%1$d updated, %2$d already matched, %3$d failed.', 'folioblocks'),
 				changed,
@@ -330,15 +374,16 @@ function App() {
 			),
 			retry:
 				retry && failed.length
-					? { ...retry, ids: failed.map((entry) => entry.id) }
+					? { ...retry, undoIds, ids: failed.map((entry) => entry.id) }
 					: null,
 		});
 		setSelection(failed.map((entry) => String(entry.id)));
 		setRefresh((value) => value + 1);
 		setOrganizationRefresh((value) => value + 1);
 	};
-	const performDrop = async ({ kind, termId, ids }) => {
-		setNotice({
+	const performDrop = async ({ kind, termId, ids, undoIds = [] }) => {
+		const retry = { kind, termId, ids, undoIds };
+		setAssignmentNotice({
 			status: 'info',
 			text: __('Adding assignment…', 'folioblocks'),
 		});
@@ -348,19 +393,54 @@ function App() {
 				method: 'POST',
 				data: { kind, operation: 'add', ids, term_ids: [termId] },
 			});
-			assignmentSaved(response.results, { kind, termId, ids });
+			assignmentSaved(response.results, { kind, termId, operation: 'add' }, retry);
 		} catch (failure) {
 			setSelection(ids.map(String));
-			setNotice({
+			setAssignmentNotice({
 				status: 'error',
 				text:
 					failure.message || __('Could not save this change.', 'folioblocks'),
-				retry: { kind, termId, ids },
+				retry,
+				undo: undoIds.length ? { kind, termId, operation: 'remove', ids: undoIds } : null,
 			});
 			// The server may have applied the write before a connection failed.
 			setRefresh((value) => value + 1);
 			setOrganizationRefresh((value) => value + 1);
 		}
+	};
+	const undoAssignment = async ({ kind, termId, operation, ids }) => {
+		if (undoInFlight.current) return;
+		undoInFlight.current = true;
+		setUndoBusy(true);
+		const remaining = new Set(ids);
+		let failureMessage = '';
+		try {
+			for (let start = 0; start < ids.length; start += 100) {
+				const response = await apiFetch({
+					path: '/folioblocks/v1/media-library/assignments',
+					method: 'POST',
+					data: { kind, operation, ids: ids.slice(start, start + 100), term_ids: [termId] },
+				});
+				for (const entry of response.results) {
+					if (entry.status !== 'failed') remaining.delete(entry.id);
+				}
+			}
+		} catch (failure) {
+			failureMessage = failure.message;
+		} finally {
+			undoInFlight.current = false;
+			setUndoBusy(false);
+			setRefresh((value) => value + 1);
+			setOrganizationRefresh((value) => value + 1);
+		}
+		setAssignmentNotice(remaining.size
+			? {
+					status: 'error',
+					text: failureMessage || __('Could not undo all assignment changes.', 'folioblocks'),
+					undo: { kind, termId, operation, ids: [...remaining] },
+				}
+			: { status: 'success', text: __('Assignment undone.', 'folioblocks') }
+		);
 	};
 	const drag = useMediaDrag({
 		selection,
@@ -371,6 +451,7 @@ function App() {
 			!organizationLoading &&
 			!organizationError &&
 			!assignment &&
+			!undoBusy &&
 			!deletion,
 		onDrop: performDrop,
 	});
@@ -387,7 +468,7 @@ function App() {
 								? __('Add category', 'folioblocks')
 								: __('Add tag', 'folioblocks'),
 					supportsBulk: true,
-					disabled: drag.busy || loading || !!error,
+					disabled: undoBusy || drag.busy || loading || !!error,
 					callback: (items) =>
 						setAssignment({
 							kind,
@@ -397,8 +478,10 @@ function App() {
 				}))
 			)
 		: [];
+	const metadataFields = ['all', 'image'].includes(fileType) ? getCardMetadataFields(organization?.card_metadata) : [];
 	const collectionFields = [
 		...fields,
+		...metadataFields,
 		{
 			...formatField,
 			elements: formatOptions(organization?.totals?.formats, fileType, formats),
@@ -467,14 +550,37 @@ function App() {
 			</div>
 		</div>
 	);
+	const canUploadInline = supportsInlineUploader();
 	return (
 		<>
 			<header className="fbks-media-header">
 				<h1>{__('Advanced Media Library', 'folioblocks')}</h1>
-				<Button variant="secondary" href="media-new.php">
-					{__('Add Media', 'folioblocks')}
-				</Button>
+				{canUploadInline ? (
+					<Button
+						ref={uploadToggleRef}
+						variant="secondary"
+						aria-expanded={!!uploadOpen}
+						aria-controls={uploadOpen === null ? undefined : inlineUploaderId}
+						onClick={() => setUploadOpen((previous) => !previous)}
+					>
+						{__('Add Media File')}
+					</Button>
+				) : (
+					<Button variant="secondary" href="media-new.php">
+						{__('Add Media File')}
+					</Button>
+				)}
 			</header>
+			{uploadOpen !== null && (
+				<InlineUploader
+					open={uploadOpen}
+					onUploaded={refreshAfterUpload}
+					onClose={() => {
+						setUploadOpen(false);
+						uploadToggleRef.current?.focus();
+					}}
+				/>
+			)}
 			{saveError && (
 				<Notice
 					status="warning"
@@ -484,23 +590,35 @@ function App() {
 					{__('Could not save workspace preferences.', 'folioblocks')}
 				</Notice>
 			)}
+			<ColorClassFilterSwatches palette={organization?.card_metadata?.palette} />
 			{notice && (
-				<Notice
-					status={notice.status}
-					onRemove={() => setNotice(null)}
-					actions={
-						notice.retry
-							? [
-									{
-										label: __('Retry', 'folioblocks'),
-										disabled: drag.busy || loading || organizationLoading,
-										onClick: () => drag.assign(notice.retry),
-									},
-								]
-							: []
-					}
-				>
+				<Notice status={notice.status} onRemove={() => setNotice(null)}>
 					{notice.text}
+				</Notice>
+			)}
+			{assignmentNotice && (
+				<Notice
+					status={assignmentNotice.status}
+					isDismissible={!undoBusy}
+					onRemove={() => setAssignmentNotice(null)}
+					actions={[
+						...(assignmentNotice.undo && organization?.can_assign
+							? [{
+									label: __('Undo', 'folioblocks'),
+									disabled: undoBusy || drag.busy || !!assignment || !!deletion,
+									onClick: () => undoAssignment(assignmentNotice.undo),
+								}]
+							: []),
+						...(assignmentNotice.retry
+							? [{
+									label: __('Retry', 'folioblocks'),
+									disabled: undoBusy || drag.busy || loading || organizationLoading,
+									onClick: () => drag.assign(assignmentNotice.retry),
+								}]
+							: []),
+					]}
+				>
+					{assignmentNotice.text}
 				</Notice>
 			)}
 			{drag.count > 0 && (
@@ -526,16 +644,20 @@ function App() {
 								setView((previous) => ({
 									...previous,
 									page: 1,
-									filters: formatFilters(
-										formats.filter(
-											(mime) =>
-												value === 'all' ||
-												organization?.totals?.formats?.some(
-													(entry) =>
-														entry.mime === mime && entry.group === value
-												)
-										)
-									),
+									filters: [
+										...(value === 'all' || value === 'image'
+											? (previous.filters || []).filter(({ field }) => field !== 'format')
+											: []),
+										...formatFilters(
+											formats.filter(
+												(mime) =>
+													value === 'all' ||
+													organization?.totals?.formats?.some(
+														(entry) => entry.mime === mime && entry.group === value
+													)
+											)
+										),
+									],
 								}));
 							}}
 						>
@@ -613,7 +735,7 @@ function App() {
 									callback: (items) => setDeletion(items[0]),
 								},
 							]}
-							view={view}
+							view={{ ...view, fields: view.fields?.filter((id) => collectionFields.some((field) => field.id === id)) }}
 							onChangeView={changeView}
 							defaultLayouts={defaultLayouts}
 							config={mediaViewConfig}
@@ -660,6 +782,7 @@ function App() {
 					assignment={assignment}
 					organization={organization}
 					onClose={() => setAssignment(null)}
+					onStart={() => setAssignmentNotice(null)}
 					onSaved={assignmentSaved}
 				/>
 			)}

@@ -19,6 +19,8 @@ add_action( 'rest_api_init', function () {
 			'per_page' => array( 'type' => 'integer', 'default' => 50, 'minimum' => 1, 'maximum' => 100 ),
 			'search' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
 			'formats' => array( 'type' => 'array', 'default' => array(), 'maxItems' => 50, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'pattern' => '^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$' ) ),
+			'ratings' => array( 'type' => 'array', 'default' => array(), 'maxItems' => 5, 'uniqueItems' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 5 ) ),
+			'color_classes' => array( 'type' => 'array', 'default' => array(), 'maxItems' => 8, 'uniqueItems' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 8 ) ),
 			'file_type' => array( 'type' => 'string', 'enum' => array( 'all', 'image', 'video', 'audio', 'document' ), 'default' => 'all' ),
 			'orderby' => array( 'type' => 'string', 'enum' => array( 'date', 'title' ), 'default' => 'date' ),
 			'order' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ), 'default' => 'desc' ),
@@ -59,12 +61,54 @@ add_action( 'rest_api_init', function () {
 	) );
 } );
 
+/**
+ * Scan only the stored metadata records for permitted attachments. Core applies
+ * the remaining collection constraints and pagination after this intersection.
+ */
+function fbks_media_library_filter_metadata_ids( $visible, $ratings, $classes ) {
+	$settings = fbks_media_library_card_metadata_settings();
+	if ( ( $ratings && empty( $settings['rating'] ) ) || ( $classes && empty( $settings['palette'] ) ) ) {
+		return array();
+	}
+	global $wpdb;
+	$matches = array();
+	foreach ( array_chunk( $visible, 500 ) as $ids ) {
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$records = $wpdb->get_results( $wpdb->prepare(
+			"SELECT meta.post_id, meta.meta_value FROM {$wpdb->postmeta} meta
+			 INNER JOIN {$wpdb->posts} attachment ON attachment.ID = meta.post_id
+			 WHERE meta.meta_key = %s AND attachment.post_mime_type LIKE %s
+			 AND meta.post_id IN ($placeholders) ORDER BY meta.meta_id",
+			array_merge( array( FBKS_MEDIA_METADATA_META_KEY, 'image/%' ), $ids )
+		) );
+		$seen = array();
+		foreach ( $records as $record ) {
+			$id = (int) $record->post_id;
+			if ( isset( $seen[ $id ] ) ) { continue; }
+			$seen[ $id ] = true;
+			$stored = maybe_unserialize( $record->meta_value );
+			if ( ! is_array( $stored ) ) { continue; }
+			$library = fbks_normalize_library_media_metadata( $stored['library'] ?? array(), $stored['embedded'] ?? array() );
+			if ( ( ! $ratings || in_array( $library['rating'], $ratings, true ) ) &&
+				( ! $classes || in_array( $library['colorClass'], $classes, true ) ) ) {
+				$matches[] = $id;
+			}
+		}
+	}
+	return $matches;
+}
+
 function fbks_media_library_preview_items( $request ) {
 	// Repeat the feature gate for internal callers; never proxy arbitrary core params.
 	$permission = fbks_media_library_permission_check();
 	if ( is_wp_error( $permission ) ) { return $permission; }
 	$visible = fbks_media_library_visible_ids();
 	if ( is_wp_error( $visible ) ) { return $visible; }
+	$ratings = array_map( 'intval', $request['ratings'] ?? array() );
+	$classes = array_map( 'intval', $request['color_classes'] ?? array() );
+	if ( $ratings || $classes ) {
+		$visible = fbks_media_library_filter_metadata_ids( $visible, $ratings, $classes );
+	}
 	$tax_query = array( 'relation' => 'AND' );
 	foreach ( array( 'category', 'tag' ) as $kind ) {
 		$id = (int) $request[ $kind ];
@@ -123,6 +167,9 @@ function fbks_media_library_preview_items( $request ) {
 			if ( $poster_id && current_user_can( 'read_post', $poster_id ) && wp_attachment_is_image( $poster_id ) ) {
 				$item['fbks_video_poster'] = wp_get_attachment_image_url( $poster_id, 'medium_large' ) ?: '';
 			}
+		}
+		if ( 0 === strpos( $item['mime_type'], 'image/' ) && function_exists( 'fbks_current_user_can_view_media_metadata' ) ) {
+			$item['fbks_can_view_card_metadata'] = fbks_current_user_can_view_media_metadata( $item['id'] );
 		}
 		$item['fbks_can_delete'] = current_user_can( 'delete_post', $item['id'] );
 		$item['fbks_can_trash'] = fbks_media_library_can_trash( get_post( $item['id'] ) );

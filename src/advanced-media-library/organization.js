@@ -439,11 +439,13 @@ export function AssignmentDialog({
 	organization,
 	onClose,
 	onSaved,
+	onStart,
 }) {
 	const { kind, operation, ids } = assignment;
 	const [termId, setTermId] = useState('');
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
+	const completed = useRef(new Map());
 	const terms =
 		kind === 'category'
 			? flattenCategories(organization.categories)
@@ -458,25 +460,35 @@ export function AssignmentDialog({
 		event.preventDefault();
 		setBusy(true);
 		setError('');
-		const results = [];
+		onStart();
+		const target = Number(termId);
+		const previous = completed.current;
+		const pending = ids.map(Number).filter((id) => !previous.has(id) || previous.get(id).status === 'failed');
+		const context = { kind, operation, termId: target };
 		try {
-			for (let start = 0; start < ids.length; start += 100) {
+			for (let start = 0; start < pending.length; start += 100) {
 				const response = await apiFetch({
 					path: '/folioblocks/v1/media-library/assignments',
 					method: 'POST',
 					data: {
 						kind,
 						operation,
-						ids: ids.slice(start, start + 100).map(Number),
-						term_ids: [Number(termId)],
+						ids: pending.slice(start, start + 100),
+						term_ids: [target],
 					},
 				});
-				results.push(...response.results);
+				for (const entry of response.results) {
+					const earlier = previous.get(entry.id);
+					previous.set(entry.id, {
+						...entry,
+						changed: entry.changed?.length ? entry.changed : earlier?.changed || [],
+					});
+				}
 			}
-			onSaved(results);
+			onSaved([...previous.values()], context);
 			onClose();
 		} catch (failure) {
-			if (results.length) onSaved(results);
+			if (previous.size) onSaved([...previous.values()], context);
 			setError(
 				failure.message ||
 					__(
@@ -509,7 +521,7 @@ export function AssignmentDialog({
 					}
 					value={termId}
 					onChange={setTermId}
-					disabled={busy}
+					disabled={busy || completed.current.size > 0}
 					options={[
 						{ label: __('Choose…', 'folioblocks'), value: '' },
 						...terms.map((term) => ({

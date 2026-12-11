@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FolioBlocks 1.7.0\n"
+"Project-Id-Version: FolioBlocks 1.7.0-alpha\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-12-09 14:20:40+0000\n"
-"PO-Revision-Date: 2026-12-09 14:20:40+0000\n"
+"POT-Creation-Date: 2026-12-11 07:58:12+0000\n"
+"PO-Revision-Date: 2026-12-11 07:58:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -35,7 +35,7 @@ msgstr "* Blocco galleria di revisione disponibile nei piani Business e Agency."
 msgid "%1$d — %2$s"
 msgstr "%1$d — %2$s"
 
-#: src/advanced-media-library/index.js:326
+#: src/advanced-media-library/index.js:370
 #, php-format
 msgid "%1$d updated, %2$d already matched, %3$d failed."
 msgstr "%1$d aggiornati, %2$d già corrispondenti, %3$d non riusciti."
@@ -45,7 +45,12 @@ msgstr "%1$d aggiornati, %2$d già corrispondenti, %3$d non riusciti."
 msgid "%1$sIf FolioBlocks has helped you create better galleries, would you mind leaving a review? Your feedback helps other photographers and potential users find the plugin and supports its continued development.%2$s%1$s%3$s &nbsp;&middot;&nbsp; %4$s &nbsp;&middot;&nbsp; %5$s%2$s"
 msgstr "%1$sSe FolioBlocks ti ha aiutato a creare gallerie migliori, ti dispiacerebbe lasciare una recensione? Il tuo feedback aiuta altri fotografi e potenziali utenti a trovare il plug-in e ne supporta lo sviluppo continuo.%2$s%1$s%3$s  ·  %4$s  ·  %5$s%2$s"
 
-#: src/advanced-media-library/index.js:508 src/advanced-media-library/organization.js:503 src/advanced-media-library/use-media-drag.js:144
+#: src/advanced-media-library/card-metadata.js:15 src/advanced-media-library/card-metadata.js:23
+#, php-format
+msgid "%d out of 5 stars"
+msgstr "%d stelle su 5"
+
+#: src/advanced-media-library/index.js:626 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
 #, php-format
 msgid "%d selected files"
 msgstr "%d file selezionati"
@@ -141,7 +146,7 @@ msgstr "È stata inviata una sessione di selezione immagini."
 msgid "A proofing session is active or unfinished. Avoid updating this page until the client submits their selections."
 msgstr "Una sessione di selezione immagini è attiva o incompleta. Evita di aggiornare la pagina finché il cliente non invia le sue selezioni."
 
-#: includes/pro/php/media-library-organization.php:168 includes/pro/php/media-library-rest.php:73
+#: includes/pro/php/media-library-organization.php:181 includes/pro/php/media-library-rest.php:117
 msgid "A selected category or tag no longer exists."
 msgstr "Una categoria o un tag selezionato non esiste più."
 
@@ -173,7 +178,7 @@ msgstr "Aggiungi un controllo a livello di pagina che scoraggia la copia dei med
 msgid "Add a visitor-facing filter bar."
 msgstr "Aggiungi una barra filtro rivolta ai visitatori."
 
-#: src/advanced-media-library/organization.js:549
+#: src/advanced-media-library/organization.js:561
 msgid "Add assignment"
 msgstr "Aggiungi assegnazione"
 
@@ -181,7 +186,7 @@ msgstr "Aggiungi assegnazione"
 msgid "Add Background Video"
 msgstr "Aggiungi video di sfondo"
 
-#: src/advanced-media-library/index.js:387 src/advanced-media-library/organization.js:455
+#: src/advanced-media-library/index.js:468 src/advanced-media-library/organization.js:457
 msgid "Add category"
 msgstr "Aggiungi categoria"
 
@@ -217,13 +222,9 @@ msgstr "Aggiungi riga immagini"
 msgid "Add Image Stack"
 msgstr "Aggiungi pila di immagini"
 
-#: src/carousel-gallery-block/edit.js:655 src/carousel-gallery-block/edit.js:663 src/filmstrip-gallery-block/edit.js:1140 src/filmstrip-gallery-block/edit.js:1143 src/grid-gallery-block/edit.js:675 src/grid-gallery-block/edit.js:683 src/justified-gallery-block/edit.js:588 src/justified-gallery-block/edit.js:596 src/masonry-gallery-block/edit.js:587 src/masonry-gallery-block/edit.js:595
+#: src/carousel-gallery-block/edit.js:655 src/carousel-gallery-block/edit.js:663 src/filmstrip-gallery-block/edit.js:1141 src/filmstrip-gallery-block/edit.js:1144 src/grid-gallery-block/edit.js:675 src/grid-gallery-block/edit.js:683 src/justified-gallery-block/edit.js:588 src/justified-gallery-block/edit.js:596 src/masonry-gallery-block/edit.js:587 src/masonry-gallery-block/edit.js:595
 msgid "Add Images"
 msgstr "Aggiungi immagini"
-
-#: src/advanced-media-library/index.js:475
-msgid "Add Media"
-msgstr "Aggiungi media"
 
 #: includes/pro/admin/global-settings.php:1387
 msgid "Add New Watermark"
@@ -245,7 +246,7 @@ msgstr "Aggiungi angoli arrotondati."
 msgid "Add subcategory"
 msgstr "Aggiungi sottocategoria"
 
-#: src/advanced-media-library/index.js:388 src/advanced-media-library/organization.js:456
+#: src/advanced-media-library/index.js:469 src/advanced-media-library/organization.js:458
 msgid "Add tag"
 msgstr "Aggiungi tag"
 
@@ -254,7 +255,7 @@ msgstr "Aggiungi tag"
 msgid "Add to %s"
 msgstr "Aggiungi a %s"
 
-#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:473 src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1058 src/image-block/premium.js:1074 src/image-block/premium.js:1343 src/image-block/premium.js:1359 src/image-block/premium.js:1730 src/image-block/render.php:924 src/video-block/premium.js:611 src/video-block/premium.js:627 src/video-block/premium.js:847 src/video-block/render.php:324 src/video-gallery-block/premium.js:150
+#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:473 src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1057 src/image-block/premium.js:1073 src/image-block/premium.js:1342 src/image-block/premium.js:1358 src/image-block/premium.js:1733 src/image-block/render.php:924 src/video-block/premium.js:611 src/video-block/premium.js:627 src/video-block/premium.js:847 src/video-block/render.php:324 src/video-gallery-block/premium.js:150
 msgid "Add to Cart"
 msgstr "Aggiungi al carrello"
 
@@ -266,7 +267,7 @@ msgstr "Icona Aggiungi al carrello"
 msgid "Add to Cart Icon Colors"
 msgstr "Colori dell'icona Aggiungi al carrello"
 
-#: src/carousel-gallery-block/edit.js:660 src/filmstrip-gallery-block/edit.js:467 src/grid-gallery-block/edit.js:680 src/justified-gallery-block/edit.js:593 src/masonry-gallery-block/edit.js:592
+#: src/carousel-gallery-block/edit.js:660 src/filmstrip-gallery-block/edit.js:466 src/grid-gallery-block/edit.js:680 src/justified-gallery-block/edit.js:593 src/masonry-gallery-block/edit.js:592
 msgid "Add to Gallery"
 msgstr "Aggiungi alla galleria"
 
@@ -286,7 +287,7 @@ msgstr "Aggiungi video"
 msgid "Add Watermark"
 msgstr "Aggiungi filigrana"
 
-#: src/advanced-media-library/index.js:343
+#: src/advanced-media-library/index.js:388
 msgid "Adding assignment…"
 msgstr "Aggiunta assegnazione…"
 
@@ -364,7 +365,7 @@ msgstr "Azioni avanzate al clic su immagini e video: lightbox, download, prodott
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr "Controlli lightbox avanzati: temi chiaro/scuro, schermo intero, contatore immagini, zoom, didascalie, EXIF, informazioni prodotto e condivisione social"
 
-#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1001 src/advanced-media-library/editor-picker.js:305 src/advanced-media-library/index.js:473
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1001 src/advanced-media-library/editor-picker.js:311 src/advanced-media-library/index.js:557
 msgid "Advanced Media Library"
 msgstr "Libreria media avanzata"
 
@@ -388,7 +389,7 @@ msgstr "Agency"
 msgid "Alignment & Style Controls for Save & Continue and Submit buttons"
 msgstr "Controlli di allineamento e stile per i pulsanti Salva e continua e Invia"
 
-#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:29 src/fbks-helpers/filteringPremiumControls.js:226
+#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:33 src/fbks-helpers/filteringPremiumControls.js:226
 msgid "All"
 msgstr "Tutti"
 
@@ -428,7 +429,7 @@ msgstr "Consente di aprire i video in una lightbox durante la modifica."
 msgid "Alternative Text"
 msgstr "Testo alternativo"
 
-#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:264 src/fbks-helpers/imageClickActionPremiumControls.js:405 src/fbks-helpers/imageClickActionPremiumControls.js:518 src/fbks-helpers/videoLightboxControls.js:173 src/image-block/premium.js:584 src/image-block/premium.js:1138 src/image-block/premium.js:1242 src/video-block/premium.js:492 src/video-gallery-block/premium.js:133
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:264 src/fbks-helpers/imageClickActionPremiumControls.js:405 src/fbks-helpers/imageClickActionPremiumControls.js:518 src/fbks-helpers/videoLightboxControls.js:173 src/image-block/premium.js:583 src/image-block/premium.js:1137 src/image-block/premium.js:1241 src/video-block/premium.js:492 src/video-gallery-block/premium.js:133
 msgid "Always"
 msgstr "Sempre"
 
@@ -436,7 +437,7 @@ msgstr "Sempre"
 msgid "Always Display Overlay"
 msgstr "Visualizza sempre sovrapposizione"
 
-#: includes/pro/admin/media-metadata.php:295 src/image-block/premium.js:287 src/image-block/render.php:530
+#: includes/pro/admin/media-metadata.php:295 src/image-block/premium.js:286 src/image-block/render.php:530
 msgid "Aperture"
 msgstr "Apertura"
 
@@ -472,7 +473,11 @@ msgstr "Assegna più categorie alle immagini."
 msgid "Assign multiple categories to videos."
 msgstr "Assegna più categorie ai video."
 
-#: src/advanced-media-library/index.js:32
+#: src/advanced-media-library/index.js:442
+msgid "Assignment undone."
+msgstr "Assegnazione annullata."
+
+#: src/advanced-media-library/index.js:36
 msgid "Audio"
 msgstr "Audio"
 
@@ -656,7 +661,7 @@ msgstr "Spessore bordo (px)"
 msgid "Border Width (px)"
 msgstr "Spessore bordo (px)"
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:100 src/filmstrip-gallery-block/edit.js:1187
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:100 src/filmstrip-gallery-block/edit.js:1188
 msgid "Bottom"
 msgstr "In basso"
 
@@ -696,11 +701,11 @@ msgstr "Dimensioni e spaziatura pulsanti"
 msgid "Camera"
 msgstr "Fotocamera"
 
-#: src/image-block/premium.js:272 src/image-block/render.php:515
+#: src/image-block/premium.js:271 src/image-block/render.php:515
 msgid "Camera Model"
 msgstr "Modello fotocamera"
 
-#: src/advanced-media-library/delete-media.js:63 src/advanced-media-library/organization.js:180 src/advanced-media-library/organization.js:539
+#: src/advanced-media-library/delete-media.js:63 src/advanced-media-library/organization.js:180 src/advanced-media-library/organization.js:551
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -740,15 +745,15 @@ msgstr "Controlli di riproduzione del carosello: con stili personalizzati"
 msgid "Carousel Styles"
 msgstr "Stili Carousel"
 
-#: src/advanced-media-library/editor-picker.js:127 src/advanced-media-library/index.js:408 src/advanced-media-library/organization.js:34
+#: src/advanced-media-library/editor-picker.js:131 src/advanced-media-library/index.js:491 src/advanced-media-library/organization.js:34
 msgid "Categories"
 msgstr "Categorie"
 
-#: src/advanced-media-library/organization.js:507
+#: src/advanced-media-library/organization.js:519
 msgid "Category"
 msgstr "Categoria"
 
-#: src/advanced-media-library/index.js:443
+#: src/advanced-media-library/index.js:526
 #, php-format
 msgid "Category: %s ×"
 msgstr "Categoria: %s ×"
@@ -826,7 +831,7 @@ msgstr "Scegli uno stile di ombra per la miniatura video."
 msgid "Choose a light or dark appearance."
 msgstr "Scegli un aspetto chiaro o scuro."
 
-#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:92 src/image-block/premium.js:697 src/video-block/premium.js:71 src/video-gallery-block/premium.js:59
+#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:92 src/image-block/premium.js:696 src/video-block/premium.js:71 src/video-gallery-block/premium.js:59
 msgid "Choose a light or dark lightbox background."
 msgstr "Scegli uno sfondo lightbox chiaro o scuro."
 
@@ -838,7 +843,7 @@ msgstr "Scegli una presentazione chiara o scura per la pellicola."
 msgid "Choose a self-hosted video or a Vimeo video."
 msgstr "Scegli un video ospitato sul tuo sito o un video Vimeo."
 
-#: includes/pro/php/media-library-organization.php:139
+#: includes/pro/php/media-library-organization.php:152
 msgid "Choose a valid parent category outside this category’s descendants."
 msgstr "Scegli una categoria genitore valida che non sia una discendente di questa categoria."
 
@@ -958,7 +963,7 @@ msgstr "Scegli lo stile visivo della sovrapposizione video."
 msgid "Choose up to 5 social sharing sources used when Social Media is selected for lightbox or overlay content."
 msgstr "Scegli fino a 5 servizi di condivisione da usare quando selezioni Social media per il contenuto della lightbox o della sovrapposizione."
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:130 src/image-block/premium.js:739
+#: src/fbks-helpers/imageClickActionPremiumControls.js:130 src/image-block/premium.js:738
 msgid "Choose what appears below images in the lightbox."
 msgstr "Scegli cosa appare sotto le immagini nella Lightbox."
 
@@ -974,7 +979,7 @@ msgstr "Scegli cosa appare al passaggio del mouse sulle immagini."
 msgid "Choose what appears with the Video in the lightbox."
 msgstr "Scegli cosa appare con il video nella lightbox."
 
-#: includes/pro/php/block-defaults.php:463 src/carousel-gallery-block/edit.js:135 src/carousel-gallery-block/edit.js:774 src/filmstrip-gallery-block/edit.js:1233 src/grid-gallery-block/edit.js:769 src/justified-gallery-block/edit.js:158 src/justified-gallery-block/edit.js:711 src/masonry-gallery-block/edit.js:164 src/masonry-gallery-block/edit.js:710 src/modular-gallery-block/edit.js:143 src/modular-gallery-block/edit.js:1001
+#: includes/pro/php/block-defaults.php:463 src/carousel-gallery-block/edit.js:135 src/carousel-gallery-block/edit.js:774 src/filmstrip-gallery-block/edit.js:1234 src/grid-gallery-block/edit.js:769 src/justified-gallery-block/edit.js:158 src/justified-gallery-block/edit.js:711 src/masonry-gallery-block/edit.js:164 src/masonry-gallery-block/edit.js:710 src/modular-gallery-block/edit.js:143 src/modular-gallery-block/edit.js:1001
 msgid "Choose what happens when visitors click gallery images."
 msgstr "Scegli cosa succede quando i visitatori fanno clic sulle immagini della galleria."
 
@@ -998,15 +1003,15 @@ msgstr "Scegli cosa accade quando i visitatori interagiscono con le immagini del
 msgid "Choose what happens when visitors use the image product link."
 msgstr "Scegli cosa accade quando i visitatori usano il link prodotto dell’immagine."
 
-#: src/image-block/premium.js:1385
+#: src/image-block/premium.js:1384
 msgid "Choose what happens when visitors use the WooCommerce action."
 msgstr "Scegli cosa succede quando i visitatori usano l’azione WooCommerce."
 
-#: src/image-block/premium.js:1096
+#: src/image-block/premium.js:1095
 msgid "Choose what happens when visitors use this image product link."
 msgstr "Scegli cosa succede quando i visitatori usano il link prodotto di questa immagine."
 
-#: src/image-block/premium.js:1381
+#: src/image-block/premium.js:1380
 msgid "Choose what happens when visitors use this image product link. Select Inherit to follow the gallery default."
 msgstr "Scegli cosa succede quando i visitatori usano il link prodotto di questa immagine. Seleziona Eredita per seguire l’impostazione predefinita della galleria."
 
@@ -1018,15 +1023,15 @@ msgstr "Scegli quando visualizzare i controlli di navigazione."
 msgid "Choose when the link icon is displayed."
 msgstr "Scegli quando mostrare l’icona del link."
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:527 src/image-block/premium.js:1251 src/video-block/premium.js:501 src/video-gallery-block/premium.js:140
+#: src/fbks-helpers/imageClickActionPremiumControls.js:527 src/image-block/premium.js:1250 src/video-block/premium.js:501 src/video-gallery-block/premium.js:140
 msgid "Choose when to display the Add to Cart icon."
 msgstr "Scegli quando mostrare l'icona Aggiungi al carrello."
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:273 src/image-block/premium.js:593
+#: src/fbks-helpers/imageClickActionPremiumControls.js:273 src/image-block/premium.js:592
 msgid "Choose when to display the link target icon."
 msgstr "Scegli quando mostrare l’icona di destinazione del link."
 
-#: src/filmstrip-gallery-block/edit.js:1202
+#: src/filmstrip-gallery-block/edit.js:1203
 msgid "Choose where the thumbnail strip appears."
 msgstr "Scegli dove appare la striscia delle miniature."
 
@@ -1038,7 +1043,7 @@ msgstr "Scegli dove mostrare questa filigrana."
 msgid "Choose whether the link is attached to each image or an icon."
 msgstr "Scegli se il link è collegato a ogni immagine o a un’icona."
 
-#: includes/pro/php/block-defaults.php:55 src/image-block/premium.js:560
+#: includes/pro/php/block-defaults.php:55 src/image-block/premium.js:559
 msgid "Choose whether the link is attached to the image or an icon."
 msgstr "Scegli se il link è collegato all’immagine o a un’icona."
 
@@ -1054,7 +1059,7 @@ msgstr "Scegli il blocco galleria da usare per il layout. Colonne, spaziatura, a
 msgid "Choose WooCommerce products from the individual Image Block settings."
 msgstr "Scegli prodotti WooCommerce dalle impostazioni dei singoli blocchi immagine."
 
-#: src/advanced-media-library/organization.js:514
+#: src/advanced-media-library/organization.js:526
 msgid "Choose…"
 msgstr "Scegli…"
 
@@ -1137,6 +1142,10 @@ msgstr "Comprimi layout su mobile"
 #: includes/pro/admin/global-settings.php:1206 includes/pro/php/block-defaults.php:92 src/fbks-helpers/CompactColorControl.js:264
 msgid "Color"
 msgstr "Colore"
+
+#: src/advanced-media-library/card-metadata.js:40
+msgid "Color Class"
+msgstr "Classe colore"
 
 #: includes/pro/admin/proofing-sessions.php:320
 #, php-format
@@ -1232,29 +1241,33 @@ msgstr "Copia negli appunti"
 msgid "Could not delete this media file."
 msgstr "Impossibile eliminare questo file multimediale."
 
-#: src/advanced-media-library/organization.js:482
+#: src/advanced-media-library/organization.js:494
 msgid "Could not finish the assignment. Completed batches have been refreshed; retrying is safe."
 msgstr "Impossibile completare l’assegnazione. I gruppi completati sono stati aggiornati; puoi riprovare senza rischi."
 
-#: src/advanced-media-library/editor-picker.js:245 src/advanced-media-library/index.js:222
+#: src/advanced-media-library/editor-picker.js:250 src/advanced-media-library/index.js:250
 msgid "Could not load media."
 msgstr "Impossibile caricare i media."
 
-#: src/advanced-media-library/editor-picker.js:216 src/advanced-media-library/index.js:165
+#: src/advanced-media-library/editor-picker.js:220 src/advanced-media-library/index.js:180
 msgid "Could not load organization."
 msgstr "Impossibile caricare l’organizzazione."
 
-#: src/advanced-media-library/index.js:357 src/advanced-media-library/organization.js:88
+#: src/advanced-media-library/index.js:402 src/advanced-media-library/organization.js:88
 msgid "Could not save this change."
 msgstr "Impossibile salvare questa modifica."
 
-#: includes/pro/php/media-library-workspace.php:42 src/advanced-media-library/index.js:484
+#: includes/pro/php/media-library-workspace.php:42 src/advanced-media-library/index.js:590
 msgid "Could not save workspace preferences."
 msgstr "Impossibile salvare le preferenze dello spazio di lavoro."
 
 #: folioblocks.php:620
 msgid "Could not save. Please try again."
 msgstr "Impossibile salvare. Riprova."
+
+#: src/advanced-media-library/index.js:439
+msgid "Could not undo all assignment changes."
+msgstr "Impossibile annullare tutte le modifiche alle assegnazioni."
 
 #: src/fbks-helpers/imageProFeatureNotices.js:177
 msgid "Create a brighter or more cinematic presentation."
@@ -1340,7 +1353,7 @@ msgstr "Blocco immagine personalizzato utilizzato dai blocchi galleria di FolioB
 msgid "Custom Slider Orientation"
 msgstr "Orientamento personalizzato dello slider"
 
-#: includes/pro/php/block-defaults.php:54 src/image-block/premium.js:829 src/image-block/premium.js:894
+#: includes/pro/php/block-defaults.php:54 src/image-block/premium.js:828 src/image-block/premium.js:893
 msgid "Custom URL"
 msgstr "URL personalizzato"
 
@@ -1400,7 +1413,7 @@ msgstr "Personalizzato"
 msgid "Cyan"
 msgstr "Ciano"
 
-#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:107 src/filmstrip-gallery-block/premium.js:100 src/image-block/premium.js:718 src/loupe-block/premium.js:54 src/proofing-gallery-block/edit.js:217 src/video-block/premium.js:77 src/video-gallery-block/premium.js:65
+#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:107 src/filmstrip-gallery-block/premium.js:100 src/image-block/premium.js:717 src/loupe-block/premium.js:54 src/proofing-gallery-block/edit.js:217 src/video-block/premium.js:77 src/video-gallery-block/premium.js:65
 msgid "Dark"
 msgstr "Scuro"
 
@@ -1424,11 +1437,11 @@ msgstr "Comportamento predefinito dell'icona Aggiungi al carrello"
 msgid "Default Overlay"
 msgstr "Overlay predefinito"
 
-#: src/image-block/premium.js:1326
+#: src/image-block/premium.js:1325
 msgid "Default Product Click Behavior"
 msgstr "Comportamento predefinito del clic sul prodotto"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:466 src/image-block/premium.js:1322
+#: src/fbks-helpers/imageClickActionPremiumControls.js:466 src/image-block/premium.js:1321
 msgid "Default Product Link Behavior"
 msgstr "Comportamento predefinito del link prodotto"
 
@@ -1454,7 +1467,7 @@ msgstr "Eliminare “%s”? I file rimangono nella libreria. Vengono rimosse sol
 msgid "Delete category"
 msgstr "Elimina categoria"
 
-#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:611
+#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:733
 msgid "Delete permanently"
 msgstr "Elimina definitivamente"
 
@@ -1474,7 +1487,7 @@ msgstr "Elimina questa filigrana"
 msgid "Delete this watermark? This change will be saved immediately."
 msgstr "Eliminare questa filigrana? La modifica verrà salvata immediatamente."
 
-#: src/advanced-media-library/index.js:311
+#: src/advanced-media-library/index.js:348
 msgid "Deleted. Files remain in the library."
 msgstr "Eliminato. I file rimangono nella libreria."
 
@@ -1554,7 +1567,7 @@ msgstr "Disabilita clic destro sulla pagina"
 msgid "Disable Right-Click on Page/Post"
 msgstr "Disabilita clic destro su pagina/articolo"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:503 src/image-block/premium.js:1230 src/video-block/premium.js:481 src/video-gallery-block/premium.js:125
+#: src/fbks-helpers/imageClickActionPremiumControls.js:503 src/image-block/premium.js:1229 src/video-block/premium.js:481 src/video-gallery-block/premium.js:125
 msgid "Display Add to Cart Icon"
 msgstr "Mostra icona Aggiungi al carrello"
 
@@ -1578,7 +1591,7 @@ msgstr "Visualizza le categorie di filtro nelle sovrapposizioni video"
 msgid "Display gallery images in random order."
 msgstr "Mostra le immagini della galleria in ordine casuale."
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:394 src/image-block/premium.js:1130
+#: src/fbks-helpers/imageClickActionPremiumControls.js:394 src/image-block/premium.js:1129
 msgid "Display Image Download Icon"
 msgstr "Mostra icona di download dell'immagine"
 
@@ -1586,7 +1599,7 @@ msgstr "Mostra icona di download dell'immagine"
 msgid "Display images in a filmstrip gallery."
 msgstr "Mostra le immagini in una galleria a pellicola."
 
-#: includes/pro/php/block-defaults.php:56 src/fbks-helpers/imageClickActionPremiumControls.js:252 src/fbks-helpers/videoLightboxControls.js:158 src/image-block/premium.js:572
+#: includes/pro/php/block-defaults.php:56 src/fbks-helpers/imageClickActionPremiumControls.js:252 src/fbks-helpers/videoLightboxControls.js:158 src/image-block/premium.js:571
 msgid "Display Link Target Icon"
 msgstr "Mostra icona di destinazione del link"
 
@@ -1650,7 +1663,7 @@ msgstr "Mostra il contenuto dell’overlay sopra una sfumatura delicata nella pa
 msgid "Displays videos in a responsive grid with thumbnails, titles, and lightbox playback."
 msgstr "Mostra i video in una griglia responsive con miniature, titoli e riproduzione in Lightbox."
 
-#: src/advanced-media-library/index.js:33
+#: src/advanced-media-library/index.js:37
 msgid "Documents"
 msgstr "Documenti"
 
@@ -1678,7 +1691,7 @@ msgstr "Colore icona download"
 msgid "Download Icon Colors"
 msgstr "Colori dell'icona di download"
 
-#: src/filmstrip-gallery-block/render.php:927 src/image-block/premium.js:1557 src/image-block/render.php:964
+#: src/filmstrip-gallery-block/render.php:927 src/image-block/premium.js:1556 src/image-block/render.php:964
 msgid "Download Image"
 msgstr "Scarica immagine"
 
@@ -1698,7 +1711,7 @@ msgstr "Posizione iniziale del cursore (%)"
 msgid "Dramatic"
 msgstr "Drammatico"
 
-#: src/advanced-media-library/index.js:509
+#: src/advanced-media-library/index.js:627
 msgid "Drop onto a category or tag to add an assignment."
 msgstr "Rilascia su una categoria o un tag per aggiungere un’assegnazione."
 
@@ -1738,11 +1751,11 @@ msgstr "Modifica"
 msgid "Edit category"
 msgstr "Modifica categoria"
 
-#: src/image-block/premium.js:886
+#: src/image-block/premium.js:885
 msgid "Edit Custom URL"
 msgstr "Modifica URL personalizzato"
 
-#: src/image-block/premium.js:978
+#: src/image-block/premium.js:977
 msgid "Edit Page/Post Link"
 msgstr "Modifica link pagina/articolo"
 
@@ -1750,7 +1763,7 @@ msgstr "Modifica link pagina/articolo"
 msgid "Edit tag"
 msgstr "Modifica tag"
 
-#: src/image-block/premium.js:1021
+#: src/image-block/premium.js:1020
 msgid "Edit WooCommerce Product"
 msgstr "Modifica prodotto WooCommerce"
 
@@ -1838,7 +1851,7 @@ msgstr "Abilita filtri della galleria"
 msgid "Enable Hearts"
 msgstr "Abilita cuori"
 
-#: includes/pro/php/block-defaults.php:173 includes/pro/php/block-defaults.php:217 src/fbks-helpers/imageClickActionPremiumControls.js:330 src/image-block/premium.js:786
+#: includes/pro/php/block-defaults.php:173 includes/pro/php/block-defaults.php:217 src/fbks-helpers/imageClickActionPremiumControls.js:330 src/image-block/premium.js:785
 msgid "Enable Image Downloads"
 msgstr "Abilita download immagini"
 
@@ -1854,7 +1867,7 @@ msgstr "Abilita il filtro immagini con categorie."
 msgid "Enable Lazy Load of Images"
 msgstr "Abilita lazy load delle immagini"
 
-#: includes/pro/php/block-defaults.php:469 src/fbks-helpers/imageClickActionPremiumControls.js:281 src/fbks-helpers/imageClickActionPremiumControls.js:423 src/fbks-helpers/imageClickActionPremiumControls.js:534 src/image-block/premium.js:601 src/image-block/premium.js:1157 src/image-block/premium.js:1258
+#: includes/pro/php/block-defaults.php:469 src/fbks-helpers/imageClickActionPremiumControls.js:281 src/fbks-helpers/imageClickActionPremiumControls.js:423 src/fbks-helpers/imageClickActionPremiumControls.js:534 src/image-block/premium.js:600 src/image-block/premium.js:1156 src/image-block/premium.js:1257
 msgid "Enable Lightbox"
 msgstr "Abilita Lightbox"
 
@@ -1866,7 +1879,7 @@ msgstr "Abilita lightbox insieme al download"
 msgid "Enable Lightbox in Editor"
 msgstr "Abilita Lightbox nell'editor"
 
-#: includes/pro/php/block-defaults.php:63 src/fbks-helpers/imageClickActionPremiumControls.js:150 src/image-block/premium.js:745
+#: includes/pro/php/block-defaults.php:63 src/fbks-helpers/imageClickActionPremiumControls.js:150 src/image-block/premium.js:744
 msgid "Enable Lightbox Zoom"
 msgstr "Abilita zoom della lightbox"
 
@@ -1922,7 +1935,7 @@ msgstr "Ti piacciono i FolioBlocks?"
 msgid "Enter"
 msgstr "Inserisci"
 
-#: includes/pro/php/media-library-organization.php:133
+#: includes/pro/php/media-library-organization.php:146
 msgid "Enter a name."
 msgstr "Inserisci un nome."
 
@@ -1954,7 +1967,7 @@ msgstr "Inserisci un URL valido di YouTube, Vimeo o di un video ospitato sul tuo
 msgid "EXIF Data"
 msgstr "Dati EXIF"
 
-#: src/image-block/premium.js:312
+#: src/image-block/premium.js:311
 msgid "EXIF DATA"
 msgstr "DATI EXIF"
 
@@ -1970,7 +1983,7 @@ msgstr "Supporto dei metadati EXIF nelle sovrapposizioni/lightbox e sincronizzaz
 msgid "EXIF Metadata Support: EXIF fields displayed in the Image Block inspector"
 msgstr "Supporto dei metadati EXIF: campi EXIF nell’ispettore di Image Block"
 
-#: src/advanced-media-library/organization.js:532
+#: src/advanced-media-library/organization.js:544
 msgid "Existing category and tag assignments are preserved."
 msgstr "Le assegnazioni esistenti di categorie e tag vengono mantenute."
 
@@ -2015,7 +2028,7 @@ msgstr "Mostra in dissolvenza un overlay pulito del titolo al passaggio del mous
 msgid "Feedback"
 msgstr "Feedback"
 
-#: src/advanced-media-library/index.js:517
+#: src/advanced-media-library/index.js:635
 msgid "File Types"
 msgstr "Tipi di file"
 
@@ -2023,7 +2036,7 @@ msgstr "Tipi di file"
 msgid "Filmstrip Color Mode"
 msgstr "Modalità colore pellicola"
 
-#: includes/pro/php/icon-registration.php:28 src/filmstrip-gallery-block/block.json:6 src/filmstrip-gallery-block/edit.js:745
+#: includes/pro/php/icon-registration.php:28 src/filmstrip-gallery-block/block.json:6 src/filmstrip-gallery-block/edit.js:744
 msgid "Filmstrip Gallery"
 msgstr "Galleria a pellicola"
 
@@ -2031,7 +2044,7 @@ msgstr "Galleria a pellicola"
 msgid "Filmstrip Gallery Block"
 msgstr "Blocco galleria a pellicola"
 
-#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1150
+#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1151
 msgid "Filmstrip Gallery Settings"
 msgstr "Impostazioni di Filmstrip Gallery"
 
@@ -2039,7 +2052,7 @@ msgstr "Impostazioni di Filmstrip Gallery"
 msgid "Filmstrip Playback and Display"
 msgstr "Riproduzione e visualizzazione della pellicola"
 
-#: src/filmstrip-gallery-block/edit.js:1052 src/filmstrip-gallery-block/render.php:1074
+#: src/filmstrip-gallery-block/edit.js:1053 src/filmstrip-gallery-block/render.php:1074
 msgid "Filmstrip thumbnails"
 msgstr "Miniature Filmstrip"
 
@@ -2059,7 +2072,7 @@ msgstr "Colori barra filtro"
 msgid "Filter by star rating"
 msgstr "Filtra per valutazione a stelle"
 
-#: src/fbks-helpers/filteringPremiumControls.js:177 src/image-block/premium.js:1456 src/video-block/premium.js:399
+#: src/fbks-helpers/filteringPremiumControls.js:177 src/image-block/premium.js:1455 src/video-block/premium.js:399
 msgid "Filter Categories"
 msgstr "Categorie filtro"
 
@@ -2087,7 +2100,7 @@ msgstr "Modalità contrassegni"
 msgid "Flagged"
 msgstr "Contrassegnata"
 
-#: includes/pro/admin/media-metadata.php:293 src/image-block/premium.js:277 src/image-block/render.php:520
+#: includes/pro/admin/media-metadata.php:293 src/image-block/premium.js:276 src/image-block/render.php:520
 msgid "Focal Length"
 msgstr "Lunghezza focale"
 
@@ -2187,7 +2200,7 @@ msgstr "galleria"
 msgid "Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr "Azioni al clic nella galleria: riproduci video in una lightbox o collega immagini a download, prodotti WooCommerce, file multimediali, URL personalizzati e pagine/articoli"
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:762 src/filmstrip-gallery-block/edit.js:1221 src/grid-gallery-block/edit.js:749 src/justified-gallery-block/edit.js:699 src/masonry-gallery-block/edit.js:693 src/modular-gallery-block/edit.js:991 src/video-gallery-block/edit.js:535
+#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:762 src/filmstrip-gallery-block/edit.js:1222 src/grid-gallery-block/edit.js:749 src/justified-gallery-block/edit.js:699 src/masonry-gallery-block/edit.js:693 src/modular-gallery-block/edit.js:991 src/video-gallery-block/edit.js:535
 msgid "Gallery Click Settings"
 msgstr "Impostazioni clic galleria"
 
@@ -2199,7 +2212,7 @@ msgstr "Stili clic galleria"
 msgid "Gallery Filtering"
 msgstr "Filtraggio della galleria"
 
-#: src/image-block/premium.js:1445 src/video-block/premium.js:388
+#: src/image-block/premium.js:1444 src/video-block/premium.js:388
 msgid "Gallery Filtering Categories"
 msgstr "Categorie di filtraggio della galleria"
 
@@ -2211,7 +2224,7 @@ msgstr "Impostazioni del filtro galleria"
 msgid "Gallery Filtering Styles"
 msgstr "Stili filtro galleria"
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:817 src/fbks-helpers/imageProFeatureNotices.js:49 src/filmstrip-gallery-block/edit.js:1295 src/grid-gallery-block/edit.js:816 src/justified-gallery-block/edit.js:756 src/masonry-gallery-block/edit.js:758 src/modular-gallery-block/edit.js:1045 src/video-gallery-block/edit.js:572 src/video-gallery-block/edit.js:578
+#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:817 src/fbks-helpers/imageProFeatureNotices.js:49 src/filmstrip-gallery-block/edit.js:1296 src/grid-gallery-block/edit.js:816 src/justified-gallery-block/edit.js:756 src/masonry-gallery-block/edit.js:758 src/modular-gallery-block/edit.js:1045 src/video-gallery-block/edit.js:572 src/video-gallery-block/edit.js:578
 msgid "Gallery Hover Settings"
 msgstr "Impostazioni hover galleria"
 
@@ -2243,11 +2256,11 @@ msgstr "Password della galleria"
 msgid "Gallery Password"
 msgstr "Password della galleria"
 
-#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1329
+#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1330
 msgid "Gallery Styles"
 msgstr "Stili galleria"
 
-#: src/filmstrip-gallery-block/edit.js:1088 src/filmstrip-gallery-block/render.php:1095
+#: src/filmstrip-gallery-block/edit.js:1089 src/filmstrip-gallery-block/render.php:1095
 msgid "Gallery thumbnail"
 msgstr "Miniatura galleria"
 
@@ -2379,7 +2392,7 @@ msgstr "Aiuta i visitatori a trovare rapidamente i video che li interessano."
 msgid "Hide EXIF fields that do not have a value."
 msgstr "Nascondi i campi EXIF senza valore."
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:172 src/image-block/premium.js:769
+#: src/fbks-helpers/imageClickActionPremiumControls.js:172 src/image-block/premium.js:768
 msgid "Hide EXIF rows that do not have a value."
 msgstr "Nascondi le righe EXIF senza valore."
 
@@ -2387,7 +2400,7 @@ msgstr "Nascondi le righe EXIF senza valore."
 msgid "Hide Password"
 msgstr "Nascondi password"
 
-#: includes/pro/php/block-defaults.php:68 src/fbks-helpers/imageClickActionPremiumControls.js:166 src/fbks-helpers/imageHoverActionPremiumControls.js:291 src/image-block/premium.js:763
+#: includes/pro/php/block-defaults.php:68 src/fbks-helpers/imageClickActionPremiumControls.js:166 src/fbks-helpers/imageHoverActionPremiumControls.js:291 src/image-block/premium.js:762
 msgid "Hide Unknown EXIF Fields"
 msgstr "Nascondi campi EXIF sconosciuti"
 
@@ -2447,7 +2460,7 @@ msgstr "https://vimeo.com/12345678"
 msgid "I already did"
 msgstr "L'ho già fatto"
 
-#: includes/pro/php/block-defaults.php:55 src/carousel-gallery-block/premium.js:378 src/fbks-helpers/imageClickActionPremiumControls.js:203 src/fbks-helpers/imageClickStylePremiumControls.js:57 src/fbks-helpers/videoLightboxControls.js:142 src/image-block/premium.js:520 src/video-block/premium.js:772 src/video-gallery-block/premium.js:492
+#: includes/pro/php/block-defaults.php:55 src/carousel-gallery-block/premium.js:378 src/fbks-helpers/imageClickActionPremiumControls.js:203 src/fbks-helpers/imageClickStylePremiumControls.js:57 src/fbks-helpers/videoLightboxControls.js:142 src/image-block/premium.js:519 src/video-block/premium.js:772 src/video-gallery-block/premium.js:492
 msgid "Icon"
 msgstr "Icona"
 
@@ -2475,7 +2488,7 @@ msgstr "Didascalia immagine"
 msgid "Image Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr "Azioni al clic sulle immagini: riproduci video in una lightbox o collega immagini a download, prodotti WooCommerce, file multimediali, URL personalizzati e pagine/articoli"
 
-#: includes/pro/php/block-defaults.php:54 src/carousel-gallery-block/edit.js:766 src/filmstrip-gallery-block/edit.js:1225 src/grid-gallery-block/edit.js:756 src/image-block/edit.js:1265 src/justified-gallery-block/edit.js:703 src/masonry-gallery-block/edit.js:697 src/modular-gallery-block/edit.js:995
+#: includes/pro/php/block-defaults.php:54 src/carousel-gallery-block/edit.js:766 src/filmstrip-gallery-block/edit.js:1226 src/grid-gallery-block/edit.js:756 src/image-block/edit.js:1265 src/justified-gallery-block/edit.js:703 src/masonry-gallery-block/edit.js:697 src/modular-gallery-block/edit.js:995
 msgid "Image Click Behavior"
 msgstr "Comportamento clic immagine"
 
@@ -2483,7 +2496,7 @@ msgstr "Comportamento clic immagine"
 msgid "Image Click Settings"
 msgstr "Impostazioni clic immagine"
 
-#: includes/pro/php/block-defaults.php:242 src/image-block/premium.js:352
+#: includes/pro/php/block-defaults.php:242 src/image-block/premium.js:351
 msgid "Image Click Styles"
 msgstr "Stili clic immagine"
 
@@ -2523,11 +2536,11 @@ msgstr "Riga di immagini"
 msgid "Image Stack"
 msgstr "Pila di immagini"
 
-#: includes/pro/php/block-defaults.php:51 src/image-block/premium.js:1503
+#: includes/pro/php/block-defaults.php:51 src/image-block/premium.js:1502
 msgid "Image Styles"
 msgstr "Stili immagine"
 
-#: src/image-block/premium.js:107
+#: src/image-block/premium.js:106
 msgid "Image text and EXIF data refreshed from the Media Library."
 msgstr "Testo dell’immagine e dati EXIF aggiornati dalla Libreria media."
 
@@ -2535,15 +2548,15 @@ msgstr "Testo dell’immagine e dati EXIF aggiornati dalla Libreria media."
 msgid "Image Title"
 msgstr "Titolo immagine"
 
-#: includes/pro/admin/proofing-sessions.php:462 src/advanced-media-library/index.js:30
+#: includes/pro/admin/proofing-sessions.php:462 src/advanced-media-library/index.js:34
 msgid "Images"
 msgstr "Immagini"
 
-#: src/image-block/premium.js:418
+#: src/image-block/premium.js:417
 msgid "Images without a selected page or post will not be linked."
 msgstr "Le immagini senza una pagina o un articolo selezionato non verranno collegate."
 
-#: src/image-block/premium.js:841 src/image-block/premium.js:908
+#: src/image-block/premium.js:840 src/image-block/premium.js:907
 msgid "Images without a URL will not be linked."
 msgstr "Le immagini senza URL non verranno collegate."
 
@@ -2587,11 +2600,11 @@ msgstr "In sessione"
 msgid "Inactive Item Colors"
 msgstr "Colori elemento inattivo"
 
-#: src/image-block/premium.js:1051 src/image-block/premium.js:1336 src/video-block/premium.js:604
+#: src/image-block/premium.js:1050 src/image-block/premium.js:1335 src/video-block/premium.js:604
 msgid "Inherit (Gallery Default)"
 msgstr "Eredita (predefinito galleria)"
 
-#: src/image-block/premium.js:709
+#: src/image-block/premium.js:708
 msgid "Inherit Gallery"
 msgstr "Eredita Galleria"
 
@@ -2607,7 +2620,7 @@ msgstr "Richiesta non valida"
 msgid "Invalid review action."
 msgstr "Azione di revisione non valida."
 
-#: includes/pro/admin/media-metadata.php:296 src/image-block/premium.js:292 src/image-block/render.php:535
+#: includes/pro/admin/media-metadata.php:296 src/image-block/premium.js:291 src/image-block/render.php:535
 msgid "ISO"
 msgstr "ISO"
 
@@ -2733,7 +2746,7 @@ msgstr "Immagini della galleria a caricamento lento."
 msgid "Lazy-load videos and thumbnails."
 msgstr "Video e miniature a caricamento lento."
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:72 src/carousel-gallery-block/premium.js:210 src/carousel-gallery-block/premium.js:270 src/fbks-helpers/filteringPremiumControls.js:164 src/filmstrip-gallery-block/edit.js:1191 src/proofing-gallery-block/edit.js:185
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:72 src/carousel-gallery-block/premium.js:210 src/carousel-gallery-block/premium.js:270 src/fbks-helpers/filteringPremiumControls.js:164 src/filmstrip-gallery-block/edit.js:1192 src/proofing-gallery-block/edit.js:185
 msgid "Left"
 msgstr "Sinistra"
 
@@ -2749,7 +2762,7 @@ msgstr "Consenti ai clienti di selezionare, approvare e commentare immagini in u
 msgid "Let visitors zoom into lightbox images."
 msgstr "Consenti ai visitatori di ingrandire le immagini nella lightbox."
 
-#: src/image-block/premium.js:751
+#: src/image-block/premium.js:750
 msgid "Let visitors zoom into this image in the lightbox."
 msgstr "Consenti ai visitatori di ingrandire questa immagine nella lightbox."
 
@@ -2761,7 +2774,7 @@ msgstr "Maiuscole/minuscole"
 msgid "Letter spacing"
 msgstr "Spaziatura lettere"
 
-#: src/advanced-media-library/index.js:562
+#: src/advanced-media-library/index.js:684
 msgid "Library totals"
 msgstr "Totali della libreria"
 
@@ -2769,7 +2782,7 @@ msgstr "Totali della libreria"
 msgid "Lift"
 msgstr "Sollevamento"
 
-#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:103 src/fbks-helpers/overlayTypographyControls.js:46 src/filmstrip-gallery-block/premium.js:96 src/image-block/premium.js:714 src/loupe-block/premium.js:50 src/proofing-gallery-block/edit.js:213 src/video-block/premium.js:76 src/video-gallery-block/premium.js:64
+#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:103 src/fbks-helpers/overlayTypographyControls.js:46 src/filmstrip-gallery-block/premium.js:96 src/image-block/premium.js:713 src/loupe-block/premium.js:50 src/proofing-gallery-block/edit.js:213 src/video-block/premium.js:76 src/video-gallery-block/premium.js:64
 msgid "Light"
 msgstr "Chiaro"
 
@@ -2789,7 +2802,7 @@ msgstr "Lightbox"
 msgid "Lightbox appearance"
 msgstr "Aspetto lightbox"
 
-#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:91 src/image-block/premium.js:696 src/video-block/premium.js:61 src/video-gallery-block/premium.js:49
+#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:91 src/image-block/premium.js:695 src/video-block/premium.js:61 src/video-gallery-block/premium.js:49
 msgid "Lightbox Appearance"
 msgstr "Aspetto della scatola luminosa"
 
@@ -2797,7 +2810,7 @@ msgstr "Aspetto della scatola luminosa"
 msgid "Lightbox content"
 msgstr "Contenuto lightbox"
 
-#: includes/pro/php/block-defaults.php:62 src/fbks-helpers/imageClickActionPremiumControls.js:114 src/image-block/premium.js:723 src/video-block/premium.js:149 src/video-gallery-block/premium.js:242
+#: includes/pro/php/block-defaults.php:62 src/fbks-helpers/imageClickActionPremiumControls.js:114 src/image-block/premium.js:722 src/video-block/premium.js:149 src/video-gallery-block/premium.js:242
 msgid "Lightbox Content"
 msgstr "Contenuto Lightbox"
 
@@ -2833,19 +2846,19 @@ msgstr "Altezza riga"
 msgid "Link gallery videos to WooCommerce products."
 msgstr "Collega i video della galleria a prodotti WooCommerce."
 
-#: includes/pro/php/block-defaults.php:175 includes/pro/php/block-defaults.php:219 src/fbks-helpers/imageClickActionPremiumControls.js:338 src/image-block/premium.js:794
+#: includes/pro/php/block-defaults.php:175 includes/pro/php/block-defaults.php:219 src/fbks-helpers/imageClickActionPremiumControls.js:338 src/image-block/premium.js:793
 msgid "Link Image to Custom URL"
 msgstr "Collega immagine a URL personalizzato"
 
-#: includes/pro/php/block-defaults.php:174 includes/pro/php/block-defaults.php:218 src/fbks-helpers/imageClickActionPremiumControls.js:334 src/image-block/premium.js:790
+#: includes/pro/php/block-defaults.php:174 includes/pro/php/block-defaults.php:218 src/fbks-helpers/imageClickActionPremiumControls.js:334 src/image-block/premium.js:789
 msgid "Link Image to Media File"
 msgstr "Collega immagine al file media"
 
-#: includes/pro/php/block-defaults.php:176 includes/pro/php/block-defaults.php:220 src/fbks-helpers/imageClickActionPremiumControls.js:342 src/image-block/premium.js:798
+#: includes/pro/php/block-defaults.php:176 includes/pro/php/block-defaults.php:220 src/fbks-helpers/imageClickActionPremiumControls.js:342 src/image-block/premium.js:797
 msgid "Link Image to Page/Post"
 msgstr "Collega immagine a pagina/articolo"
 
-#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:199 src/fbks-helpers/videoLightboxControls.js:138 src/image-block/premium.js:516
+#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:199 src/fbks-helpers/videoLightboxControls.js:138 src/image-block/premium.js:515
 msgid "Link Target"
 msgstr "Destinazione link"
 
@@ -2877,7 +2890,7 @@ msgstr "Collegamento a file multimediali, URL personalizzati, pagine o post."
 msgid "Link videos to WooCommerce products."
 msgstr "Collega video ai prodotti WooCommerce."
 
-#: src/image-block/premium.js:412
+#: src/image-block/premium.js:411
 msgid "Linked Page or Post"
 msgstr "Pagina o articolo collegato"
 
@@ -2897,7 +2910,7 @@ msgstr "Miniature in vista elenco"
 msgid "Loading latest news..."
 msgstr "Caricamento delle ultime notizie..."
 
-#: src/advanced-media-library/index.js:464 src/advanced-media-library/video-preview.js:186
+#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:547 src/advanced-media-library/video-preview.js:186
 msgid "Loading media…"
 msgstr "Caricamento media…"
 
@@ -2949,7 +2962,7 @@ msgstr "Ingrandimento"
 msgid "Magnify part of an image with a circular loupe."
 msgstr "Ingrandisci una parte dell'immagine con una loupe circolare."
 
-#: src/filmstrip-gallery-block/edit.js:1154
+#: src/filmstrip-gallery-block/edit.js:1155
 msgid "Main Image Resolution"
 msgstr "Risoluzione immagine principale"
 
@@ -3018,7 +3031,7 @@ msgstr "Forse più tardi"
 msgid "Media categories"
 msgstr "Categorie media"
 
-#: src/advanced-media-library/index.js:591
+#: src/advanced-media-library/index.js:713
 msgid "Media collection"
 msgstr "Raccolta media"
 
@@ -3026,7 +3039,7 @@ msgstr "Raccolta media"
 msgid "Media Color Class"
 msgstr "Classe di colore del media"
 
-#: includes/pro/php/media-library-rest.php:163
+#: includes/pro/php/media-library-rest.php:210
 msgid "Media deletion settings changed. Refresh and try again."
 msgstr "Le impostazioni di eliminazione dei media sono cambiate. Aggiorna e riprova."
 
@@ -3054,15 +3067,15 @@ msgstr "I metadati dei media richiedono un piano Business o Agency."
 msgid "Media Metadata settings are unavailable."
 msgstr "Le impostazioni dei metadati dei media non sono disponibili."
 
-#: src/advanced-media-library/index.js:679
+#: src/advanced-media-library/index.js:802
 msgid "Media moved to the Trash."
 msgstr "Media spostato nel cestino."
 
-#: src/advanced-media-library/index.js:516
+#: src/advanced-media-library/index.js:634
 msgid "Media navigation"
 msgstr "Navigazione media"
 
-#: src/advanced-media-library/index.js:678
+#: src/advanced-media-library/index.js:801
 msgid "Media permanently deleted."
 msgstr "Media eliminato definitivamente."
 
@@ -3082,6 +3095,10 @@ msgstr "Valutazione del media"
 msgid "Media tags"
 msgstr "Tag media"
 
+#: src/advanced-media-library/index.js:164
+msgid "Media uploaded."
+msgstr "File multimediali caricati."
+
 #: includes/pro/admin/media-metadata.php:368
 msgid "Media values are editable. Embedded originals remain unchanged."
 msgstr "I valori dei media sono modificabili. Gli originali incorporati rimangono invariati."
@@ -3090,11 +3107,11 @@ msgstr "I valori dei media sono modificabili. Gli originali incorporati rimangon
 msgid "Medium"
 msgstr "Medio"
 
-#: src/image-block/premium.js:108
+#: src/image-block/premium.js:107
 msgid "Metadata could not be refreshed from the Media Library."
 msgstr "Impossibile aggiornare i metadati dalla Libreria media."
 
-#: src/image-block/premium.js:106
+#: src/image-block/premium.js:105
 msgid "Metadata could not be synced to the Media Library."
 msgstr "Impossibile sincronizzare i metadati con il Catalogo multimediale."
 
@@ -3102,7 +3119,7 @@ msgstr "Impossibile sincronizzare i metadati con il Catalogo multimediale."
 msgid "Metadata Import"
 msgstr "Importazione metadati"
 
-#: src/image-block/premium.js:105
+#: src/image-block/premium.js:104
 msgid "Metadata synced to the Media Library."
 msgstr "Metadati sincronizzati con il Catalogo multimediale."
 
@@ -3155,7 +3172,7 @@ msgstr "Modular Gallery Block (solo Pro - tutti i piani)"
 msgid "Move “%s” to the Trash? You can restore it from the WordPress Media Library."
 msgstr "Spostare “%s” nel cestino? Puoi ripristinarlo dalla libreria media di WordPress."
 
-#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:610
+#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:732
 msgid "Move to Trash"
 msgstr "Sposta nel cestino"
 
@@ -3187,7 +3204,7 @@ msgstr "Mai"
 msgid "Next"
 msgstr "Avanti"
 
-#: src/filmstrip-gallery-block/edit.js:789 src/filmstrip-gallery-block/render.php:822
+#: src/filmstrip-gallery-block/edit.js:788 src/filmstrip-gallery-block/render.php:822
 msgid "Next image"
 msgstr "Immagine successiva"
 
@@ -3195,7 +3212,7 @@ msgstr "Immagine successiva"
 msgid "Next slide"
 msgstr "Slide successiva"
 
-#: src/filmstrip-gallery-block/edit.js:1108 src/filmstrip-gallery-block/edit.js:1120 src/filmstrip-gallery-block/render.php:1108 src/filmstrip-gallery-block/render.php:1119
+#: src/filmstrip-gallery-block/edit.js:1109 src/filmstrip-gallery-block/edit.js:1121 src/filmstrip-gallery-block/render.php:1108 src/filmstrip-gallery-block/render.php:1119
 msgid "Next thumbnail"
 msgstr "Miniatura successiva"
 
@@ -3259,7 +3276,7 @@ msgstr "Nessun font del tema trovato. Aggiungi famiglie di font in theme.json o 
 msgid "No Thumbnail Selected"
 msgstr "Nessuna miniatura selezionata"
 
-#: includes/pro/php/block-defaults.php:54 includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:65 includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:93 includes/pro/php/block-defaults.php:95 includes/pro/php/block-defaults.php:103 includes/pro/php/block-defaults.php:171 includes/pro/php/block-defaults.php:215 includes/pro/php/block-defaults.php:224 includes/pro/php/block-defaults.php:487 src/carousel-gallery-block/edit.js:635 src/fbks-helpers/CompactColorControl.js:227 src/fbks-helpers/ImageStyleControl.js:93 src/fbks-helpers/imageClickActionPremiumControls.js:36 src/fbks-helpers/imageClickActionPremiumControls.js:256 src/fbks-helpers/imageClickActionPremiumControls.js:510 src/fbks-helpers/imageHoverActionPremiumControls.js:13 src/fbks-helpers/imageHoverActionPremiumControls.js:30 src/fbks-helpers/watermarkOverlayControls.js:245 src/filmstrip-gallery-block/edit.js:698 src/grid-gallery-block/edit.js:559 src/image-block/edit.js:1042 src/image-block/premium.js:576 src/image-block/premium.js:657 src/image-block/premium.js:1234 src/justified-gallery-block/edit.js:568 src/masonry-gallery-block/edit.js:567 src/modular-gallery-block/edit.js:886 src/video-block/edit.js:924 src/video-block/premium.js:34 src/video-gallery-block/edit.js:602 src/video-gallery-block/premium.js:28
+#: includes/pro/php/block-defaults.php:54 includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:65 includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:93 includes/pro/php/block-defaults.php:95 includes/pro/php/block-defaults.php:103 includes/pro/php/block-defaults.php:171 includes/pro/php/block-defaults.php:215 includes/pro/php/block-defaults.php:224 includes/pro/php/block-defaults.php:487 src/carousel-gallery-block/edit.js:635 src/fbks-helpers/CompactColorControl.js:227 src/fbks-helpers/ImageStyleControl.js:93 src/fbks-helpers/imageClickActionPremiumControls.js:36 src/fbks-helpers/imageClickActionPremiumControls.js:256 src/fbks-helpers/imageClickActionPremiumControls.js:510 src/fbks-helpers/imageHoverActionPremiumControls.js:13 src/fbks-helpers/imageHoverActionPremiumControls.js:30 src/fbks-helpers/watermarkOverlayControls.js:245 src/filmstrip-gallery-block/edit.js:697 src/grid-gallery-block/edit.js:559 src/image-block/edit.js:1042 src/image-block/premium.js:575 src/image-block/premium.js:656 src/image-block/premium.js:1233 src/justified-gallery-block/edit.js:568 src/masonry-gallery-block/edit.js:567 src/modular-gallery-block/edit.js:886 src/video-block/edit.js:924 src/video-block/premium.js:34 src/video-gallery-block/edit.js:602 src/video-gallery-block/premium.js:28
 msgid "None"
 msgstr "Nessuno"
 
@@ -3287,15 +3304,15 @@ msgstr "Numero di giorni di conservazione delle sessioni di selezione in visuali
 msgid "Offer downloads or connect WooCommerce products."
 msgstr "Offri download o connetti prodotti WooCommerce."
 
-#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:260 src/fbks-helpers/imageClickActionPremiumControls.js:401 src/fbks-helpers/imageClickActionPremiumControls.js:514 src/fbks-helpers/videoLightboxControls.js:169 src/image-block/premium.js:580 src/image-block/premium.js:1134 src/image-block/premium.js:1238 src/video-block/premium.js:488 src/video-gallery-block/premium.js:129
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:260 src/fbks-helpers/imageClickActionPremiumControls.js:401 src/fbks-helpers/imageClickActionPremiumControls.js:514 src/fbks-helpers/videoLightboxControls.js:169 src/image-block/premium.js:579 src/image-block/premium.js:1133 src/image-block/premium.js:1237 src/video-block/premium.js:488 src/video-gallery-block/premium.js:129
 msgid "On Hover"
 msgstr "Al passaggio del mouse"
 
-#: src/advanced-media-library/organization.js:524
+#: src/advanced-media-library/organization.js:536
 msgid "Only the selected direct assignment is removed. Membership through subcategories is preserved."
 msgstr "Viene rimossa solo l’assegnazione diretta selezionata. L’appartenenza tramite sottocategorie viene mantenuta."
 
-#: src/advanced-media-library/organization.js:528
+#: src/advanced-media-library/organization.js:540
 msgid "Only this tag is removed. Other category and tag assignments are preserved."
 msgstr "Viene rimosso solo questo tag. Le altre assegnazioni di categorie e tag vengono mantenute."
 
@@ -3307,15 +3324,15 @@ msgstr "Opacità"
 msgid "Opacity:"
 msgstr "Opacità:"
 
-#: src/filmstrip-gallery-block/edit.js:846 src/filmstrip-gallery-block/render.php:864
+#: src/filmstrip-gallery-block/edit.js:845 src/filmstrip-gallery-block/render.php:864
 msgid "Open Fullscreen"
 msgstr "Apri schermo intero"
 
-#: includes/pro/php/block-defaults.php:213 src/fbks-helpers/imageClickActionPremiumControls.js:429 src/fbks-helpers/imageClickActionPremiumControls.js:540 src/image-block/premium.js:1166 src/image-block/premium.js:1267
+#: includes/pro/php/block-defaults.php:213 src/fbks-helpers/imageClickActionPremiumControls.js:429 src/fbks-helpers/imageClickActionPremiumControls.js:540 src/image-block/premium.js:1165 src/image-block/premium.js:1266
 msgid "Open images in a lightbox when clicked."
 msgstr "Apri le immagini in una Lightbox al clic."
 
-#: src/image-block/premium.js:610
+#: src/image-block/premium.js:609
 msgid "Open images in a lightbox when the thumbnail is clicked."
 msgstr "Apri le immagini in una Lightbox quando si fa clic sulla miniatura."
 
@@ -3327,7 +3344,7 @@ msgstr "Apri le immagini in una Lightbox quando si fa clic sulle miniature."
 msgid "Open in Lightbox"
 msgstr "Apri in Lightbox"
 
-#: src/image-block/premium.js:478 src/image-block/premium.js:848 src/image-block/premium.js:915
+#: src/image-block/premium.js:477 src/image-block/premium.js:847 src/image-block/premium.js:914
 msgid "Open in new tab"
 msgstr "Apri in una nuova scheda"
 
@@ -3335,7 +3352,7 @@ msgstr "Apri in una nuova scheda"
 msgid "Open larger watermark preview"
 msgstr "Apri anteprima ingrandita della filigrana"
 
-#: src/filmstrip-gallery-block/render.php:948 src/image-block/premium.js:1600 src/image-block/render.php:949
+#: src/filmstrip-gallery-block/render.php:948 src/image-block/premium.js:1601 src/image-block/render.php:949
 msgid "Open Link"
 msgstr "Apri link"
 
@@ -3347,11 +3364,11 @@ msgstr "Apri media"
 msgid "Open media details"
 msgstr "Apri dettagli media"
 
-#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:477 src/image-block/premium.js:1065 src/image-block/premium.js:1081 src/image-block/premium.js:1350 src/image-block/premium.js:1366 src/video-block/premium.js:618 src/video-block/premium.js:634 src/video-gallery-block/premium.js:154
+#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:477 src/image-block/premium.js:1064 src/image-block/premium.js:1080 src/image-block/premium.js:1349 src/image-block/premium.js:1365 src/video-block/premium.js:618 src/video-block/premium.js:634 src/video-gallery-block/premium.js:154
 msgid "Open Product Page"
 msgstr "Apri pagina prodotto"
 
-#: src/image-block/premium.js:856 src/image-block/premium.js:928
+#: src/image-block/premium.js:855 src/image-block/premium.js:927
 msgid "Open the custom URL in a new browser tab."
 msgstr "Apri l’URL personalizzato in una nuova scheda del browser."
 
@@ -3363,7 +3380,7 @@ msgstr "Apri la pellicola in modalità a schermo intero."
 msgid "Open the image in a lightbox when its download icon is used separately."
 msgstr "Apri l’immagine in una lightbox quando la sua icona di download viene usata separatamente."
 
-#: src/image-block/premium.js:486
+#: src/image-block/premium.js:485
 msgid "Open the linked page or post in a new browser tab."
 msgstr "Apri la pagina o l’articolo collegato in una nuova scheda del browser."
 
@@ -3383,7 +3400,7 @@ msgstr "Organizza le immagini in righe personalizzate per un controllo preciso d
 msgid "Orientation"
 msgstr "Orientamento"
 
-#: src/advanced-media-library/index.js:574
+#: src/advanced-media-library/index.js:696
 msgid "Other files"
 msgstr "Altri file"
 
@@ -3568,7 +3585,7 @@ msgstr "Password:"
 msgid "Paste a Vimeo URL. The block will extract the Vimeo video ID when possible."
 msgstr "Incolla un URL Vimeo. Il blocco estrarrà l’ID del video Vimeo quando possibile."
 
-#: src/filmstrip-gallery-block/edit.js:806 src/filmstrip-gallery-block/render.php:835
+#: src/filmstrip-gallery-block/edit.js:805 src/filmstrip-gallery-block/render.php:835
 msgid "Pause autoplay"
 msgstr "Metti in pausa autoplay"
 
@@ -3629,7 +3646,7 @@ msgstr "Rosa"
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: src/filmstrip-gallery-block/edit.js:810
+#: src/filmstrip-gallery-block/edit.js:809
 msgid "Play autoplay"
 msgstr "Riprendi autoplay"
 
@@ -3723,7 +3740,7 @@ msgstr "Impedisci ai visitatori di trascinare le immagini compatibili di FolioBl
 msgid "Prevents visitors from right-clicking."
 msgstr "Impedisce ai visitatori di fare clic destro."
 
-#: src/advanced-media-library/editor-picker.js:33 src/advanced-media-library/index.js:109
+#: src/advanced-media-library/editor-picker.js:35 src/advanced-media-library/index.js:113
 msgid "Preview"
 msgstr "Anteprima"
 
@@ -3735,7 +3752,7 @@ msgstr "Proporzioni dell’anteprima"
 msgid "Preview video"
 msgstr "Anteprima video"
 
-#: src/filmstrip-gallery-block/edit.js:776 src/filmstrip-gallery-block/render.php:815
+#: src/filmstrip-gallery-block/edit.js:775 src/filmstrip-gallery-block/render.php:815
 msgid "Previous image"
 msgstr "Immagine precedente"
 
@@ -3743,7 +3760,7 @@ msgstr "Immagine precedente"
 msgid "Previous slide"
 msgstr "Slide precedente"
 
-#: src/filmstrip-gallery-block/edit.js:1025 src/filmstrip-gallery-block/edit.js:1040 src/filmstrip-gallery-block/render.php:1054 src/filmstrip-gallery-block/render.php:1065
+#: src/filmstrip-gallery-block/edit.js:1026 src/filmstrip-gallery-block/edit.js:1041 src/filmstrip-gallery-block/render.php:1054 src/filmstrip-gallery-block/render.php:1065
 msgid "Previous thumbnail"
 msgstr "Miniatura precedente"
 
@@ -3779,7 +3796,7 @@ msgstr "Versione Pro - funzionalità:"
 msgid "Pro-only blocks: Modular Gallery and Proofing Gallery on Business/Agency plans"
 msgstr "Blocchi esclusivi Pro: Modular Gallery e Proofing Gallery nei piani Business/Agency"
 
-#: includes/pro/php/block-defaults.php:225 src/image-block/premium.js:1042
+#: includes/pro/php/block-defaults.php:225 src/image-block/premium.js:1041
 msgid "Product Link Behavior"
 msgstr "Comportamento link prodotto"
 
@@ -3937,6 +3954,10 @@ msgstr "Valutaci"
 msgid "Rated"
 msgstr "Valutata"
 
+#: src/advanced-media-library/card-metadata.js:11
+msgid "Rating"
+msgstr "Valutazione"
+
 #: includes/pro/admin/global-settings.php:1114
 msgid "Ratings"
 msgstr "Valutazioni"
@@ -3970,11 +3991,11 @@ msgstr "Rosso"
 msgid "Red Flag"
 msgstr "Contrassegno rosso"
 
-#: src/image-block/premium.js:117
+#: src/image-block/premium.js:116
 msgid "Refresh"
 msgstr "Aggiorna"
 
-#: src/image-block/premium.js:116
+#: src/image-block/premium.js:115
 msgid "Refresh from Media Library"
 msgstr "Aggiorna dalla Libreria media"
 
@@ -3982,7 +4003,7 @@ msgstr "Aggiorna dalla Libreria media"
 msgid "Refresh latest news"
 msgstr "Aggiorna le ultime notizie"
 
-#: src/image-block/premium.js:117
+#: src/image-block/premium.js:116
 msgid "Refreshing…"
 msgstr "Aggiornamento…"
 
@@ -3994,11 +4015,11 @@ msgstr "Normale"
 msgid "Remove"
 msgstr "Rimuovi"
 
-#: src/advanced-media-library/organization.js:453 src/advanced-media-library/organization.js:548
+#: src/advanced-media-library/organization.js:455 src/advanced-media-library/organization.js:560
 msgid "Remove assignment"
 msgstr "Rimuovi assegnazione"
 
-#: src/advanced-media-library/index.js:384
+#: src/advanced-media-library/index.js:465
 msgid "Remove category"
 msgstr "Rimuovi categoria"
 
@@ -4010,7 +4031,7 @@ msgstr "Rimuovi lo spazio tra le immagini."
 msgid "Remove Image Gap"
 msgstr "Rimuovi spazio tra immagini"
 
-#: src/image-block/premium.js:470
+#: src/image-block/premium.js:469
 msgid "Remove Link"
 msgstr "Rimuovi link"
 
@@ -4018,7 +4039,7 @@ msgstr "Rimuovi link"
 msgid "Remove Product"
 msgstr "Rimuovi prodotto"
 
-#: src/advanced-media-library/index.js:385
+#: src/advanced-media-library/index.js:466
 msgid "Remove tag"
 msgstr "Rimuovi tag"
 
@@ -4114,7 +4135,7 @@ msgstr "Controlli Pro responsive per spaziatura, dimensioni, punti focali e layo
 msgid "Resume Scan"
 msgstr "Riprendi analisi"
 
-#: src/advanced-media-library/editor-picker.js:327 src/advanced-media-library/index.js:482 src/advanced-media-library/index.js:495 src/advanced-media-library/index.js:641 src/advanced-media-library/organization.js:251
+#: src/advanced-media-library/editor-picker.js:334 src/advanced-media-library/index.js:588 src/advanced-media-library/index.js:614 src/advanced-media-library/index.js:763 src/advanced-media-library/organization.js:251
 msgid "Retry"
 msgstr "Riprova"
 
@@ -4131,7 +4152,7 @@ msgstr "Esamina le selezioni di immagini salvate e inviate dai clienti."
 msgid "Review the session: %s"
 msgstr "Esamina la sessione: %s"
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:83 src/carousel-gallery-block/premium.js:211 src/carousel-gallery-block/premium.js:280 src/fbks-helpers/filteringPremiumControls.js:172 src/filmstrip-gallery-block/edit.js:1195 src/proofing-gallery-block/edit.js:193
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:83 src/carousel-gallery-block/premium.js:211 src/carousel-gallery-block/premium.js:280 src/fbks-helpers/filteringPremiumControls.js:172 src/filmstrip-gallery-block/edit.js:1196 src/proofing-gallery-block/edit.js:193
 msgid "Right"
 msgstr "Destra"
 
@@ -4195,7 +4216,7 @@ msgstr "Tavolozza salvata"
 msgid "Saved Session Retention"
 msgstr "Conservazione sessioni salvate"
 
-#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:312
+#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:349
 msgid "Saved."
 msgstr "Salvato."
 
@@ -4233,7 +4254,7 @@ msgstr "Analizzate %1$d di %2$d immagini JPEG."
 msgid "Scanning…"
 msgstr "Analisi in corso…"
 
-#: src/image-block/premium.js:414
+#: src/image-block/premium.js:413
 msgid "Search pages or posts..."
 msgstr "Cerca pagine o articoli..."
 
@@ -4253,7 +4274,7 @@ msgstr "Controllo di sicurezza non riuscito"
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "Controllo di sicurezza non riuscito. Aggiorna la pagina e riprova."
 
-#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:297 src/advanced-media-library/editor-picker.js:414
+#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:303 src/advanced-media-library/editor-picker.js:414
 msgid "Select"
 msgstr "Seleziona"
 
@@ -4269,7 +4290,7 @@ msgstr "Seleziona un’immagine per la filigrana prima di salvare."
 msgid "Select After Image"
 msgstr "Seleziona immagine dopo"
 
-#: src/filmstrip-gallery-block/edit.js:954 src/filmstrip-gallery-block/render.php:1042
+#: src/filmstrip-gallery-block/edit.js:955 src/filmstrip-gallery-block/render.php:1042
 msgid "Select an image to preview it."
 msgstr "Seleziona un'immagine per visualizzarne l'anteprima."
 
@@ -4281,11 +4302,11 @@ msgstr "Seleziona immagine prima"
 msgid "Select Image"
 msgstr "Seleziona immagine"
 
-#: src/carousel-gallery-block/edit.js:659 src/filmstrip-gallery-block/edit.js:466 src/grid-gallery-block/edit.js:679 src/justified-gallery-block/edit.js:592 src/masonry-gallery-block/edit.js:591
+#: src/carousel-gallery-block/edit.js:659 src/filmstrip-gallery-block/edit.js:465 src/grid-gallery-block/edit.js:679 src/justified-gallery-block/edit.js:592 src/masonry-gallery-block/edit.js:591
 msgid "Select Images"
 msgstr "Seleziona immagini"
 
-#: src/image-block/premium.js:1482
+#: src/image-block/premium.js:1481
 msgid "Select one or more categories for this image."
 msgstr "Seleziona una o più categorie per questa immagine."
 
@@ -4305,7 +4326,7 @@ msgstr "Seleziona o carica un’immagine da usare con l’effetto lente."
 msgid "Select the font’s weight and style (matches WordPress Typography → Appearance)."
 msgstr "Seleziona peso e stile del font (corrisponde a Tipografia → Aspetto di WordPress)."
 
-#: src/filmstrip-gallery-block/edit.js:1169
+#: src/filmstrip-gallery-block/edit.js:1170
 msgid "Select the size of the main gallery image."
 msgstr "Seleziona la dimensione dell’immagine principale della galleria."
 
@@ -4325,7 +4346,7 @@ msgstr "Seleziona due immagini per Before & After Block. Per risultati migliori,
 msgid "Select Video"
 msgstr "Seleziona video"
 
-#: src/filmstrip-gallery-block/edit.js:487 src/filmstrip-gallery-block/render.php:1022
+#: src/filmstrip-gallery-block/edit.js:486 src/filmstrip-gallery-block/render.php:1022
 msgid "Selected gallery image"
 msgstr "Immagine galleria selezionata"
 
@@ -4412,7 +4433,7 @@ msgstr "Imposta spazi personalizzati per desktop, tablet e dispositivi mobili."
 msgid "Set display preference for Image Download icon."
 msgstr "Imposta la preferenza di visualizzazione per l'icona di download dell'immagine."
 
-#: src/image-block/premium.js:1149
+#: src/image-block/premium.js:1148
 msgid "Set display preference for the download icon."
 msgstr "Imposta la preferenza di visualizzazione dell'icona di download."
 
@@ -4512,7 +4533,7 @@ msgstr "Imposta il colore della maniglia e della linea del cursore."
 msgid "Set the desired strength of the magnification effect."
 msgstr "Imposta l’intensità desiderata dell’effetto di ingrandimento."
 
-#: src/image-block/premium.js:556
+#: src/image-block/premium.js:555
 msgid "Set the destination on this Image Block."
 msgstr "Imposta la destinazione su questo blocco immagine."
 
@@ -4641,7 +4662,7 @@ msgstr "Mostra l’icona Commento per le note del cliente sulle singole immagini
 msgid "Show Download Icon on Hover"
 msgstr "Mostra icona download al passaggio del mouse"
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:231 src/fbks-helpers/imageClickActionPremiumControls.js:48 src/fbks-helpers/imageHoverActionPremiumControls.js:152 src/image-block/premium.js:660
+#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:231 src/fbks-helpers/imageClickActionPremiumControls.js:48 src/fbks-helpers/imageHoverActionPremiumControls.js:152 src/image-block/premium.js:659
 msgid "Show EXIF Data"
 msgstr "Mostra dati EXIF"
 
@@ -4657,11 +4678,11 @@ msgstr "Mostra metadati FolioBlocks"
 msgid "Show Heart icon so clients can mark images they like."
 msgstr "Mostra l’icona Cuore per consentire ai clienti di segnare le immagini preferite."
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:230 src/fbks-helpers/imageClickActionPremiumControls.js:44 src/fbks-helpers/imageHoverActionPremiumControls.js:148 src/image-block/premium.js:659
+#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:230 src/fbks-helpers/imageClickActionPremiumControls.js:44 src/fbks-helpers/imageHoverActionPremiumControls.js:148 src/image-block/premium.js:658
 msgid "Show Image Caption"
 msgstr "Mostra didascalia immagine"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:56 src/image-block/premium.js:666
+#: src/fbks-helpers/imageClickActionPremiumControls.js:56 src/image-block/premium.js:665
 msgid "Show Image Caption & EXIF Data"
 msgstr "Mostra didascalia immagine e dati EXIF"
 
@@ -4673,15 +4694,15 @@ msgstr "Mostra didascalia + dati EXIF"
 msgid "Show Image Counter"
 msgstr "Mostra contatore immagini"
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:229 src/fbks-helpers/imageClickActionPremiumControls.js:40 src/fbks-helpers/imageHoverActionPremiumControls.js:144 src/image-block/premium.js:658
+#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:229 src/fbks-helpers/imageClickActionPremiumControls.js:40 src/fbks-helpers/imageHoverActionPremiumControls.js:144 src/image-block/premium.js:657
 msgid "Show Image Title"
 msgstr "Mostra titolo immagine"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:60 src/image-block/premium.js:670
+#: src/fbks-helpers/imageClickActionPremiumControls.js:60 src/image-block/premium.js:669
 msgid "Show Image Title & Caption"
 msgstr "Mostra titolo e didascalia dell'immagine"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:52 src/image-block/premium.js:662
+#: src/fbks-helpers/imageClickActionPremiumControls.js:52 src/image-block/premium.js:661
 msgid "Show Image Title & EXIF Data"
 msgstr "Mostra titolo immagine e dati EXIF"
 
@@ -4697,7 +4718,7 @@ msgstr "Mostra titolo immagine + didascalia + dati EXIF"
 msgid "Show Image Title + EXIF Data"
 msgstr "Mostra titolo immagine + dati EXIF"
 
-#: src/fbks-helpers/imageClickActionPremiumControls.js:64 src/image-block/premium.js:674
+#: src/fbks-helpers/imageClickActionPremiumControls.js:64 src/image-block/premium.js:673
 msgid "Show Image Title, Caption, & EXIF Data"
 msgstr "Mostra titolo immagine, didascalia e dati EXIF"
 
@@ -4705,7 +4726,7 @@ msgstr "Mostra titolo immagine, didascalia e dati EXIF"
 msgid "Show labels"
 msgstr "Mostra etichette"
 
-#: includes/pro/php/block-defaults.php:226 includes/pro/php/block-defaults.php:233 includes/pro/php/block-defaults.php:494 src/fbks-helpers/imageClickActionPremiumControls.js:78 src/fbks-helpers/imageHoverActionPremiumControls.js:160 src/image-block/premium.js:684
+#: includes/pro/php/block-defaults.php:226 includes/pro/php/block-defaults.php:233 includes/pro/php/block-defaults.php:494 src/fbks-helpers/imageClickActionPremiumControls.js:78 src/fbks-helpers/imageHoverActionPremiumControls.js:160 src/image-block/premium.js:683
 msgid "Show Product Info"
 msgstr "Mostra info prodotto"
 
@@ -4753,7 +4774,7 @@ msgstr "Mostrato nella lightbox quando abilitato nelle impostazioni lightbox del
 msgid "Shows images in a clean, responsive grid while maintaining original proportions."
 msgstr "Mostra le immagini in una griglia pulita e responsive mantenendo le proporzioni originali."
 
-#: includes/pro/admin/media-metadata.php:294 src/image-block/premium.js:282 src/image-block/render.php:525
+#: includes/pro/admin/media-metadata.php:294 src/image-block/premium.js:281 src/image-block/render.php:525
 msgid "Shutter Speed"
 msgstr "Tempo di esposizione"
 
@@ -4977,19 +4998,19 @@ msgstr "Passa tra layout a griglia, giustificata o masonry"
 msgid "Switch between light and dark editor themes."
 msgstr "Passa tra i temi chiaro e scuro dell'editor."
 
-#: src/image-block/premium.js:114
+#: src/image-block/premium.js:113
 msgid "Sync"
 msgstr "Sincronizza"
 
-#: src/image-block/premium.js:111
+#: src/image-block/premium.js:110
 msgid "Sync saves this image’s title, caption, and alt text to the Media Library. Refresh replaces this block’s text and EXIF data with the latest Media Library values."
 msgstr "La sincronizzazione salva titolo, didascalia e testo alternativo dell’immagine nella Libreria media. L’aggiornamento sostituisce testo e dati EXIF del blocco con i valori più recenti della Libreria media."
 
-#: src/image-block/premium.js:113
+#: src/image-block/premium.js:112
 msgid "Sync to Media Library"
 msgstr "Sincronizza con il catalogo multimediale"
 
-#: src/image-block/premium.js:114
+#: src/image-block/premium.js:113
 msgid "Syncing…"
 msgstr "Sincronizzazione…"
 
@@ -5025,20 +5046,20 @@ msgstr "Tablet: punto focale Y (%)"
 msgid "Tablet height (vh)"
 msgstr "Tablet: altezza (vh)"
 
-#: src/advanced-media-library/organization.js:508
+#: src/advanced-media-library/organization.js:520
 msgid "Tag"
 msgstr "Tag"
 
-#: src/advanced-media-library/index.js:452
+#: src/advanced-media-library/index.js:535
 #, php-format
 msgid "Tag: %s ×"
 msgstr "Tag: %s ×"
 
-#: src/advanced-media-library/editor-picker.js:138 src/advanced-media-library/index.js:409 src/advanced-media-library/organization.js:41
+#: src/advanced-media-library/editor-picker.js:142 src/advanced-media-library/index.js:492 src/advanced-media-library/organization.js:41
 msgid "Tags"
 msgstr "Tag"
 
-#: includes/pro/php/media-library-organization.php:130
+#: includes/pro/php/media-library-organization.php:143
 msgid "Tags cannot have parent terms."
 msgstr "I tag non possono avere termini genitori."
 
@@ -5058,7 +5079,7 @@ msgstr "Grazie per aver scaricato FolioBlocks. FolioBlocks è un plugin WordPres
 msgid "Thank you for purchasing FolioBlocks Pro. FolioBlocks is purpose-built for the WordPress block editor and Site Editor, giving you the tools to create beautiful photo and video galleries directly in your pages, posts, and templates."
 msgstr "Grazie per aver acquistato FolioBlocks Pro. FolioBlocks è progettato per l’editor a blocchi e l’editor del sito di WordPress e offre gli strumenti per creare splendide gallerie fotografiche e video direttamente in pagine, articoli e template."
 
-#: includes/pro/php/media-library-organization.php:197
+#: includes/pro/php/media-library-organization.php:213
 msgid "The assignment could not be saved. Refresh and retry."
 msgstr "Impossibile salvare l’assegnazione. Aggiorna e riprova."
 
@@ -5110,7 +5131,7 @@ msgstr "Questi valori predefiniti possono essere modificati in ogni pagina o art
 msgid "Thin"
 msgstr "Sottile"
 
-#: includes/pro/php/media-library-organization.php:129 includes/pro/php/media-library-organization.php:131 includes/pro/php/media-library-organization.php:156
+#: includes/pro/php/media-library-organization.php:142 includes/pro/php/media-library-organization.php:144 includes/pro/php/media-library-organization.php:169
 msgid "This category or tag no longer exists."
 msgstr "Questa categoria o questo tag non esiste più."
 
@@ -5118,7 +5139,7 @@ msgstr "Questa categoria o questo tag non esiste più."
 msgid "This content is password-protected. To view it, please enter the password below."
 msgstr "Questo contenuto è protetto da password. Per visualizzarlo, inserisci la password qui sotto."
 
-#: includes/pro/php/media-library-organization.php:176
+#: includes/pro/php/media-library-organization.php:189
 msgid "This file is unavailable or cannot be edited."
 msgstr "Questo file non è disponibile o non può essere modificato."
 
@@ -5130,7 +5151,7 @@ msgstr "Questa galleria conserva una copia della tavolozza selezionata."
 msgid "Threads"
 msgstr "Threads"
 
-#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:207 src/fbks-helpers/imageSizeOptions.js:3 src/fbks-helpers/videoLightboxControls.js:146 src/image-block/premium.js:524
+#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:207 src/fbks-helpers/imageSizeOptions.js:3 src/fbks-helpers/videoLightboxControls.js:146 src/image-block/premium.js:523
 msgid "Thumbnail"
 msgstr "Miniatura"
 
@@ -5146,7 +5167,7 @@ msgstr "Proporzioni miniatura"
 msgid "Thumbnail Missing"
 msgstr "Miniatura mancante"
 
-#: src/filmstrip-gallery-block/edit.js:1183
+#: src/filmstrip-gallery-block/edit.js:1184
 msgid "Thumbnail Position"
 msgstr "Posizione miniatura"
 
@@ -5170,7 +5191,7 @@ msgstr "Tempo tra le transizioni automatiche delle immagini."
 msgid "Time between automatic slide transitions."
 msgstr "Tempo tra le transizioni automatiche delle slide."
 
-#: src/advanced-media-library/editor-picker.js:26 src/advanced-media-library/index.js:96
+#: src/advanced-media-library/editor-picker.js:28 src/advanced-media-library/index.js:100
 msgid "Title"
 msgstr "Titolo"
 
@@ -5190,7 +5211,7 @@ msgstr "In alto a sinistra"
 msgid "Top Right"
 msgstr "In alto a destra"
 
-#: src/advanced-media-library/index.js:565
+#: src/advanced-media-library/index.js:687
 msgid "Total files"
 msgstr "File totali"
 
@@ -5218,7 +5239,11 @@ msgstr "Tipografia"
 msgid "Unclassified"
 msgstr "Non classificato"
 
-#: includes/pro/admin/media-metadata.php:175 includes/pro/admin/media-metadata.php:248 includes/pro/admin/proofing-admin-bar.php:36 includes/pro/admin/proofing-sessions.php:32 includes/pro/admin/proofing-sessions.php:547 includes/pro/admin/proofing-sessions.php:585 includes/pro/php/proofing-gallery.php:548 src/filmstrip-gallery-block/edit.js:57 src/filmstrip-gallery-block/render.php:260 src/image-block/edit.js:537 src/image-block/premium.js:231 src/image-block/premium.js:267 src/image-block/render.php:511 src/image-block/render.php:561
+#: src/advanced-media-library/index.js:607
+msgid "Undo"
+msgstr "Annulla"
+
+#: includes/pro/admin/media-metadata.php:175 includes/pro/admin/media-metadata.php:248 includes/pro/admin/proofing-admin-bar.php:36 includes/pro/admin/proofing-sessions.php:32 includes/pro/admin/proofing-sessions.php:547 includes/pro/admin/proofing-sessions.php:585 includes/pro/php/proofing-gallery.php:548 src/filmstrip-gallery-block/edit.js:56 src/filmstrip-gallery-block/render.php:260 src/image-block/edit.js:537 src/image-block/premium.js:230 src/image-block/premium.js:266 src/image-block/render.php:511 src/image-block/render.php:561
 msgid "Unknown"
 msgstr "Sconosciuto"
 
@@ -5238,7 +5263,7 @@ msgstr "Sezione delle impostazioni sconosciuta."
 msgid "Unlock Pro"
 msgstr "Sblocca Pro"
 
-#: includes/pro/admin/media-metadata.php:18 includes/pro/php/media-metadata.php:127
+#: includes/pro/admin/media-metadata.php:18 includes/pro/php/media-metadata.php:127 src/advanced-media-library/card-metadata.js:24
 msgid "Unrated"
 msgstr "Senza valutazione"
 
@@ -5246,7 +5271,7 @@ msgstr "Senza valutazione"
 msgid "Unrated Label"
 msgstr "Etichetta senza valutazione"
 
-#: src/advanced-media-library/delete-media.js:58 src/advanced-media-library/index.js:102
+#: src/advanced-media-library/delete-media.js:58 src/advanced-media-library/index.js:106
 msgid "Untitled"
 msgstr "Senza titolo"
 
@@ -5294,7 +5319,7 @@ msgstr "Carica immagini o selezionale dalla Libreria media."
 msgid "Upload or select images to create a carousel."
 msgstr "Carica o seleziona immagini per creare un carosello."
 
-#: src/filmstrip-gallery-block/edit.js:746
+#: src/filmstrip-gallery-block/edit.js:745
 msgid "Upload or select images to create a Filmstrip Gallery."
 msgstr "Carica o seleziona immagini per creare una galleria Filmstrip."
 
@@ -5409,7 +5434,7 @@ msgstr "Priorità alle immagini verticali su mobile"
 msgid "video"
 msgstr "video"
 
-#: src/advanced-media-library/index.js:31 src/video-block/edit.js:1078 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
+#: src/advanced-media-library/index.js:35 src/video-block/edit.js:1078 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
 msgid "Video"
 msgstr "Video"
 
@@ -5550,7 +5575,7 @@ msgstr "Visualizza il changelog completo"
 msgid "View Password"
 msgstr "Mostra password"
 
-#: src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1731 src/image-block/render.php:924 src/video-block/premium.js:848 src/video-block/premium.js:937 src/video-block/render.php:324 src/video-block/render.php:362
+#: src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1734 src/image-block/render.php:924 src/video-block/premium.js:848 src/video-block/premium.js:937 src/video-block/render.php:324 src/video-block/render.php:362
 msgid "View Product"
 msgstr "Vedi prodotto"
 
@@ -5594,7 +5619,7 @@ msgstr "Filigrana"
 msgid "Watermark Image"
 msgstr "Immagine filigrana"
 
-#: src/carousel-gallery-block/edit.js:827 src/fbks-helpers/imageProFeatureNotices.js:79 src/filmstrip-gallery-block/edit.js:1305 src/grid-gallery-block/edit.js:847 src/image-block/edit.js:1430 src/justified-gallery-block/edit.js:780 src/masonry-gallery-block/edit.js:785 src/modular-gallery-block/edit.js:1055 src/proofing-gallery-block/edit.js:1176
+#: src/carousel-gallery-block/edit.js:827 src/fbks-helpers/imageProFeatureNotices.js:79 src/filmstrip-gallery-block/edit.js:1306 src/grid-gallery-block/edit.js:847 src/image-block/edit.js:1430 src/justified-gallery-block/edit.js:780 src/masonry-gallery-block/edit.js:785 src/modular-gallery-block/edit.js:1055 src/proofing-gallery-block/edit.js:1176
 msgid "Watermark Overlay"
 msgstr "Sovrapposizione filigrana"
 
@@ -5674,7 +5699,7 @@ msgstr "Integrazione WooCommerce"
 msgid "WooCommerce integration for image galleries, Image Block, Video Block, and Video Gallery"
 msgstr "Integrazione WooCommerce per gallerie di immagini, Image Block, Video Block e Video Gallery"
 
-#: includes/pro/php/block-defaults.php:178 includes/pro/php/block-defaults.php:222 includes/pro/php/block-defaults.php:485 src/fbks-helpers/imageClickActionPremiumControls.js:349 src/image-block/premium.js:805
+#: includes/pro/php/block-defaults.php:178 includes/pro/php/block-defaults.php:222 includes/pro/php/block-defaults.php:485 src/fbks-helpers/imageClickActionPremiumControls.js:349 src/image-block/premium.js:804
 msgid "WooCommerce Product"
 msgstr "Prodotto WooCommerce"
 
@@ -5706,19 +5731,19 @@ msgstr "Non hai i permessi per reimpostare questi metadati dei media."
 msgid "You can select up to 5 sources."
 msgstr "Puoi selezionare fino a 5 servizi."
 
-#: includes/pro/admin/advanced-media-library.php:22 includes/pro/admin/global-settings.php:249 includes/pro/php/media-library-access.php:19
+#: includes/pro/admin/advanced-media-library.php:23 includes/pro/admin/global-settings.php:249 includes/pro/php/media-library-access.php:19
 msgid "You cannot access the Advanced Media Library."
 msgstr "Non puoi accedere alla libreria media avanzata."
 
-#: includes/pro/php/media-library-organization.php:164
+#: includes/pro/php/media-library-organization.php:177
 msgid "You cannot assign media categories or tags."
 msgstr "Non puoi assegnare categorie o tag ai media."
 
-#: includes/pro/php/media-library-rest.php:151
+#: includes/pro/php/media-library-rest.php:198
 msgid "You cannot delete this media file."
 msgstr "Non puoi eliminare questo file multimediale."
 
-#: includes/pro/php/media-library-organization.php:123
+#: includes/pro/php/media-library-organization.php:136
 msgid "You cannot manage media categories or tags."
 msgstr "Non puoi gestire categorie o tag dei media."
 

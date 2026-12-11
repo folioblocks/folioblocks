@@ -77,3 +77,16 @@ test('format filter survives URLs and initial views, never becomes a personal pr
 		[]
 	);
 });
+
+test('rating and color class filters survive URL navigation with format filters', () => {
+	const href = 'https://example.test/wp-admin/upload.php?page=fbks-advanced-media&fbks_ratings=5,4,5,0&fbks_color_classes=2,9&fbks_formats=image%2Fjpeg';
+	const { query, view } = initialWorkspace(href, normalizePreferences({}));
+	assert.deepEqual(query.ratings, [4, 5]);
+	assert.deepEqual(query.color_classes, [2]);
+	assert.deepEqual(view.filters, [
+		{ field: 'format', operator: 'isAny', value: ['image/jpeg'] },
+		{ field: 'rating', operator: 'isAny', value: ['rating-4', 'rating-5'] },
+		{ field: 'color_class', operator: 'isAny', value: ['fbks-class-2'] },
+	]);
+	assert.deepEqual(readQuery(workspaceUrl(href, query), normalizePreferences({})), query);
+});

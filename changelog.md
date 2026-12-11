@@ -4,13 +4,25 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2] - 2026-12-10
+### Fixed
+- Fixed a bug where certain icons were rendered incorrectly in the editor. 
+
 ## [1.7.0] - 2026-12-09
+
+FolioBlocks requires WordPress 6.5 or later. Advanced Media Library, including its optional editor picker, requires WordPress 7.0 or later. Earlier supported versions use the native WordPress Media Library and picker.
+
 ### Added
+- Added Undo for the latest category or tag assignment in the Advanced Media Library, including drag-and-drop and bulk changes. Undo reverses only the assignments changed by that action.
+- Added optional star ratings and color swatches to media cards. The dashboard and editor picker can filter by Rating and Color Class when enabled in Media Metadata. Color Class filters use the site's configured palette and labels, and filters combine with category, tag, and search.
+- Added the native WordPress inline uploader to Media > Advanced. Add Media File opens it on the same page, and successful uploads refresh the results and library totals while preserving the current filters and page.
 - Added an opt-in Advanced Media Library picker for FolioBlocks in the block editor. Browse categories and tags, search attachments, and select images or videos according to the block. Gallery image selection works across pages and supports adding to existing galleries.
 - Added a separate Advanced Media Library settings panel. The library is enabled by default on eligible sites. Turning it off hides Media > Advanced and restores WordPress media selection in the editor.
 - Added Format to the Advanced Media Library's filter menu, with readable format names and counts for media the user can access. Select one or more formats within the current file type. Format filtering combines with categories, tags, and search across all pages. Selections survive refresh and browser Back/Forward through the URL.
 
 ### Changed
+- Moved editor picker assets off the initial load for pages without FolioBlocks. The assets preload in the background when a FolioBlocks block is present or inserted. The picker falls back to WordPress media selection if loading fails.
+- Switched the dashboard and editor picker to modular DataViews, reducing the picker JavaScript from about 353 KiB to 219 KiB gzipped and the dashboard JavaScript from about 364 KiB to 230 KiB gzipped.
 - Alphabetized the panels within General Settings and Global Block Defaults. The Advanced Media Library panel now includes a description and help text beneath each checkbox.
 - Standardized the Items per page options to 10, 20, 50, and 100 in the Advanced Media Library dashboard and editor picker.
 - Expanded the Advanced Media Library editor picker to use the available screen space with compact thumbnails. Moved Upload Media into the header and pinned pagination, the item count, page selection, and the Select button to the footer.
@@ -18,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moved active category and tag filters and loading feedback beside Select all in grid view, with wrapping on narrow screens. Search and the filter icon stay at the top, and errors appear on a separate row with Retry. Removed the empty space previously reserved for loading.
 
 ### Fixed
+- Fixed the editor picker footer to count only the items shown on the current page.
+- Fixed the missing dashboard stylesheet in release builds and added package checks for dashboard and picker stylesheets in both text directions.
 - Fixed the editor picker’s Appearance controls so attachment titles can be displayed and categories and tags show their names.
 - Replaced the nonfunctional Type filter with Format in the filter menu. Type remains available as a displayed property in grid and table views.
 

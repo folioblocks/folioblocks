@@ -1332,7 +1332,6 @@
     "A selected category or tag no longer exists.": "Una categoría o etiqueta seleccionada ya no existe.",
     "Add assignment": "Añadir asignación",
     "Add category": "Añadir categoría",
-    "Add Media": "Añadir medios",
     "Add subcategory": "Añadir subcategoría",
     "Add tag": "Añadir etiqueta",
     "Advanced Media Library": "Biblioteca de medios avanzada",
@@ -1422,6 +1421,13 @@
     "Use Advanced Media Library in FolioBlock's blocks": "Usar la biblioteca de medios avanzada en los bloques de FolioBlocks",
     "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Reemplaza el cuadro de diálogo de la biblioteca de medios de WordPress por el de la biblioteca de medios avanzada",
     "Manage how you browse and select media with FolioBlocks.": "Gestiona cómo exploras y seleccionas medios con FolioBlocks.",
-    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Muestra la biblioteca avanzada en el menú Medios de WordPress para explorar archivos por categoría y etiqueta."
+    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Muestra la biblioteca avanzada en el menú Medios de WordPress para explorar archivos por categoría y etiqueta.",
+    "Undo": "Deshacer",
+    "Could not undo all assignment changes.": "No se pudieron deshacer todos los cambios de asignación.",
+    "Assignment undone.": "Se deshizo la asignación.",
+    "Rating": "Valoración",
+    "Color Class": "Clase de color",
+    "%d out of 5 stars": "%d de 5 estrellas",
+    "Media uploaded.": "Se subieron los archivos multimedia."
   }
 }

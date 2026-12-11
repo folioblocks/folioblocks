@@ -1,4 +1,4 @@
-import { openBlockMedia } from '../fbks-helpers/mediaPicker';
+import { hasAdvancedMediaPicker, openBlockMedia } from '../fbks-helpers/mediaPicker';
 /**
  * PB Image Stack Block
  * Edit JS
@@ -12,7 +12,7 @@ import {
 	useInnerBlocksProps,
 } from "@wordpress/block-editor";
 import { createBlock } from "@wordpress/blocks";
-import { ToolbarGroup, ToolbarButton } from "@wordpress/components";
+import { Button, ToolbarGroup, ToolbarButton } from "@wordpress/components";
 import { row as rowIcon } from "@wordpress/icons";
 import { decodeEntities } from "@wordpress/html-entities";
 import { IconImageBlock } from "../fbks-helpers/icons";
@@ -84,7 +84,7 @@ export default function Edit({ clientId }) {
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
-			if (innerBlocks.length === 0 && !hasOpenedMediaFrame.current) {
+			if (innerBlocks.length === 0 && !hasOpenedMediaFrame.current && !hasAdvancedMediaPicker()) {
 				openBlockMedia("image", __("Select Image", "folioblocks"), __("Add Image", "folioblocks"), (image) => {
 					const newBlock = createBlock("folioblocks/pb-image-block", {
 						id: image.id,
@@ -163,6 +163,11 @@ export default function Edit({ clientId }) {
 			</BlockControls>
 			<div {...blockProps}>
 				<div {...innerBlocksProps} />
+				{innerBlocks.length === 0 && hasAdvancedMediaPicker() && (
+					<Button variant="secondary" onClick={addImageBlock}>
+						{__("Media Library")}
+					</Button>
+				)}
 			</div>
 		</>
 	);

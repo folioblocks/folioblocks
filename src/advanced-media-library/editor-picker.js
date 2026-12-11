@@ -1,3 +1,5 @@
+import { getCardMetadataFields, ColorClassFilterSwatches } from './card-metadata';
+import { metadataCriteria } from './metadata-filters.mjs';
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
@@ -12,7 +14,7 @@ import {
 	Notice,
 } from '@wordpress/components';
 import { upload, video } from '@wordpress/icons';
-import { DataViewsPicker } from '@wordpress/dataviews/wp';
+import { DataViewsPicker } from '@wordpress/dataviews';
 import { flattenCategories } from './organization.mjs';
 import { getMediaPreview } from './preview.mjs';
 import { mediaViewConfig, uploadedField, formatField } from './view-options';
@@ -118,7 +120,9 @@ function EditorPicker({
 			.map((id) => names.get(id))
 			.filter(Boolean)
 			.join(', ');
+	const metadataKey = JSON.stringify(metadataCriteria(view.filters));
 	const pickerFields = [
+		...(fileType === 'image' ? getCardMetadataFields(organization?.card_metadata) : []),
 		...fields,
 		formatField,
 		{ ...uploadedField, filterBy: false },
@@ -228,6 +232,7 @@ function EditorPicker({
 					path: addQueryArgs('/folioblocks/v1/media-library/items', {
 						file_type: fileType,
 						...(formats ? { formats } : {}),
+						...JSON.parse(metadataKey),
 						category,
 						tag,
 						page: view.page,
@@ -255,6 +260,7 @@ function EditorPicker({
 	}, [
 		fileType,
 		formats,
+		metadataKey,
 		category,
 		tag,
 		view.page,
@@ -318,6 +324,7 @@ function EditorPicker({
 				</FormFileUpload>
 			}
 		>
+			<ColorClassFilterSwatches palette={organization?.card_metadata?.palette} />
 			{error && (
 				<Notice
 					status="error"
@@ -357,14 +364,7 @@ function EditorPicker({
 								next.perPage !== view.perPage ||
 								next.sort.field !== view.sort.field ||
 								next.sort.direction !== view.sort.direction ||
-								(next.filters || []).some(
-									(filter) =>
-										filter.value !==
-										view.filters?.find(
-											(previous) => previous.field === filter.field
-										)?.value
-								) ||
-								(next.filters?.length || 0) !== (view.filters?.length || 0)
+								JSON.stringify(next.filters || []) !== JSON.stringify(view.filters || [])
 									? 1
 									: next.page,
 						})

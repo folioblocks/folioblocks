@@ -12,6 +12,7 @@ $license = new class {
 function get_option( $key, $default ) { global $enabled; return $enabled ?? $default; }
 function fbks_fs() { global $license; return $license; }
 function current_user_can( $cap ) { global $upload; return $upload && 'upload_files' === $cap; }
+$wp_version = '7.0';
 require dirname( __DIR__, 2 ) . '/includes/pro/php/media-library-access.php';
 foreach ( array( 'free', 'starter', 'personal', 'business', 'agency' ) as $plan ) {
 	foreach ( array( false, true ) as $premium ) {
@@ -33,4 +34,8 @@ $enabled = '1';
 if ( true !== fbks_media_library_permission_check() ) {
 	throw new RuntimeException( 'Re-enabling the library should restore access.' );
 }
-echo "Passed: premium/plan/upload capability and master switch matrix.\n";
+$wp_version = '6.9';
+if ( fbks_can_use_advanced_media_library() || true === fbks_media_library_permission_check() ) {
+	throw new RuntimeException( 'Core versions without modular DataViews support must fall back to the native picker.' );
+}
+echo "Passed: WordPress version, premium plan, upload capability, and master switch matrix.\n";

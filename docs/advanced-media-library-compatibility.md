@@ -2,6 +2,12 @@
 
 Started 4 December 2026 on `develop/1.7.0`. The [action plan](advanced-media-library-action-plan.md) now has a browsing preview plus an initial native categories/tags implementation. This is not the complete Advanced Media Library or a release sign-off.
 
+## Modular DataViews and WordPress Core
+
+Both media interfaces use the modular DataViews package. Chromium fixtures loaded the official WordPress 7.0 and 7.1 assets without Gutenberg, rendered the dashboard, applied a Format filter, and confirmed a selection in the editor picker. A separate local WordPress 7.2 core fixture opened the modular picker. The fixtures mock media REST responses.
+
+WordPress 6.9 lacks the required `wp-theme` script and rejects a private API opt-in used by the modular dependency. The Advanced Media Library is therefore available from WordPress 7.0. Older versions supported by the plugin retain native WordPress media selection. The plugin-wide minimum is still WordPress 6.5.
+
 ## Test locally
 
 Run `nvm use` and `npm run build`, then visit **Media > Advanced** with an account that can upload files on a Business/Agency installation. No configuration is required. The feature registers native attachment taxonomies without converting existing media. Organization is stored only when users explicitly create terms or assign files; native media and metadata workflows remain available, and no physical files move.
@@ -32,15 +38,11 @@ Documents currently means PDF, plain text, CSV, RTF, Word, Excel, PowerPoint, an
 | `@wordpress/dataviews` | Exactly pinned to 22.2.0 |
 | Local WordPress | 7.2-RC4; not a stable-version certification |
 | PHP syntax | New PHP files and plugin bootstrap pass PHP 7.4 syntax checks |
-| WordPress 6.5 | Untested; compatibility is a release blocker |
+| Advanced Media Library minimum | WordPress 7.0 with core assets, without Gutenberg |
 
-Use the package's documented `@wordpress/dataviews/wp` entry. Its implementation is bundled, rather than assuming a `wp.dataviews` global exists. Core React and the generated asset dependencies remain external. Every generated script handle was verified as registered on the local core.
+The modular `@wordpress/dataviews` entry is bundled by Webpack. Core React and the handles listed in each generated asset manifest remain external. DataViews CSS is imported through Sass and generated for both text directions.
 
-Import the DataViews CSS through Sass, not as a bare JS package import: the latter was incorrectly externalized as a nonexistent `wp-dataviews/build-style/style.css` script handle. Both LTR and RTL styles now contain the actual DataViews stylesheet.
-
-The production app currently produces approximately 1.59 MiB of minified JavaScript and 93 KiB of CSS per direction. Webpack reports three size/performance warnings. Bundle splitting/reduction and dependency compatibility need resolution before release; do not suppress those warnings as a substitute for profiling.
-
-`DataForm` and `DataViewsPicker` exports exist in this exact package. Neither is used or validated in the preview. Keep native attachment editing for M0; evaluate DataForm after the runtime compatibility decision. Picker replacement remains deferred.
+The production JavaScript is about 219 KiB gzipped for the picker and 230 KiB for the dashboard. Webpack still reports size warnings against the uncompressed assets.
 
 ## Validation and outstanding work
 

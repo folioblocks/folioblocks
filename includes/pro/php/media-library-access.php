@@ -3,7 +3,10 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function fbks_can_use_advanced_media_library() {
-	return function_exists( 'fbks_fs' ) && fbks_fs()->can_use_premium_code__premium_only() &&
+	// The modular DataViews build uses wp-theme and the WordPress 7.0 private API registry.
+	global $wp_version;
+	return version_compare( $wp_version, '7.0', '>=' ) &&
+		function_exists( 'fbks_fs' ) && fbks_fs()->can_use_premium_code__premium_only() &&
 		( fbks_fs()->is_plan( 'business' ) || fbks_fs()->is_plan( 'agency' ) );
 }
 

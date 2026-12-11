@@ -541,6 +541,14 @@ export function listTranslationScriptAssets() {
 			handle: "fbks-advanced-media",
 			filePath: path.join(projectRoot, "build/advanced-media-library/index.js"),
 		},
+		{
+			handle: "fbks-editor-media-picker",
+			filePath: path.join(projectRoot, "build/advanced-media-library/editor-picker.js"),
+		},
+		{
+			handle: "fbks-editor-media-picker-loader",
+			filePath: path.join(projectRoot, "includes/pro/js/media-picker-loader.js"),
+		},
 	];
 }
 

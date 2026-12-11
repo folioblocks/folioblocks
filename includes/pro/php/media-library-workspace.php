@@ -19,7 +19,7 @@ function fbks_media_library_workspace_schema() {
 			'field' => array( 'type' => 'string', 'enum' => array( 'date', 'title' ) ), 'direction' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ) ),
 		) ),
 		'layouts' => array( 'type' => 'object', 'additionalProperties' => false, 'required' => array( 'grid', 'table' ), 'properties' => array( 'grid' => $layout, 'table' => $layout ) ),
-		'fields' => array( 'type' => 'array', 'maxItems' => 5, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'enum' => array( 'mime_type', 'date', 'fbks_categories', 'fbks_tags', 'format' ) ) ),
+		'fields' => array( 'type' => 'array', 'maxItems' => 7, 'uniqueItems' => true, 'items' => array( 'type' => 'string', 'enum' => array( 'mime_type', 'date', 'fbks_categories', 'fbks_tags', 'format', 'rating', 'color_class' ) ) ),
 		'collapsed' => array( 'type' => 'array', 'maxItems' => 2000, 'uniqueItems' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 9007199254740991 ) ),
 	) );
 }

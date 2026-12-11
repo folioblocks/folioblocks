@@ -10,9 +10,10 @@ add_action( 'admin_menu', function () {
 		$base = 'build/advanced-media-library/index';
 		if ( ! file_exists( FBKS_PLUGIN_DIR . $base . '.asset.php' ) ) { return; }
 		$asset = require FBKS_PLUGIN_DIR . $base . '.asset.php';
-		wp_enqueue_script( 'fbks-advanced-media', FBKS_PLUGIN_URL . $base . '.js', $asset['dependencies'], $asset['version'], true );
+		wp_enqueue_media();
+		wp_enqueue_script( 'fbks-advanced-media', FBKS_PLUGIN_URL . $base . '.js', array_merge( $asset['dependencies'], array( 'media-editor' ) ), $asset['version'], true );
 		wp_add_inline_script( 'fbks-advanced-media', 'window.fbksMediaWorkspace = ' . wp_json_encode( array( 'preferences' => fbks_media_library_workspace_preferences() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
-		wp_enqueue_style( 'fbks-advanced-media', FBKS_PLUGIN_URL . 'build/advanced-media-library/style-index' . ( is_rtl() ? '-rtl.css' : '.css' ), array( 'wp-components' ), $asset['version'] );
+		wp_enqueue_style( 'fbks-advanced-media', FBKS_PLUGIN_URL . 'build/advanced-media-library/style-index' . ( is_rtl() ? '-rtl.css' : '.css' ), array( 'wp-components', 'media-views' ), $asset['version'] );
 		fbks_register_script_handle_translations( 'fbks-advanced-media' );
 	} );
 } );
@@ -29,9 +30,26 @@ add_action( 'enqueue_block_editor_assets', function () {
 	$base = 'build/advanced-media-library/editor-picker';
 	if ( ! is_readable( FBKS_PLUGIN_DIR . $base . '.asset.php' ) ) { return; }
 	$asset = require FBKS_PLUGIN_DIR . $base . '.asset.php';
-	wp_enqueue_script( 'fbks-editor-media-picker', FBKS_PLUGIN_URL . $base . '.js', $asset['dependencies'], $asset['version'], true );
-	$style = 'build/advanced-media-library/style-index' . ( is_rtl() ? '-rtl.css' : '.css' );
-	wp_enqueue_style( 'fbks-editor-media-picker-dataviews', FBKS_PLUGIN_URL . $style, array( 'wp-components' ), $asset['version'] );
-	wp_enqueue_style( 'fbks-editor-media-picker', FBKS_PLUGIN_URL . $base . ( is_rtl() ? '-rtl.css' : '.css' ), array( 'fbks-editor-media-picker-dataviews' ), $asset['version'] );
-	fbks_register_script_handle_translations( 'fbks-editor-media-picker' );
+	$rtl_suffix = is_rtl() ? '-rtl.css' : '.css';
+	$paths = array( $base . '.js', 'build/advanced-media-library/style-index' . $rtl_suffix, $base . $rtl_suffix );
+	foreach ( $paths as $path ) {
+		if ( ! is_readable( FBKS_PLUGIN_DIR . $path ) ) { return; }
+	}
+	$handle = 'fbks-editor-media-picker-loader';
+	$loader = 'includes/pro/js/media-picker-loader.js';
+	wp_enqueue_script(
+		$handle,
+		FBKS_PLUGIN_URL . $loader,
+		array_merge( $asset['dependencies'], array( 'wp-block-editor', 'wp-notices' ) ),
+		filemtime( FBKS_PLUGIN_DIR . $loader ),
+		true
+	);
+	$urls = array_map( static function ( $path ) use ( $asset ) {
+		return add_query_arg( 'ver', $asset['version'], FBKS_PLUGIN_URL . $path );
+	}, $paths );
+	wp_add_inline_script( $handle, 'window.fbksMediaPickerAssets = ' . wp_json_encode( array(
+		'script' => $urls[0],
+		'styles' => array_slice( $urls, 1 ),
+	), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+	fbks_register_script_handle_translations( $handle );
 } );

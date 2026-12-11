@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-09T13:56:58.723Z",
+  "translation-revision-date": "2026-12-11T07:44:48.823Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -11,6 +11,9 @@
       },
       "%1$d updated, %2$d already matched, %3$d failed.": [
         "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
+      ],
+      "%d out of 5 stars": [
+        "%d av 5 stjärnor"
       ],
       "%d selected files": [
         "%d valda filer"
@@ -50,9 +53,6 @@
       ],
       "Add Images": [
         "Lägg till bilder"
-      ],
-      "Add Media": [
-        "Lägg till media"
       ],
       "Add Video": [
         "Lägg till video"
@@ -212,6 +212,9 @@
       ],
       "Assign multiple categories to videos.": [
         "Tilldela flera kategorier till videor."
+      ],
+      "Assignment undone.": [
+        "Tilldelningen ångrades."
       ],
       "Audio": [
         "Ljud"
@@ -525,6 +528,9 @@
       "Color": [
         "Färg"
       ],
+      "Color Class": [
+        "Färgklass"
+      ],
       "Color Mode": [
         "Färgläge"
       ],
@@ -578,6 +584,9 @@
       ],
       "Could not save workspace preferences.": [
         "Det gick inte att spara arbetsytans inställningar."
+      ],
+      "Could not undo all assignment changes.": [
+        "Det gick inte att ångra alla tilldelningsändringar."
       ],
       "Create a brighter or more cinematic presentation.": [
         "Skapa en ljusare eller mer filmisk presentation."
@@ -1437,6 +1446,9 @@
       "Media permanently deleted.": [
         "Mediet har tagits bort permanent."
       ],
+      "Media uploaded.": [
+        "Media har laddats upp."
+      ],
       "Medium": [
         "Medium"
       ],
@@ -1746,6 +1758,9 @@
       "Rate image": [
         "Betygsätt bild"
       ],
+      "Rating": [
+        "Betyg"
+      ],
       "Read stored EXIF metadata.": [
         "Läs lagrad EXIF-metadata."
       ],
@@ -1856,6 +1871,9 @@
       ],
       "Search products…": [
         "Sok produkter…"
+      ],
+      "Select": [
+        "Välj"
       ],
       "Select After Image": [
         "Välj efter-bild"
@@ -2244,8 +2262,14 @@
       "Typography": [
         "Typografi"
       ],
+      "Undo": [
+        "Ångra"
+      ],
       "Unknown": [
         "Okänd"
+      ],
+      "Unrated": [
+        "Utan betyg"
       ],
       "Untitled": [
         "Utan titel"
