@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FolioBlocks 1.7.0-alpha\n"
+"Project-Id-Version: FolioBlocks 1.7.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-12-11 07:58:04+0000\n"
+"POT-Creation-Date: 2026-12-11 08:20:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -50,7 +50,7 @@ msgstr ""
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: src/advanced-media-library/index.js:626 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
+#: src/advanced-media-library/index.js:627 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
 #, php-format
 msgid "%d selected files"
 msgstr ""
@@ -134,7 +134,7 @@ msgstr ""
 msgid "A container block capable of displaying a background video (Self-Hosted or Vimeo)."
 msgstr ""
 
-#: includes/pro/php/media-library-access.php:16
+#: includes/pro/php/media-library-access.php:19
 msgid "A media organization taxonomy is already registered by another component."
 msgstr ""
 
@@ -365,7 +365,7 @@ msgstr ""
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr ""
 
-#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1001 src/advanced-media-library/editor-picker.js:311 src/advanced-media-library/index.js:557
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1001 src/advanced-media-library/editor-picker.js:311 src/advanced-media-library/index.js:558
 msgid "Advanced Media Library"
 msgstr ""
 
@@ -753,7 +753,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/advanced-media-library/index.js:526
+#: src/advanced-media-library/index.js:527
 #, php-format
 msgid "Category: %s ×"
 msgstr ""
@@ -1257,7 +1257,7 @@ msgstr ""
 msgid "Could not save this change."
 msgstr ""
 
-#: includes/pro/php/media-library-workspace.php:42 src/advanced-media-library/index.js:590
+#: includes/pro/php/media-library-workspace.php:42 src/advanced-media-library/index.js:591
 msgid "Could not save workspace preferences."
 msgstr ""
 
@@ -1467,7 +1467,7 @@ msgstr ""
 msgid "Delete category"
 msgstr ""
 
-#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:733
+#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:734
 msgid "Delete permanently"
 msgstr ""
 
@@ -1711,7 +1711,7 @@ msgstr ""
 msgid "Dramatic"
 msgstr ""
 
-#: src/advanced-media-library/index.js:627
+#: src/advanced-media-library/index.js:628
 msgid "Drop onto a category or tag to add an assignment."
 msgstr ""
 
@@ -2028,7 +2028,7 @@ msgstr ""
 msgid "Feedback"
 msgstr ""
 
-#: src/advanced-media-library/index.js:635
+#: src/advanced-media-library/index.js:636
 msgid "File Types"
 msgstr ""
 
@@ -2774,7 +2774,7 @@ msgstr ""
 msgid "Letter spacing"
 msgstr ""
 
-#: src/advanced-media-library/index.js:684
+#: src/advanced-media-library/index.js:685
 msgid "Library totals"
 msgstr ""
 
@@ -2910,7 +2910,7 @@ msgstr ""
 msgid "Loading latest news..."
 msgstr ""
 
-#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:547 src/advanced-media-library/video-preview.js:186
+#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:548 src/advanced-media-library/index.js:779 src/advanced-media-library/video-preview.js:186
 msgid "Loading media…"
 msgstr ""
 
@@ -3031,7 +3031,7 @@ msgstr ""
 msgid "Media categories"
 msgstr ""
 
-#: src/advanced-media-library/index.js:713
+#: src/advanced-media-library/index.js:714
 msgid "Media collection"
 msgstr ""
 
@@ -3067,15 +3067,15 @@ msgstr ""
 msgid "Media Metadata settings are unavailable."
 msgstr ""
 
-#: src/advanced-media-library/index.js:802
+#: src/advanced-media-library/index.js:812
 msgid "Media moved to the Trash."
 msgstr ""
 
-#: src/advanced-media-library/index.js:634
+#: src/advanced-media-library/index.js:635
 msgid "Media navigation"
 msgstr ""
 
-#: src/advanced-media-library/index.js:801
+#: src/advanced-media-library/index.js:811
 msgid "Media permanently deleted."
 msgstr ""
 
@@ -3172,7 +3172,7 @@ msgstr ""
 msgid "Move “%s” to the Trash? You can restore it from the WordPress Media Library."
 msgstr ""
 
-#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:732
+#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:733
 msgid "Move to Trash"
 msgstr ""
 
@@ -3400,7 +3400,7 @@ msgstr ""
 msgid "Orientation"
 msgstr ""
 
-#: src/advanced-media-library/index.js:696
+#: src/advanced-media-library/index.js:697
 msgid "Other files"
 msgstr ""
 
@@ -4135,7 +4135,7 @@ msgstr ""
 msgid "Resume Scan"
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:334 src/advanced-media-library/index.js:588 src/advanced-media-library/index.js:614 src/advanced-media-library/index.js:763 src/advanced-media-library/organization.js:251
+#: src/advanced-media-library/editor-picker.js:334 src/advanced-media-library/index.js:589 src/advanced-media-library/index.js:615 src/advanced-media-library/index.js:764 src/advanced-media-library/organization.js:251
 msgid "Retry"
 msgstr ""
 
@@ -5050,7 +5050,7 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: src/advanced-media-library/index.js:535
+#: src/advanced-media-library/index.js:536
 #, php-format
 msgid "Tag: %s ×"
 msgstr ""
@@ -5211,7 +5211,7 @@ msgstr ""
 msgid "Top Right"
 msgstr ""
 
-#: src/advanced-media-library/index.js:687
+#: src/advanced-media-library/index.js:688
 msgid "Total files"
 msgstr ""
 
@@ -5239,7 +5239,7 @@ msgstr ""
 msgid "Unclassified"
 msgstr ""
 
-#: src/advanced-media-library/index.js:607
+#: src/advanced-media-library/index.js:608
 msgid "Undo"
 msgstr ""
 
@@ -5731,7 +5731,7 @@ msgstr ""
 msgid "You can select up to 5 sources."
 msgstr ""
 
-#: includes/pro/admin/advanced-media-library.php:23 includes/pro/admin/global-settings.php:249 includes/pro/php/media-library-access.php:19
+#: includes/pro/admin/advanced-media-library.php:23 includes/pro/admin/global-settings.php:249 includes/pro/php/media-library-access.php:22
 msgid "You cannot access the Advanced Media Library."
 msgstr ""
 

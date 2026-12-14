@@ -513,6 +513,7 @@ function App() {
 				: null
 		);
 	}, [view.type, loading, result, organization?.can_assign]);
+	const loadingWithoutResults = loading && result.items.length === 0;
 	const collectionStatus = (
 		<div className="fbks-media-collection-status">
 			{category || activeTag ? (
@@ -541,7 +542,7 @@ function App() {
 				</div>
 			) : null}
 			<div role="status" className="fbks-media-status">
-				{loading ? (
+				{loading && !loadingWithoutResults ? (
 					<>
 						<Spinner />
 						{__('Loading media…', 'folioblocks')}
@@ -771,7 +772,16 @@ function App() {
 							{selectionToolbar
 								? createPortal(collectionStatus, selectionToolbar)
 								: collectionStatus}
-							<DataViews.Layout />
+							{loadingWithoutResults ? (
+								<div role="status" className="fbks-media-initial-loading">
+									<span className="fbks-media-initial-loading-message">
+										<Spinner />
+										{__('Loading media…', 'folioblocks')}
+									</span>
+								</div>
+							) : (
+								<DataViews.Layout />
+							)}
 							<DataViews.Footer />
 						</DataViews>
 					</MediaDragContext.Provider>
