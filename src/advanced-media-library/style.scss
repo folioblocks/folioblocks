@@ -298,18 +298,6 @@
 	max-height: 70vh;
 	background: #111;
 }
-.fbks-media-video-error {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	height: 100%;
-	padding: 16px;
-	box-sizing: border-box;
-	text-align: center;
-}
-
 .fbks-media-dialog {
 	display: flex;
 	flex-direction: column;
@@ -366,6 +354,7 @@
 }
 
 .fbks-media-video-surface {
+	container-type: inline-size;
 	position: relative;
 	width: 100%;
 	height: 100%;
@@ -378,27 +367,7 @@
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 56px;
-	height: 56px;
-	min-width: 56px;
-	padding: 0;
-	border-radius: 50%;
-	background: #000c;
-	color: #fff;
-}
-.fbks-media-video-play.components-button:hover {
-	background: #000e;
-	color: #fff;
-}
-.fbks-media-video-play.components-button svg {
-	width: 32px;
-	height: 32px;
-}
-.fbks-media-video-loading {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+	min-width: 0;
 }
 
 .fbks-media-card-rating {
@@ -431,4 +400,80 @@
 /* The Properties popover renders outside the library container. */
 .dataviews-view-config__properties > * > :has(.fbks-fixed-preview) {
 	display: none;
+}
+
+#fbks-advanced-media,
+.fbks-editor-media-picker {
+	// Scale against the card, including when the sidebar or grid density changes.
+	.fbks-file-preview,
+	.fbks-media-video-surface {
+		--fbks-preview-icon: min(42cqw, calc(20px + 20cqw), 116px);
+	}
+
+	.fbks-file-preview > svg,
+	.fbks-file-preview .fbks-audio-toggle,
+	.fbks-media-video-surface .fbks-media-video-play.components-button {
+		width: var(--fbks-preview-icon);
+		height: var(--fbks-preview-icon);
+	}
+
+	.fbks-file-preview .fbks-audio-toggle,
+	.fbks-media-video-surface .fbks-media-video-play.components-button {
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		margin: 0;
+		// Match the file glyph's visible height while keeping the full hit area.
+		padding: calc(var(--fbks-preview-icon) / 6);
+		border: 0;
+		border-radius: 50%;
+		color: #fff;
+		fill: currentColor;
+		cursor: pointer;
+		background-color: #1d2327;
+		background-clip: content-box;
+
+		> svg {
+			width: 75%;
+			height: 75%;
+		}
+
+		&:hover, &:focus-visible {
+			background-color: var(--wp-admin-theme-color, #3858e9);
+			color: #fff;
+		}
+	}
+
+	.fbks-file-preview {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		color: #50575e;
+		text-align: center;
+		font-size: 12px;
+		line-height: 1.4;
+		container-type: inline-size;
+
+		.fbks-file-extension {
+			font-size: clamp(11px, calc(7px + 4cqw), 26px);
+			max-width: 95%;
+			overflow-wrap: anywhere;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+		}
+
+		input[type='range'] {
+			position: absolute;
+			bottom: 3%;
+			width: 80%;
+			max-width: 260px;
+			height: 16px;
+			margin: 0;
+			accent-color: var(--wp-admin-theme-color, #3858e9);
+		}
+	}
 }

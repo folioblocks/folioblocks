@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-15T13:44:37.206Z",
+  "translation-revision-date": "2026-12-16T08:21:05.244Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -11,6 +11,10 @@
       },
       "%1$d updated, %2$d already matched, %3$d failed.": [
         "%1$d mis à jour, %2$d déjà conformes, %3$d en échec."
+      ],
+      "%d media file removed.": [
+        "%d fichier média retiré.",
+        "%d fichiers médias retirés."
       ],
       "%d out of 5 stars": [
         "%d étoiles sur 5"
@@ -197,6 +201,9 @@
       ],
       "Audio": [
         "Audio"
+      ],
+      "Audio unavailable": [
+        "Audio indisponible"
       ],
       "Automatic": [
         "Automatique"
@@ -540,6 +547,10 @@
       "Copy Link": [
         "Copier le lien"
       ],
+      "Could not confirm removal of %d file.": [
+        "Impossible de confirmer le retrait de %d fichier.",
+        "Impossible de confirmer le retrait de %d fichiers."
+      ],
       "Could not delete this media file.": [
         "Impossible de supprimer ce fichier multimédia."
       ],
@@ -662,6 +673,9 @@
       ],
       "Delete permanently": [
         "Supprimer définitivement"
+      ],
+      "Delete selected": [
+        "Supprimer la sélection"
       ],
       "Delete tag": [
         "Supprimer l’étiquette"
@@ -797,6 +811,9 @@
       ],
       "Edit Custom URL": [
         "Modifier l’URL personnalisée"
+      ],
+      "Edit Media": [
+        "Modifier le média"
       ],
       "Edit Page/Post Link": [
         "Modifier le lien de page/article"
@@ -1431,6 +1448,13 @@
       "Mobile": [
         "Mobile"
       ],
+      "Move %d file to the Trash?": [
+        "Mettre %d fichier à la corbeille ?",
+        "Mettre %d fichiers à la corbeille ?"
+      ],
+      "Move selected to Trash": [
+        "Mettre la sélection à la corbeille"
+      ],
       "Move to Trash": [
         "Déplacer dans la corbeille"
       ],
@@ -1605,6 +1629,9 @@
       "Password protection is managed by the Proofing Gallery block on this post.": [
         "La protection par mot de passe est gérée par le bloc Proofing Gallery de cet article."
       ],
+      "Pause audio": [
+        "Mettre en pause"
+      ],
       "Pause autoplay": [
         "Mettre en pause la lecture automatique"
       ],
@@ -1616,6 +1643,10 @@
       ],
       "Per-Image Gallery Overrides": [
         "Remplacements de la galerie par image"
+      ],
+      "Permanently delete %d file?": [
+        "Supprimer définitivement %d fichier ?",
+        "Supprimer définitivement %d fichiers ?"
       ],
       "Permanently delete “%s”? This removes the media file from your site and cannot be undone.": [
         "Supprimer définitivement « %s » ? Le fichier multimédia sera supprimé de votre site et cette action est irréversible."
@@ -1632,6 +1663,9 @@
       "Play Video in Lightbox": [
         "Lire la vidéo dans la visionneuse"
       ],
+      "Play audio": [
+        "Lire le fichier audio"
+      ],
       "Play autoplay": [
         "Reprendre la lecture automatique"
       ],
@@ -1646,6 +1680,9 @@
       ],
       "Post Password": [
         "Mot de passe de l’article"
+      ],
+      "Posts or galleries using these files may show broken media.": [
+        "Les médias risquent de ne plus s’afficher dans les publications ou les galeries qui utilisent ces fichiers."
       ],
       "Present images in a different order whenever the gallery loads.": [
         "Présentez les images dans un ordre différent à chaque chargement de la galerie."
@@ -1826,6 +1863,9 @@
       ],
       "Search products…": [
         "Rechercher des produits…"
+      ],
+      "Seek audio": [
+        "Avancer ou reculer dans le fichier audio"
       ],
       "Select": [
         "Sélectionner"
@@ -2157,6 +2197,9 @@
       "Thin": [
         "Fin"
       ],
+      "This cannot be undone.": [
+        "Cette action est irréversible."
+      ],
       "This gallery keeps a copy of the selected palette.": [
         "Cette galerie conserve une copie de la palette sélectionnée."
       ],
@@ -2366,6 +2409,9 @@
       ],
       "Yellow": [
         "Jaune"
+      ],
+      "You can restore trashed files from the WordPress Media Library.": [
+        "Vous pouvez restaurer les fichiers depuis la corbeille de la médiathèque WordPress."
       ],
       "Zoom In": [
         "Zoom avant"

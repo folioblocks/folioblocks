@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-15T13:44:36.506Z",
+  "translation-revision-date": "2026-12-16T08:21:04.588Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -11,6 +11,10 @@
       },
       "%1$d updated, %2$d already matched, %3$d failed.": [
         "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
+      ],
+      "%d media file removed.": [
+        "%d mediefil togs bort.",
+        "%d mediefiler togs bort."
       ],
       "%d out of 5 stars": [
         "%d av 5 stjärnor"
@@ -197,6 +201,9 @@
       ],
       "Audio": [
         "Ljud"
+      ],
+      "Audio unavailable": [
+        "Ljudet är inte tillgängligt"
       ],
       "Automatic": [
         "Automatisk"
@@ -540,6 +547,10 @@
       "Copy Link": [
         "Kopiera länk"
       ],
+      "Could not confirm removal of %d file.": [
+        "Det gick inte att bekräfta borttagningen av %d fil.",
+        "Det gick inte att bekräfta borttagningen av %d filer."
+      ],
       "Could not delete this media file.": [
         "Kunde inte ta bort mediefilen."
       ],
@@ -662,6 +673,9 @@
       ],
       "Delete permanently": [
         "Ta bort permanent"
+      ],
+      "Delete selected": [
+        "Ta bort valda"
       ],
       "Delete tag": [
         "Ta bort etikett"
@@ -797,6 +811,9 @@
       ],
       "Edit Custom URL": [
         "Redigera anpassad URL"
+      ],
+      "Edit Media": [
+        "Redigera media"
       ],
       "Edit Page/Post Link": [
         "Redigera sid-/inläggslänk"
@@ -1431,6 +1448,13 @@
       "Mobile": [
         "Mobil"
       ],
+      "Move %d file to the Trash?": [
+        "Flytta %d fil till papperskorgen?",
+        "Flytta %d filer till papperskorgen?"
+      ],
+      "Move selected to Trash": [
+        "Flytta valda till papperskorgen"
+      ],
       "Move to Trash": [
         "Flytta till papperskorgen"
       ],
@@ -1605,6 +1629,9 @@
       "Password protection is managed by the Proofing Gallery block on this post.": [
         "Lösenordsskyddet hanteras av bildgranskningsblocket i det här inlägget."
       ],
+      "Pause audio": [
+        "Pausa ljud"
+      ],
       "Pause autoplay": [
         "Pausa automatisk uppspelning"
       ],
@@ -1616,6 +1643,10 @@
       ],
       "Per-Image Gallery Overrides": [
         "Åsidosätter per bildgalleri"
+      ],
+      "Permanently delete %d file?": [
+        "Ta bort %d fil permanent?",
+        "Ta bort %d filer permanent?"
       ],
       "Permanently delete “%s”? This removes the media file from your site and cannot be undone.": [
         "Ta bort ”%s” permanent? Mediefilen tas bort från din webbplats och detta kan inte ångras."
@@ -1632,6 +1663,9 @@
       "Play Video in Lightbox": [
         "Spela video i ljuslåda"
       ],
+      "Play audio": [
+        "Spela ljud"
+      ],
       "Play autoplay": [
         "Starta automatisk uppspelning"
       ],
@@ -1646,6 +1680,9 @@
       ],
       "Post Password": [
         "Inläggslösenord"
+      ],
+      "Posts or galleries using these files may show broken media.": [
+        "Inlägg eller gallerier som använder filerna kan få trasiga medielänkar."
       ],
       "Present images in a different order whenever the gallery loads.": [
         "Visa bilder i en annan ordning varje gång galleriet laddas."
@@ -1826,6 +1863,9 @@
       ],
       "Search products…": [
         "Sok produkter…"
+      ],
+      "Seek audio": [
+        "Spola i ljudet"
       ],
       "Select": [
         "Välj"
@@ -2157,6 +2197,9 @@
       "Thin": [
         "Tunn"
       ],
+      "This cannot be undone.": [
+        "Detta går inte att ångra."
+      ],
       "This gallery keeps a copy of the selected palette.": [
         "Det här galleriet behåller en kopia av den valda paletten."
       ],
@@ -2366,6 +2409,9 @@
       ],
       "Yellow": [
         "Gul"
+      ],
+      "You can restore trashed files from the WordPress Media Library.": [
+        "Du kan återställa filer från papperskorgen i WordPress mediebibliotek."
       ],
       "Zoom In": [
         "Zooma in"

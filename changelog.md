@@ -4,10 +4,22 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-16
+
+### Added
+- File icons, extension labels and audio and video play buttons scale with the preview size. The Documents filter now includes Apple Pages, Numbers and Keynote files.
+- Audio cards now show a centered play button above the file extension and support inline playback, pause and seeking. Files without thumbnails display a centered icon with the file extension underneath.
+- In Media > Advanced, double-click a thumbnail or choose **Edit Media** from its three-dot menu to open the attachment editor even when titles are hidden.
+- Added a bulk deletion action to Media > Advanced with a file-count confirmation. It respects WordPress Trash settings and applies only to the selection.
+
+### Changed
+- Clarified the Advanced Media Library settings for the WordPress Media menu, media selection in FolioBlocks blocks and gallery image filtering. Updated the French, Italian, Spanish and Swedish translations.
+- Improved loading times for large media libraries by reducing repeated attachment permission checks, optimizing sidebar counts and metadata filters, and sending smaller REST responses.
+
 ## [1.7.0] - 2026-12-15
 
 ### Added
-- Added **Enable Gallery Filter Integration** to Advanced Media Library settings. It is on by default for eligible sites and works independently of the editor picker.
+- Added **Enable Gallery Image Filtering Integration** to Advanced Media Library settings. It is on by default for eligible sites and works independently of the editor picker.
 - Grid, Justified and Masonry Gallery can now import categories or tags directly assigned to their images. Each import merges matching names, preserves manual filters and updates the filter bar and individual Image Blocks in one undoable edit. Names containing commas and the reserved name “All” are skipped.
 - Added **Default Filter Source** to Global Block Defaults for each of those three galleries. Choose Manual (the default), Image Categories or Image Tags. Automatic imports run once when the first images are added to a new gallery. Filters remain editable, and later library changes require a new import. Video Gallery stays manual.
 - Added optional upload destinations in both Media > Advanced and the editor picker. Users with assignment permission can apply the current category, tag or both to new uploads. Failed assignments can be retried without uploading the files again.

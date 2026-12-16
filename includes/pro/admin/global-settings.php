@@ -1010,8 +1010,8 @@ if (! function_exists('fbks_render_global_settings_page')) {
 										<input type="hidden" name="fbks_enable_advanced_media_library" value="0" />
 										<input type="checkbox" name="fbks_enable_advanced_media_library" value="1" aria-labelledby="fbks-advanced-media-enable-label" aria-describedby="fbks-advanced-media-enable-help" <?php checked(fbks_media_library_enabled()); ?> />
 										<span class="fbks-settings-toggle-copy">
-											<span id="fbks-advanced-media-enable-label"><?php esc_html_e('Enable Advanced Media Library', 'folioblocks'); ?></span>
-											<span id="fbks-advanced-media-enable-help" class="fbks-settings-field-help"><?php esc_html_e('Show the Advanced library in the WordPress Media menu to browse files by category and tag.', 'folioblocks'); ?></span>
+											<span id="fbks-advanced-media-enable-label"><?php esc_html_e('Enable The Advanced Media Library', 'folioblocks'); ?></span>
+											<span id="fbks-advanced-media-enable-help" class="fbks-settings-field-help"><?php esc_html_e('Show the Advanced Media Library in the WordPress Media menu to browse and organize files by type, category, and tag.', 'folioblocks'); ?></span>
 										</span>
 									</label>
 
@@ -1019,7 +1019,7 @@ if (! function_exists('fbks_render_global_settings_page')) {
 										<input type="hidden" name="fbks_use_advanced_editor_picker" value="0" />
 										<input type="checkbox" name="fbks_use_advanced_editor_picker" value="1" aria-labelledby="fbks-advanced-editor-picker-label" aria-describedby="fbks-advanced-editor-picker-help" <?php checked((bool) get_option('fbks_use_advanced_editor_picker', false)); ?> />
 										<span class="fbks-settings-toggle-copy">
-											<span id="fbks-advanced-editor-picker-label"><?php esc_html_e("Use Advanced Media Library in FolioBlock's blocks", 'folioblocks'); ?></span>
+											<span id="fbks-advanced-editor-picker-label"><?php esc_html_e("Use Advanced Media Library when selecting media in FolioBlock's blocks", 'folioblocks'); ?></span>
 											<span id="fbks-advanced-editor-picker-help" class="fbks-settings-field-help"><?php esc_html_e('Replaced the default WordPress Media Library modal with the Advanced Media Library Modal', 'folioblocks'); ?></span>
 										</span>
 									</label>
@@ -1028,7 +1028,7 @@ if (! function_exists('fbks_render_global_settings_page')) {
 										<input type="hidden" name="fbks_gallery_filter_import" value="0" />
 										<input type="checkbox" name="fbks_gallery_filter_import" value="1" aria-labelledby="fbks-gallery-filter-import-label" aria-describedby="fbks-gallery-filter-import-help" <?php checked((bool) get_option('fbks_gallery_filter_import', true)); ?> />
 										<span class="fbks-settings-toggle-copy">
-											<span id="fbks-gallery-filter-import-label"><?php esc_html_e('Enable Gallery Filter Integration', 'folioblocks'); ?></span>
+											<span id="fbks-gallery-filter-import-label"><?php esc_html_e('Enable Gallery Image Filtering Integration', 'folioblocks'); ?></span>
 											<span id="fbks-gallery-filter-import-help" class="fbks-settings-field-help"><?php esc_html_e('Import image categories and tags from the Advanced Media Library into supported gallery filters.', 'folioblocks'); ?></span>
 										</span>
 									</label>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+	fileExtension,
 	formatOptions,
 	formatFilters,
 	selectedFormats,
@@ -89,4 +90,29 @@ test('rating and color class filters survive URL navigation with format filters'
 		{ field: 'color_class', operator: 'isAny', value: ['fbks-class-2'] },
 	]);
 	assert.deepEqual(readQuery(workspaceUrl(href, query), normalizePreferences({})), query);
+});
+
+test('file cards use the actual extension and fall back to known MIME formats', () => {
+	assert.equal(fileExtension({source_url: '/files/report.docx?download=1#top'}), 'DOCX');
+	assert.equal(fileExtension({mime_type: 'application/pdf'}), 'PDF');
+	assert.equal(fileExtension({mime_type: 'audio/mpeg'}), 'MP3');
+	assert.equal(fileExtension({source_url: '/sound.m4a', mime_type: 'audio/mp4'}), 'M4A');
+	assert.equal(fileExtension({source_url: '/file?next=.pdf'}), '');
+});
+
+test('file labels cover iWork, Excel and audio/video beyond MP3 and MP4', () => {
+	for (const [mime_type, label] of [
+		['application/vnd.apple.pages', 'PAGES'],
+		['application/vnd.apple.numbers', 'NUMBERS'],
+		['application/vnd.apple.keynote', 'KEY'],
+		['application/vnd.ms-excel', 'XLS'],
+		['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'XLSX'],
+		['audio/flac', 'FLAC'],
+		['video/webm', 'WEBM'],
+	]) assert.equal(fileExtension({ mime_type }), label);
+	assert.equal(fileExtension({
+		source_url: '/download?id=2',
+		media_details: { file: '2026/12/interview.m4a' },
+		mime_type: 'audio/mpeg',
+	}), 'M4A');
 });

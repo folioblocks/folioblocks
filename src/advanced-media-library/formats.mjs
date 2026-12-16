@@ -27,6 +27,9 @@ const labels = {
 	'text/csv': 'CSV (.csv)',
 	'application/rtf': 'RTF (.rtf)',
 	'text/rtf': 'RTF (.rtf)',
+	'application/vnd.apple.pages': 'Pages (.pages)',
+	'application/vnd.apple.numbers': 'Numbers (.numbers)',
+	'application/vnd.apple.keynote': 'Keynote (.key)',
 	'application/msword': 'DOC (.doc)',
 	'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
 		'DOCX (.docx)',
@@ -87,4 +90,12 @@ export function formatOptions(records, group, selected = []) {
 			label: `${formatLabel(entry.mime)} · ${Number(entry.count || 0).toLocaleString()}`,
 		}))
 		.sort((a, b) => a.label.localeCompare(b.label));
+}
+
+export function fileExtension(item) {
+	const extension = [item.source_url, item.media_details?.file]
+		.map((path) => path?.split(/[?#]/)[0].match(/\.([a-z0-9]{1,10})$/i)?.[1])
+		.find(Boolean);
+	const fallback = labels[item.mime_type]?.match(/\(\.([a-z0-9]+)/i)?.[1];
+	return (extension || fallback || '').toUpperCase();
 }

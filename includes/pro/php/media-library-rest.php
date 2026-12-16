@@ -15,6 +15,7 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => 'fbks_media_library_permission_check',
 		'callback' => 'fbks_media_library_preview_items',
 		'args' => array(
+			'representation' => array( 'type' => 'string', 'enum' => array( 'dashboard', 'picker' ) ),
 			'page' => array( 'type' => 'integer', 'default' => 1, 'minimum' => 1 ),
 			'per_page' => array( 'type' => 'integer', 'default' => 50, 'minimum' => 1, 'maximum' => 100 ),
 			'search' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
@@ -83,14 +84,14 @@ function fbks_media_library_filter_metadata_ids( $visible, $ratings, $classes ) 
 	}
 	global $wpdb;
 	$matches = array();
-	foreach ( array_chunk( $visible, 500 ) as $ids ) {
-		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+	foreach ( array_chunk( $visible, 2000 ) as $ids ) {
+		$object_ids = implode( ',', array_map( 'intval', $ids ) );
 		$records = $wpdb->get_results( $wpdb->prepare(
 			"SELECT meta.post_id, meta.meta_value FROM {$wpdb->postmeta} meta
 			 INNER JOIN {$wpdb->posts} attachment ON attachment.ID = meta.post_id
 			 WHERE meta.meta_key = %s AND attachment.post_mime_type LIKE %s
-			 AND meta.post_id IN ($placeholders) ORDER BY meta.meta_id",
-			array_merge( array( FBKS_MEDIA_METADATA_META_KEY, 'image/%' ), $ids )
+			 AND meta.post_id IN ($object_ids) ORDER BY meta.meta_id",
+			FBKS_MEDIA_METADATA_META_KEY, 'image/%'
 		) );
 		$seen = array();
 		foreach ( $records as $record ) {
@@ -99,24 +100,76 @@ function fbks_media_library_filter_metadata_ids( $visible, $ratings, $classes ) 
 			$seen[ $id ] = true;
 			$stored = maybe_unserialize( $record->meta_value );
 			if ( ! is_array( $stored ) ) { continue; }
-			$library = fbks_normalize_library_media_metadata( $stored['library'] ?? array(), $stored['embedded'] ?? array() );
-			if ( ( ! $ratings || in_array( $library['rating'], $ratings, true ) ) &&
-				( ! $classes || in_array( $library['colorClass'], $classes, true ) ) ) {
-				$matches[] = $id;
+			// Match card semantics without normalizing unrelated EXIF or source fields.
+			// An explicit null in the library clears the embedded value.
+			$library = is_array( $stored['library'] ?? null ) ? $stored['library'] : array();
+			$embedded = is_array( $stored['embedded'] ?? null ) ? $stored['embedded'] : array();
+			if ( $ratings ) {
+				$rating = array_key_exists( 'rating', $library ) ? $library['rating'] : ( $embedded['rating'] ?? null );
+				if ( ! in_array( fbks_sanitize_media_rating( $rating ), $ratings, true ) ) { continue; }
 			}
+			if ( $classes ) {
+				$color = array_key_exists( 'colorClass', $library ) ? $library['colorClass'] : ( $embedded['colorClass'] ?? null );
+				if ( ! in_array( fbks_sanitize_media_color_class( $color ), $classes, true ) ) { continue; }
+			}
+			$matches[] = $id;
 		}
 	}
 	return $matches;
+}
+
+/** Keep the picker data passed to blocks by toSelectedMedia, including EXIF. */
+function fbks_media_library_item_fields( $representation ) {
+	$fields = array( 'id', 'date', 'title', 'mime_type', 'source_url', 'media_details', 'folioblocks_media_metadata' );
+	if ( 'picker' === $representation ) {
+		$fields = array_merge( $fields, array( 'alt_text', 'caption', 'folioblocks_image_meta' ) );
+	}
+	return $fields;
+}
+
+/** Core may add extra fields through REST filters. Limit nested card data here too. */
+function fbks_media_library_compact_item( $item, $fields, $representation ) {
+	$item = array_intersect_key( $item, array_flip( $fields ) );
+	if ( 'picker' === $representation ) {
+		if ( isset( $item['caption'] ) ) {
+			$item['caption'] = array( 'raw' => $item['caption']['raw'] ?? '' );
+		}
+		return $item;
+	}
+
+	$details = (array) ( $item['media_details'] ?? array() );
+	$preview = array_intersect_key( $details, array_flip( array( 'width', 'height', 'file' ) ) );
+	foreach ( $details['sizes'] ?? array() as $name => $size ) {
+		$preview['sizes'][ $name ] = array_intersect_key( (array) $size, array_flip( array( 'width', 'height', 'source_url' ) ) );
+	}
+	$item['media_details'] = (object) $preview;
+	$library = $item['folioblocks_media_metadata']['library'] ?? null;
+	if ( is_array( $library ) ) {
+		$item['folioblocks_media_metadata'] = array(
+			'library' => array_intersect_key( $library, array( 'rating' => true, 'colorClass' => true ) ),
+		);
+	} else {
+		unset( $item['folioblocks_media_metadata'] );
+	}
+	return $item;
 }
 
 function fbks_media_library_preview_items( $request ) {
 	// Repeat the feature gate for internal callers; never proxy arbitrary core params.
 	$permission = fbks_media_library_permission_check();
 	if ( is_wp_error( $permission ) ) { return $permission; }
-	$visible = fbks_media_library_visible_ids();
-	if ( is_wp_error( $visible ) ) { return $visible; }
 	$ratings = array_map( 'intval', $request['ratings'] ?? array() );
 	$classes = array_map( 'intval', $request['color_classes'] ?? array() );
+	// For unrestricted collection reads, let WordPress paginate its own query.
+	// Metadata filters still need an explicit candidate list. A null scope means
+	// native visibility, whereas an empty list must always yield zero results.
+	$visible = null;
+	$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	if ( $ratings || $classes || ! fbks_media_library_can_query_ids()
+		|| ( $privacy_id && 'attachment' === get_post_type( $privacy_id ) ) ) {
+		$visible = fbks_media_library_visible_ids();
+		if ( is_wp_error( $visible ) ) { return $visible; }
+	}
 	if ( $ratings || $classes ) {
 		$visible = fbks_media_library_filter_metadata_ids( $visible, $ratings, $classes );
 	}
@@ -132,7 +185,14 @@ function fbks_media_library_preview_items( $request ) {
 	foreach ( array( 'page', 'per_page', 'search', 'orderby', 'order' ) as $key ) {
 		$core_request->set_param( $key, $request[ $key ] );
 	}
+	// Unversioned callers that omit representation retain the original response.
+	$representation = $request['representation'];
+	$fields = $representation ? fbks_media_library_item_fields( $representation ) : array();
+	if ( $fields ) {
+		$core_request->set_param( '_fields', $fields );
+	}
 	$core_request->set_param( 'context', 'edit' );
+	$core_request->set_param( 'status', array( 'inherit' ) );
 	if ( 'document' === $request['file_type'] ) {
 		// Explicit document types; archives and executable application types are excluded.
 		$core_request->set_param( 'mime_type', implode( ',', fbks_media_library_document_mimes() ) );
@@ -154,8 +214,10 @@ function fbks_media_library_preview_items( $request ) {
 	// Internal REST dispatch applies core schema validation, permissions and filters.
 	$scope = function ( $args, $native_request ) use ( $core_request, $visible, $tax_query, $formats_requested, $format_scope ) {
 		if ( $native_request !== $core_request ) { return $args; }
-		$ids = isset( $args['post__in'] ) && $args['post__in'] ? array_intersect( $visible, $args['post__in'] ) : $visible;
-		$args['post__in'] = $ids ? array_values( $ids ) : array( 0 );
+		if ( null !== $visible ) {
+			$ids = isset( $args['post__in'] ) && $args['post__in'] ? array_intersect( $visible, $args['post__in'] ) : $visible;
+			$args['post__in'] = $ids ? array_values( $ids ) : array( 0 );
+		}
 		if ( count( $tax_query ) > 1 ) { $args['tax_query'] = empty( $args['tax_query'] ) ? $tax_query : array( 'relation' => 'AND', $args['tax_query'], $tax_query ); }
 		if ( $formats_requested ) { $args['fbks_media_format_scope'] = $format_scope; $args['suppress_filters'] = false; }
 		$args['orderby'] = array( $core_request['orderby'] => $core_request['order'], 'ID' => $core_request['order'] );
@@ -173,6 +235,9 @@ function fbks_media_library_preview_items( $request ) {
 	$memberships = array();
 	foreach ( $relations as $relation ) { $memberships[ $relation->object_id ][ $relation->taxonomy ][] = (int) $relation->term_id; }
 	foreach ( $items as &$item ) {
+		if ( $fields ) {
+			$item = fbks_media_library_compact_item( $item, $fields, $representation );
+		}
 		if ( 0 === strpos( $item['mime_type'], 'video/' ) ) {
 			$poster_id = get_post_thumbnail_id( $item['id'] );
 			if ( $poster_id && current_user_can( 'read_post', $poster_id ) && wp_attachment_is_image( $poster_id ) ) {
@@ -182,8 +247,10 @@ function fbks_media_library_preview_items( $request ) {
 		if ( 0 === strpos( $item['mime_type'], 'image/' ) && function_exists( 'fbks_current_user_can_view_media_metadata' ) ) {
 			$item['fbks_can_view_card_metadata'] = fbks_current_user_can_view_media_metadata( $item['id'] );
 		}
-		$item['fbks_can_delete'] = current_user_can( 'delete_post', $item['id'] );
-		$item['fbks_can_trash'] = fbks_media_library_can_trash( get_post( $item['id'] ) );
+		if ( 'picker' !== $representation ) {
+			$item['fbks_can_delete'] = current_user_can( 'delete_post', $item['id'] );
+			$item['fbks_can_trash'] = fbks_media_library_can_trash( get_post( $item['id'] ) );
+		}
 		$item['fbks_categories'] = $memberships[ $item['id'] ]['fbks_media_category'] ?? array();
 		$item['fbks_tags'] = $memberships[ $item['id'] ]['fbks_media_tag'] ?? array();
 	}
@@ -203,7 +270,7 @@ function fbks_media_library_delete_item_permission( $request ) {
 	$permission = fbks_media_library_permission_check();
 	if ( true !== $permission ) { return $permission; }
 	$id = (int) $request['id'];
-	$visible = fbks_media_library_visible_ids();
+	$visible = fbks_media_library_visible_ids( array( $id ) );
 	if ( is_wp_error( $visible ) ) { return $visible; }
 	if ( ! in_array( $id, $visible, true ) || ! current_user_can( 'delete_post', $id ) ) {
 		return new WP_Error( 'fbks_media_delete_forbidden', __( 'You cannot delete this media file.', 'folioblocks' ), array( 'status' => 403 ) );

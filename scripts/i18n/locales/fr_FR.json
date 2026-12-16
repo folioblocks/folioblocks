@@ -311,6 +311,7 @@
     "E-Commerce Settings": "Réglages e-commerce",
     "E-Commerce Styles": "Styles e-commerce",
     "Edit": "Modifier",
+    "Edit Media": "Modifier le média",
     "Edit Custom URL": "Modifier l’URL personnalisée",
     "Edit Page/Post Link": "Modifier le lien de page/article",
     "Edit WooCommerce Product": "Modifier le produit WooCommerce",
@@ -1357,11 +1358,11 @@
     "Other files": "Autres fichiers",
     "Could not save workspace preferences.": "Impossible d’enregistrer les préférences de l’espace de travail.",
     "Format": "Format",
-    "Enable Advanced Media Library": "Activer la médiathèque avancée",
-    "Use Advanced Media Library in FolioBlock's blocks": "Utiliser la médiathèque avancée dans les blocs FolioBlocks",
+    "Enable The Advanced Media Library": "Activer la médiathèque avancée",
+    "Use Advanced Media Library when selecting media in FolioBlock's blocks": "Utiliser la médiathèque avancée pour sélectionner des médias dans les blocs FolioBlocks",
     "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Remplace la fenêtre de la médiathèque WordPress par celle de la médiathèque avancée",
     "Manage how you browse and select media with FolioBlocks.": "Gérez la navigation et la sélection des médias avec FolioBlocks.",
-    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Affichez la médiathèque avancée dans le menu Médias de WordPress pour parcourir les fichiers par catégorie et par étiquette.",
+    "Show the Advanced Media Library in the WordPress Media menu to browse and organize files by type, category, and tag.": "Affiche la médiathèque avancée dans le menu Médias de WordPress pour parcourir et organiser les fichiers par type, catégorie et étiquette.",
     "Undo": "Annuler",
     "Could not undo all assignment changes.": "Impossible d’annuler toutes les modifications d’affectation.",
     "Assignment undone.": "Affectation annulée.",
@@ -1375,7 +1376,7 @@
     "Could not import filters. Please try again.": "Impossible d’importer les filtres. Réessayez.",
     "Could not import gallery filters. Try again in Gallery Filtering Settings.": "Impossible d’importer les filtres de la galerie. Réessayez dans les réglages de filtrage de la galerie.",
     "Default Filter Source": "Source des filtres par défaut",
-    "Enable Gallery Filter Integration": "Activer l’intégration des filtres de galerie",
+    "Enable Gallery Image Filtering Integration": "Activer l’intégration du filtrage des images de galerie",
     "Files uploaded, but some assignments failed.": "Les fichiers ont été téléversés, mais certaines affectations ont échoué.",
     "Filters imported: %1$d. Matching images: %2$d.": "Filtres importés : %1$d. Images correspondantes : %2$d.",
     "Image Categories": "Catégories d’images",
@@ -1391,6 +1392,31 @@
     "Retry assignment": "Réessayer l’affectation",
     "Tag uploaded files with %s": "Attribuer l’étiquette %s aux fichiers téléversés",
     "Tag: %1$s (%2$d failed)": "Étiquette : %1$s (%2$d échecs)",
-    "These filters are already assigned.": "Ces filtres sont déjà attribués."
+    "These filters are already assigned.": "Ces filtres sont déjà attribués.",
+    "Delete selected": "Supprimer la sélection",
+    "Move selected to Trash": "Mettre la sélection à la corbeille",
+    "%d media file removed.": [
+      "%d fichier média retiré.",
+      "%d fichiers médias retirés."
+    ],
+    "Could not confirm removal of %d file.": [
+      "Impossible de confirmer le retrait de %d fichier.",
+      "Impossible de confirmer le retrait de %d fichiers."
+    ],
+    "Permanently delete %d file?": [
+      "Supprimer définitivement %d fichier ?",
+      "Supprimer définitivement %d fichiers ?"
+    ],
+    "This cannot be undone.": "Cette action est irréversible.",
+    "Move %d file to the Trash?": [
+      "Mettre %d fichier à la corbeille ?",
+      "Mettre %d fichiers à la corbeille ?"
+    ],
+    "You can restore trashed files from the WordPress Media Library.": "Vous pouvez restaurer les fichiers depuis la corbeille de la médiathèque WordPress.",
+    "Posts or galleries using these files may show broken media.": "Les médias risquent de ne plus s’afficher dans les publications ou les galeries qui utilisent ces fichiers.",
+    "Play audio": "Lire le fichier audio",
+    "Pause audio": "Mettre en pause",
+    "Seek audio": "Avancer ou reculer dans le fichier audio",
+    "Audio unavailable": "Audio indisponible"
   }
 }

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FolioBlocks 1.7.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-12-15 13:44:36+0000\n"
-"PO-Revision-Date: 2026-12-15 13:44:36+0000\n"
+"POT-Creation-Date: 2026-12-16 12:11:05+0000\n"
+"PO-Revision-Date: 2026-12-16 12:11:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -35,7 +35,7 @@ msgstr "* Korrekturgalleriblock är tillgängligt i planerna Business och Agency
 msgid "%1$d — %2$s"
 msgstr "%1$d — %2$s"
 
-#: src/advanced-media-library/index.js:367
+#: src/advanced-media-library/index.js:384
 #, php-format
 msgid "%1$d updated, %2$d already matched, %3$d failed."
 msgstr "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
@@ -45,17 +45,24 @@ msgstr "%1$d uppdaterade, %2$d stämde redan, %3$d misslyckades."
 msgid "%1$sIf FolioBlocks has helped you create better galleries, would you mind leaving a review? Your feedback helps other photographers and potential users find the plugin and supports its continued development.%2$s%1$s%3$s &nbsp;&middot;&nbsp; %4$s &nbsp;&middot;&nbsp; %5$s%2$s"
 msgstr "%1$sOm FolioBlocks har hjälpt dig att skapa bättre gallerier, skulle du ha något emot att lämna en recension? Din feedback hjälper andra fotografer och potentiella användare att hitta plugin-programmet och stödjer dess fortsatta utveckling.%2$s%1$s%3$s  ·  %4$s  ·  %5$s%2$s"
 
+#: src/advanced-media-library/index.js:519
+#, php-format
+msgid "%d media file removed."
+msgid_plural "%d media files removed."
+msgstr[0] "%d mediefil togs bort."
+msgstr[1] "%d mediefiler togs bort."
+
 #: src/advanced-media-library/card-metadata.js:15 src/advanced-media-library/card-metadata.js:23
 #, php-format
 msgid "%d out of 5 stars"
 msgstr "%d av 5 stjärnor"
 
-#: src/advanced-media-library/index.js:627 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
+#: src/advanced-media-library/index.js:684 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
 #, php-format
 msgid "%d selected files"
 msgstr "%d valda filer"
 
-#: src/advanced-media-library/editor-picker.js:392
+#: src/advanced-media-library/editor-picker.js:393
 #, php-format
 msgid "%d selected in total"
 msgstr "Totalt %d markerade"
@@ -147,7 +154,7 @@ msgstr "En bildgranskningssession har skickats in."
 msgid "A proofing session is active or unfinished. Avoid updating this page until the client submits their selections."
 msgstr "En bildgranskningssession är aktiv eller oavslutad. Undvik att uppdatera sidan tills kunden har skickat in sitt urval."
 
-#: includes/pro/php/media-library-organization.php:190 includes/pro/php/media-library-rest.php:128
+#: includes/pro/php/media-library-organization.php:375 includes/pro/php/media-library-rest.php:181
 msgid "A selected category or tag no longer exists."
 msgstr "En vald kategori eller etikett finns inte längre."
 
@@ -183,7 +190,7 @@ msgstr "Lägg till ett filterfält som riktar sig mot besökare."
 msgid "Add assignment"
 msgstr "Lägg till tilldelning"
 
-#: src/advanced-media-library/index.js:465 src/advanced-media-library/organization.js:457
+#: src/advanced-media-library/index.js:483 src/advanced-media-library/organization.js:457
 msgid "Add category"
 msgstr "Lägg till kategori"
 
@@ -239,7 +246,7 @@ msgstr "Lägg till rundade hörn."
 msgid "Add subcategory"
 msgstr "Lägg till underkategori"
 
-#: src/advanced-media-library/index.js:466 src/advanced-media-library/organization.js:458
+#: src/advanced-media-library/index.js:484 src/advanced-media-library/organization.js:458
 msgid "Add tag"
 msgstr "Lägg till etikett"
 
@@ -285,7 +292,7 @@ msgstr "Lägg till videor"
 msgid "Add Watermark"
 msgstr "Lägg till vattenstämpel"
 
-#: src/advanced-media-library/index.js:385
+#: src/advanced-media-library/index.js:402
 msgid "Adding assignment…"
 msgstr "Lägger till tilldelning…"
 
@@ -334,7 +341,7 @@ msgstr "Avancerade klickåtgärder för bilder och video: ljuslåda, nedladdning
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr "Avancerade ljuslådekontroller: ljust/mörkt tema, helskärm, bildräknare, zoom, bildtexter, EXIF, produktinformation och social delning"
 
-#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1003 src/advanced-media-library/editor-picker.js:285 src/advanced-media-library/index.js:555
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1003 src/advanced-media-library/editor-picker.js:286 src/advanced-media-library/index.js:612
 msgid "Advanced Media Library"
 msgstr "Avancerat mediebibliotek"
 
@@ -358,7 +365,7 @@ msgstr "Agency"
 msgid "Alignment & Style Controls for Save & Continue and Submit buttons"
 msgstr "Justerings- och stilkontroller för knapparna Spara och fortsätt och Skicka in"
 
-#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:33 src/fbks-helpers/filteringPremiumControls.js:210
+#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:36 src/fbks-helpers/filteringPremiumControls.js:210
 msgid "All"
 msgstr "Alla"
 
@@ -442,13 +449,17 @@ msgstr "Tilldela flera kategorier till bilder."
 msgid "Assign multiple categories to videos."
 msgstr "Tilldela flera kategorier till videor."
 
-#: src/advanced-media-library/index.js:439
+#: src/advanced-media-library/index.js:456
 msgid "Assignment undone."
 msgstr "Tilldelningen ångrades."
 
-#: src/advanced-media-library/index.js:36
+#: src/advanced-media-library/index.js:39
 msgid "Audio"
 msgstr "Ljud"
+
+#: src/advanced-media-library/file-preview.js:97
+msgid "Audio unavailable"
+msgstr "Ljudet är inte tillgängligt"
 
 #: includes/pro/php/block-defaults.php:422 src/carousel-gallery-block/edit.js:720
 msgid "Automatic"
@@ -654,7 +665,7 @@ msgstr "Kamera"
 msgid "Camera Model"
 msgstr "Kameramodell"
 
-#: src/advanced-media-library/delete-media.js:63 src/advanced-media-library/organization.js:180 src/advanced-media-library/organization.js:551
+#: src/advanced-media-library/delete-media.js:64 src/advanced-media-library/delete-media.js:127 src/advanced-media-library/organization.js:180 src/advanced-media-library/organization.js:551
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -694,7 +705,7 @@ msgstr "Karusellens uppspelningskontroller: med anpassade stilkontroller"
 msgid "Carousel Styles"
 msgstr "Karusellstilar"
 
-#: src/advanced-media-library/editor-picker.js:129 src/advanced-media-library/index.js:488 src/advanced-media-library/organization.js:34 src/fbks-helpers/GalleryFilterImportControl.js:204
+#: src/advanced-media-library/editor-picker.js:133 src/advanced-media-library/index.js:542 src/advanced-media-library/organization.js:34 src/fbks-helpers/GalleryFilterImportControl.js:204
 msgid "Categories"
 msgstr "Kategorier"
 
@@ -707,7 +718,7 @@ msgstr "Kategori"
 msgid "Category: %1$s (%2$d failed)"
 msgstr "Kategori: %1$s (%2$d misslyckades)"
 
-#: src/advanced-media-library/index.js:524
+#: src/advanced-media-library/index.js:581
 #, php-format
 msgid "Category: %s ×"
 msgstr "Kategori: %s ×"
@@ -793,7 +804,7 @@ msgstr "Välj en ljus eller mörk ljusbordsbakgrund."
 msgid "Choose a light or dark presentation for your filmstrip."
 msgstr "Välj ett ljust eller mörkt utseende för filmremsan."
 
-#: includes/pro/php/media-library-organization.php:161
+#: includes/pro/php/media-library-organization.php:346
 msgid "Choose a valid parent category outside this category’s descendants."
 msgstr "Välj en giltig överordnad kategori som inte är en underkategori till denna kategori."
 
@@ -1187,7 +1198,14 @@ msgstr "Kopiera länk"
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
 
-#: src/advanced-media-library/delete-media.js:28
+#: src/advanced-media-library/index.js:524
+#, php-format
+msgid "Could not confirm removal of %d file."
+msgid_plural "Could not confirm removal of %d files."
+msgstr[0] "Det gick inte att bekräfta borttagningen av %d fil."
+msgstr[1] "Det gick inte att bekräfta borttagningen av %d filer."
+
+#: src/advanced-media-library/delete-media.js:29
 msgid "Could not delete this media file."
 msgstr "Kunde inte ta bort mediefilen."
 
@@ -1203,19 +1221,19 @@ msgstr "Kunde inte importera filtren. Försök igen."
 msgid "Could not import gallery filters. Try again in Gallery Filtering Settings."
 msgstr "Kunde inte importera gallerifiltren. Försök igen i inställningarna för gallerifiltrering."
 
-#: src/advanced-media-library/editor-picker.js:223 src/advanced-media-library/index.js:247
+#: src/advanced-media-library/editor-picker.js:228 src/advanced-media-library/index.js:268
 msgid "Could not load media."
 msgstr "Kunde inte läsa in media."
 
-#: src/advanced-media-library/editor-picker.js:193 src/advanced-media-library/index.js:177
+#: includes/pro/php/media-library-organization.php:280 src/advanced-media-library/editor-picker.js:197 src/advanced-media-library/index.js:197
 msgid "Could not load organization."
 msgstr "Kunde inte läsa in organiseringen."
 
-#: src/advanced-media-library/index.js:399 src/advanced-media-library/organization.js:88
+#: src/advanced-media-library/index.js:416 src/advanced-media-library/organization.js:88
 msgid "Could not save this change."
 msgstr "Kunde inte spara ändringen."
 
-#: includes/pro/php/media-library-workspace.php:43 src/advanced-media-library/index.js:591
+#: includes/pro/php/media-library-workspace.php:43 src/advanced-media-library/index.js:648
 msgid "Could not save workspace preferences."
 msgstr "Det gick inte att spara arbetsytans inställningar."
 
@@ -1223,7 +1241,7 @@ msgstr "Det gick inte att spara arbetsytans inställningar."
 msgid "Could not save. Please try again."
 msgstr "Det gick inte att spara. Försök igen."
 
-#: src/advanced-media-library/index.js:436
+#: src/advanced-media-library/index.js:453
 msgid "Could not undo all assignment changes."
 msgstr "Det gick inte att ångra alla tilldelningsändringar."
 
@@ -1429,9 +1447,13 @@ msgstr "Ta bort ”%s”? Filerna finns kvar i biblioteket. Endast denna etikett
 msgid "Delete category"
 msgstr "Ta bort kategori"
 
-#: src/advanced-media-library/delete-media.js:12 src/advanced-media-library/index.js:734
+#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:800
 msgid "Delete permanently"
 msgstr "Ta bort permanent"
+
+#: src/advanced-media-library/delete-media.js:87 src/advanced-media-library/index.js:508
+msgid "Delete selected"
+msgstr "Ta bort valda"
 
 #: src/advanced-media-library/organization.js:44
 msgid "Delete tag"
@@ -1449,7 +1471,7 @@ msgstr "Ta bort den här vattenstämpeln"
 msgid "Delete this watermark? This change will be saved immediately."
 msgstr "Ta bort den här vattenstämpeln? Ändringen sparas omedelbart."
 
-#: src/advanced-media-library/index.js:345
+#: src/advanced-media-library/index.js:362
 msgid "Deleted. Files remain in the library."
 msgstr "Borttagen. Filerna finns kvar i biblioteket."
 
@@ -1597,7 +1619,7 @@ msgstr "Visar överläggsinnehållet över en diskret toning längst ned på bil
 msgid "Displays videos in a responsive grid with thumbnails, titles, and lightbox playback."
 msgstr "Visar videor i ett responsivt rutnät med miniatyrer, titlar och uppspelning i lightbox."
 
-#: src/advanced-media-library/index.js:37
+#: src/advanced-media-library/index.js:40
 msgid "Documents"
 msgstr "Dokument"
 
@@ -1645,7 +1667,7 @@ msgstr "Startposition för draghandtag (%)"
 msgid "Dramatic"
 msgstr "Dramatisk"
 
-#: src/advanced-media-library/index.js:628
+#: src/advanced-media-library/index.js:685
 msgid "Drop onto a category or tag to add an assignment."
 msgstr "Släpp på en kategori eller etikett för att lägga till en tilldelning."
 
@@ -1688,6 +1710,10 @@ msgstr "Redigera kategori"
 #: src/image-block/premium.js:885
 msgid "Edit Custom URL"
 msgstr "Redigera anpassad URL"
+
+#: src/advanced-media-library/index.js:787
+msgid "Edit Media"
+msgstr "Redigera media"
 
 #: src/image-block/premium.js:977
 msgid "Edit Page/Post Link"
@@ -1736,10 +1762,6 @@ msgstr "Inbäddat: %1$s · Etikett: %2$s"
 msgid "Embedded: %s"
 msgstr "Inbäddat: %s"
 
-#: includes/pro/admin/global-settings.php:1013
-msgid "Enable Advanced Media Library"
-msgstr "Aktivera Avancerat mediabibliotek"
-
 #: includes/pro/admin/global-settings.php:581
 msgid "Enable at least one metadata import option before scanning existing media."
 msgstr "Aktivera minst ett alternativ för metadataimport innan du skannar befintliga medier."
@@ -1777,13 +1799,13 @@ msgstr "Aktivera helskärmsläge"
 msgid "Enable Full-Screen Mode for the gallery on the frontend."
 msgstr "Aktivera helskärmsläge för galleriet på frontenden."
 
-#: includes/pro/admin/global-settings.php:1031
-msgid "Enable Gallery Filter Integration"
-msgstr "Aktivera integrering med gallerifilter"
-
 #: includes/pro/php/block-defaults.php:331
 msgid "Enable Gallery Filtering"
 msgstr "Aktivera gallerifiltrering"
+
+#: includes/pro/admin/global-settings.php:1031
+msgid "Enable Gallery Image Filtering Integration"
+msgstr "Aktivera integrering med bildfiltrering i gallerier"
 
 #: src/proofing-gallery-block/edit.js:1076
 msgid "Enable Hearts"
@@ -1824,6 +1846,10 @@ msgstr "Aktivera zoom i ljuslådan"
 #: includes/pro/admin/global-settings.php:1179 src/proofing-gallery-block/edit.js:1117
 msgid "Enable Star Ratings"
 msgstr "Aktivera stjärnbetyg"
+
+#: includes/pro/admin/global-settings.php:1013
+msgid "Enable The Advanced Media Library"
+msgstr "Aktivera Avancerat mediabibliotek"
 
 #: includes/pro/admin/global-settings.php:1380
 msgid "Enable the default watermark for new compatible blocks"
@@ -1873,7 +1899,7 @@ msgstr "Gillar du FolioBlocks?"
 msgid "Enter"
 msgstr "Ange"
 
-#: includes/pro/php/media-library-organization.php:155
+#: includes/pro/php/media-library-organization.php:340
 msgid "Enter a name."
 msgstr "Ange ett namn."
 
@@ -1962,7 +1988,7 @@ msgstr "Tonar in ett rent titelöverlägg när du hovrar över bilden."
 msgid "Feedback"
 msgstr "Feedback"
 
-#: src/advanced-media-library/index.js:636
+#: src/advanced-media-library/index.js:693
 msgid "File Types"
 msgstr "Filtyper"
 
@@ -2479,7 +2505,7 @@ msgstr "Bildtext och EXIF-data har uppdaterats från mediebiblioteket."
 msgid "Image Title"
 msgstr "Bildtitel"
 
-#: includes/pro/admin/proofing-sessions.php:462 src/advanced-media-library/index.js:34
+#: includes/pro/admin/proofing-sessions.php:462 src/advanced-media-library/index.js:37
 msgid "Images"
 msgstr "Bilder"
 
@@ -2721,7 +2747,7 @@ msgstr "Skiftläge"
 msgid "Letter spacing"
 msgstr "Bokstavsavstånd"
 
-#: src/advanced-media-library/index.js:685
+#: src/advanced-media-library/index.js:742
 msgid "Library totals"
 msgstr "Bibliotekstotaler"
 
@@ -2857,7 +2883,7 @@ msgstr "Miniatyrer i listvy"
 msgid "Loading latest news..."
 msgstr "Hämtar senaste nytt..."
 
-#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:545 src/advanced-media-library/index.js:779 src/advanced-media-library/video-preview.js:186
+#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:602 src/advanced-media-library/index.js:846
 msgid "Loading media…"
 msgstr "Läser in media…"
 
@@ -2978,7 +3004,7 @@ msgstr "Kanske senare"
 msgid "Media categories"
 msgstr "Mediekategorier"
 
-#: src/advanced-media-library/index.js:714
+#: src/advanced-media-library/index.js:771
 msgid "Media collection"
 msgstr "Mediesamling"
 
@@ -2986,7 +3012,7 @@ msgstr "Mediesamling"
 msgid "Media Color Class"
 msgstr "Mediefärgklass"
 
-#: includes/pro/php/media-library-rest.php:221
+#: includes/pro/php/media-library-rest.php:288
 msgid "Media deletion settings changed. Refresh and try again."
 msgstr "Inställningarna för borttagning av media har ändrats. Uppdatera och försök igen."
 
@@ -3014,15 +3040,15 @@ msgstr "Mediemetadata kräver en Business- eller Agency-plan."
 msgid "Media Metadata settings are unavailable."
 msgstr "Inställningarna för mediemetadata är inte tillgängliga."
 
-#: src/advanced-media-library/index.js:812
+#: src/advanced-media-library/index.js:886
 msgid "Media moved to the Trash."
 msgstr "Mediet har flyttats till papperskorgen."
 
-#: src/advanced-media-library/index.js:635
+#: src/advanced-media-library/index.js:692
 msgid "Media navigation"
 msgstr "Medienavigering"
 
-#: src/advanced-media-library/index.js:811
+#: src/advanced-media-library/index.js:885
 msgid "Media permanently deleted."
 msgstr "Mediet har tagits bort permanent."
 
@@ -3042,7 +3068,7 @@ msgstr "Mediebetyg"
 msgid "Media tags"
 msgstr "Medieetiketter"
 
-#: src/advanced-media-library/index.js:161
+#: src/advanced-media-library/index.js:181
 msgid "Media uploaded."
 msgstr "Media har laddats upp."
 
@@ -3102,12 +3128,23 @@ msgstr "Modulart galleriblock"
 msgid "Modular Gallery Block (Pro Only - All Plans)"
 msgstr "Modular Gallery Block (endast Pro – alla planer)"
 
-#: src/advanced-media-library/delete-media.js:53
+#: src/advanced-media-library/delete-media.js:54
 #, php-format
 msgid "Move “%s” to the Trash? You can restore it from the WordPress Media Library."
 msgstr "Flytta ”%s” till papperskorgen? Du kan återställa filen från WordPress mediebibliotek."
 
-#: src/advanced-media-library/delete-media.js:13 src/advanced-media-library/index.js:733
+#: src/advanced-media-library/delete-media.js:118
+#, php-format
+msgid "Move %d file to the Trash?"
+msgid_plural "Move %d files to the Trash?"
+msgstr[0] "Flytta %d fil till papperskorgen?"
+msgstr[1] "Flytta %d filer till papperskorgen?"
+
+#: src/advanced-media-library/delete-media.js:88 src/advanced-media-library/index.js:507
+msgid "Move selected to Trash"
+msgstr "Flytta valda till papperskorgen"
+
+#: src/advanced-media-library/delete-media.js:14 src/advanced-media-library/index.js:799
 msgid "Move to Trash"
 msgstr "Flytta till papperskorgen"
 
@@ -3307,7 +3344,7 @@ msgstr "Öppna länk"
 msgid "Open Media"
 msgstr "Öppna media"
 
-#: src/advanced-media-library/video-preview.js:110
+#: src/advanced-media-library/video-preview.js:138
 msgid "Open media details"
 msgstr "Öppna medieinformation"
 
@@ -3347,7 +3384,7 @@ msgstr "Organiserar bilder i anpassade rader för exakt kontroll över layout oc
 msgid "Orientation"
 msgstr "Orientering"
 
-#: src/advanced-media-library/index.js:697
+#: src/advanced-media-library/index.js:754
 msgid "Other files"
 msgstr "Övriga filer"
 
@@ -3520,6 +3557,10 @@ msgstr "Lösenordsskyddet hanteras av bildgranskningsblocket i det här inlägge
 msgid "Password:"
 msgstr "Lösenord:"
 
+#: src/advanced-media-library/file-preview.js:52
+msgid "Pause audio"
+msgstr "Pausa ljud"
+
 #: src/filmstrip-gallery-block/edit.js:805 src/filmstrip-gallery-block/render.php:835
 msgid "Pause autoplay"
 msgstr "Pausa automatisk uppspelning"
@@ -3548,10 +3589,17 @@ msgstr "Åsidosätter per bildgalleri"
 msgid "Per-Video Gallery Hover Setting Overrides"
 msgstr "Åsidosätter inställningar för svävning per videogalleri"
 
-#: src/advanced-media-library/delete-media.js:49
+#: src/advanced-media-library/delete-media.js:50
 #, php-format
 msgid "Permanently delete “%s”? This removes the media file from your site and cannot be undone."
 msgstr "Ta bort ”%s” permanent? Mediefilen tas bort från din webbplats och detta kan inte ångras."
+
+#: src/advanced-media-library/delete-media.js:108
+#, php-format
+msgid "Permanently delete %d file?"
+msgid_plural "Permanently delete %d files?"
+msgstr[0] "Ta bort %d fil permanent?"
+msgstr[1] "Ta bort %d filer permanent?"
 
 #: includes/admin/common.php:56 includes/admin/review-request.php:240 includes/pro/admin/proofing-sessions.php:116 includes/pro/admin/proofing-sessions.php:678
 msgid "Permission denied"
@@ -3581,6 +3629,10 @@ msgstr "Rosa"
 msgid "Pinterest"
 msgstr "Pinterest"
 
+#: src/advanced-media-library/file-preview.js:52
+msgid "Play audio"
+msgstr "Spela ljud"
+
 #: src/filmstrip-gallery-block/edit.js:809
 msgid "Play autoplay"
 msgstr "Starta automatisk uppspelning"
@@ -3589,7 +3641,7 @@ msgstr "Starta automatisk uppspelning"
 msgid "Play Button"
 msgstr "Spela-knappen"
 
-#: src/advanced-media-library/video-preview.js:176 src/video-block/render.php:242
+#: src/advanced-media-library/video-preview.js:197 src/video-block/render.php:242
 msgid "Play video"
 msgstr "Spela video"
 
@@ -3643,6 +3695,10 @@ msgstr "Position: %1$s · Opacitet: %2$s"
 msgid "Post Password"
 msgstr "Inläggslösenord"
 
+#: src/advanced-media-library/delete-media.js:124
+msgid "Posts or galleries using these files may show broken media."
+msgstr "Inlägg eller gallerier som använder filerna kan få trasiga medielänkar."
+
 #: src/fbks-helpers/imageProFeatureNotices.js:7
 msgid "Present images in a different order whenever the gallery loads."
 msgstr "Visa bilder i en annan ordning varje gång galleriet laddas."
@@ -3675,7 +3731,7 @@ msgstr "Förhandsvisning"
 msgid "Preview aspect ratio"
 msgstr "Förhandsvisningens bildförhållande"
 
-#: src/advanced-media-library/video-preview.js:19 src/advanced-media-library/video-preview.js:209 src/advanced-media-library/video-preview.js:219
+#: src/advanced-media-library/video-preview.js:20 src/advanced-media-library/video-preview.js:222 src/advanced-media-library/video-preview.js:232
 msgid "Preview video"
 msgstr "Förhandsvisa video"
 
@@ -3946,7 +4002,7 @@ msgstr "Ta bort"
 msgid "Remove assignment"
 msgstr "Ta bort tilldelning"
 
-#: src/advanced-media-library/index.js:462
+#: src/advanced-media-library/index.js:480
 msgid "Remove category"
 msgstr "Ta bort kategori"
 
@@ -3966,7 +4022,7 @@ msgstr "Ta bort länk"
 msgid "Remove Product"
 msgstr "Ta bort produkt"
 
-#: src/advanced-media-library/index.js:463
+#: src/advanced-media-library/index.js:481
 msgid "Remove tag"
 msgstr "Ta bort etikett"
 
@@ -4054,7 +4110,7 @@ msgstr "Responsiva Pro-kontroller för avstånd, storlekar, fokuspunkter och lay
 msgid "Resume Scan"
 msgstr "Återuppta skanning"
 
-#: src/advanced-media-library/editor-picker.js:326 src/advanced-media-library/index.js:589 src/advanced-media-library/index.js:615 src/advanced-media-library/index.js:764 src/advanced-media-library/organization.js:251
+#: src/advanced-media-library/editor-picker.js:327 src/advanced-media-library/index.js:646 src/advanced-media-library/index.js:672 src/advanced-media-library/index.js:830 src/advanced-media-library/organization.js:251
 msgid "Retry"
 msgstr "Försök igen"
 
@@ -4139,7 +4195,7 @@ msgstr "Sparad palett"
 msgid "Saved Session Retention"
 msgstr "Lagringstid för sparade sessioner"
 
-#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:346
+#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:363
 msgid "Saved."
 msgstr "Sparat."
 
@@ -4197,7 +4253,11 @@ msgstr "Säkerhetskontrollen misslyckades"
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "Säkerhetskontrollen misslyckades. Uppdatera sidan och försök igen."
 
-#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:277 src/advanced-media-library/editor-picker.js:400
+#: src/advanced-media-library/file-preview.js:84
+msgid "Seek audio"
+msgstr "Spola i ljudet"
+
+#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:278 src/advanced-media-library/editor-picker.js:401
 msgid "Select"
 msgstr "Välj"
 
@@ -4642,8 +4702,8 @@ msgid "Show Social Media"
 msgstr "Visa sociala medier"
 
 #: includes/pro/admin/global-settings.php:1014
-msgid "Show the Advanced library in the WordPress Media menu to browse files by category and tag."
-msgstr "Visa Avancerat i mediemenyn i WordPress för att bläddra bland filer efter kategori och etikett."
+msgid "Show the Advanced Media Library in the WordPress Media menu to browse and organize files by type, category, and tag."
+msgstr "Visa Avancerat mediabibliotek i mediemenyn i WordPress för att bläddra bland och organisera filer efter typ, kategori och etikett."
 
 #: src/fbks-helpers/imageProFeatureNotices.js:200
 msgid "Show the camera settings and technical details behind your image."
@@ -4935,16 +4995,16 @@ msgstr "Ge uppladdade filer etiketten %s"
 msgid "Tag: %1$s (%2$d failed)"
 msgstr "Etikett: %1$s (%2$d misslyckades)"
 
-#: src/advanced-media-library/index.js:533
+#: src/advanced-media-library/index.js:590
 #, php-format
 msgid "Tag: %s ×"
 msgstr "Etikett: %s ×"
 
-#: src/advanced-media-library/editor-picker.js:140 src/advanced-media-library/index.js:489 src/advanced-media-library/organization.js:41 src/fbks-helpers/GalleryFilterImportControl.js:205
+#: src/advanced-media-library/editor-picker.js:144 src/advanced-media-library/index.js:543 src/advanced-media-library/organization.js:41 src/fbks-helpers/GalleryFilterImportControl.js:205
 msgid "Tags"
 msgstr "Etiketter"
 
-#: includes/pro/php/media-library-organization.php:152
+#: includes/pro/php/media-library-organization.php:337
 msgid "Tags cannot have parent terms."
 msgstr "Etiketter kan inte ha överordnade termer."
 
@@ -4964,7 +5024,7 @@ msgstr "Tack för att du laddade ner FolioBlocks. FolioBlocks är ett WordPress-
 msgid "Thank you for purchasing FolioBlocks Pro. FolioBlocks is purpose-built for the WordPress block editor and Site Editor, giving you the tools to create beautiful photo and video galleries directly in your pages, posts, and templates."
 msgstr "Tack för att du köpt FolioBlocks Pro. FolioBlocks är skapat för WordPress blockredigerare och webbplatsredigerare och ger dig verktygen för att skapa vackra foto- och videogallerier direkt i dina sidor, inlägg och mallar."
 
-#: includes/pro/php/media-library-organization.php:222
+#: includes/pro/php/media-library-organization.php:407
 msgid "The assignment could not be saved. Refresh and retry."
 msgstr "Tilldelningen kunde inte sparas. Uppdatera och försök igen."
 
@@ -5020,7 +5080,11 @@ msgstr "Dessa filter har redan tilldelats."
 msgid "Thin"
 msgstr "Tunn"
 
-#: includes/pro/php/media-library-organization.php:151 includes/pro/php/media-library-organization.php:153 includes/pro/php/media-library-organization.php:178
+#: src/advanced-media-library/delete-media.js:111
+msgid "This cannot be undone."
+msgstr "Detta går inte att ångra."
+
+#: includes/pro/php/media-library-organization.php:336 includes/pro/php/media-library-organization.php:338 includes/pro/php/media-library-organization.php:363
 msgid "This category or tag no longer exists."
 msgstr "Denna kategori eller etikett finns inte längre."
 
@@ -5028,7 +5092,7 @@ msgstr "Denna kategori eller etikett finns inte längre."
 msgid "This content is password-protected. To view it, please enter the password below."
 msgstr "Detta innehåll är lösenordsskyddat. Ange lösenordet nedan för att visa det."
 
-#: includes/pro/php/media-library-organization.php:198
+#: includes/pro/php/media-library-organization.php:383
 msgid "This file is unavailable or cannot be edited."
 msgstr "Filen är inte tillgänglig eller kan inte redigeras."
 
@@ -5080,7 +5144,7 @@ msgstr "Tid mellan automatiska bildövergångar."
 msgid "Time between automatic slide transitions."
 msgstr "Tid mellan automatiska bildväxlingar."
 
-#: src/advanced-media-library/editor-picker.js:29 src/advanced-media-library/index.js:100
+#: src/advanced-media-library/editor-picker.js:31 src/advanced-media-library/index.js:119
 msgid "Title"
 msgstr "Titel"
 
@@ -5100,7 +5164,7 @@ msgstr "Uppe till vänster"
 msgid "Top Right"
 msgstr "Uppe till höger"
 
-#: src/advanced-media-library/index.js:688
+#: src/advanced-media-library/index.js:745
 msgid "Total files"
 msgstr "Totalt antal filer"
 
@@ -5128,7 +5192,7 @@ msgstr "Typografi"
 msgid "Unclassified"
 msgstr "Oklassificerad"
 
-#: src/advanced-media-library/index.js:608
+#: src/advanced-media-library/index.js:665
 msgid "Undo"
 msgstr "Ångra"
 
@@ -5160,7 +5224,7 @@ msgstr "Utan betyg"
 msgid "Unrated Label"
 msgstr "Etikett för utan betyg"
 
-#: src/advanced-media-library/delete-media.js:58 src/advanced-media-library/index.js:106
+#: src/advanced-media-library/delete-media.js:59 src/advanced-media-library/index.js:125
 msgid "Untitled"
 msgstr "Utan titel"
 
@@ -5250,8 +5314,8 @@ msgid "Use a transparent PNG or WebP where possible. Accepts the image formats a
 msgstr "Använd om möjligt en transparent PNG eller WebP. Bildformat som tillåts i ditt WordPress-mediebibliotek accepteras. SVG-uppladdningar stöds inte som standard om inte webbplatsen uttryckligen aktiverar dem."
 
 #: includes/pro/admin/global-settings.php:1022
-msgid "Use Advanced Media Library in FolioBlock's blocks"
-msgstr "Använd Avancerat mediabibliotek i FolioBlocks block"
+msgid "Use Advanced Media Library when selecting media in FolioBlock's blocks"
+msgstr "Använd Avancerat mediabibliotek när du väljer media i FolioBlocks block"
 
 #: src/image-block/edit.js:1255
 msgid "Use click behavior configured specifically for this image."
@@ -5319,7 +5383,7 @@ msgstr "Prioritera stående bilder på mobil"
 msgid "video"
 msgstr "video"
 
-#: src/advanced-media-library/index.js:35 src/video-block/edit.js:1078 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
+#: src/advanced-media-library/index.js:38 src/video-block/edit.js:1078 src/video-gallery-block/edit.js:200 src/video-gallery-block/edit.js:366 src/video-gallery-block/edit.js:419 src/video-gallery-block/edit.js:438 src/video-gallery-block/premium.js:436
 msgid "Video"
 msgstr "Video"
 
@@ -5403,7 +5467,7 @@ msgstr "Endast video"
 msgid "Video Only"
 msgstr "Endast video"
 
-#: src/advanced-media-library/video-preview.js:108
+#: src/advanced-media-library/video-preview.js:136
 msgid "Video preview unavailable."
 msgstr "Videon kan inte förhandsvisas."
 
@@ -5584,6 +5648,10 @@ msgstr "Du har inte behörighet att hämta FolioBlocks-nyheter."
 msgid "You are not allowed to reset this media metadata."
 msgstr "Du har inte behörighet att återställa dessa mediemetadata."
 
+#: src/advanced-media-library/delete-media.js:121
+msgid "You can restore trashed files from the WordPress Media Library."
+msgstr "Du kan återställa filer från papperskorgen i WordPress mediebibliotek."
+
 #: src/fbks-helpers/socialSharingControls.js:136
 msgid "You can select up to 5 sources."
 msgstr "Du kan välja upp till 5 källor."
@@ -5592,15 +5660,15 @@ msgstr "Du kan välja upp till 5 källor."
 msgid "You cannot access the Advanced Media Library."
 msgstr "Du har inte åtkomst till det avancerade mediebiblioteket."
 
-#: includes/pro/php/media-library-organization.php:186
+#: includes/pro/php/media-library-organization.php:371
 msgid "You cannot assign media categories or tags."
 msgstr "Du kan inte tilldela mediekategorier eller medieetiketter."
 
-#: includes/pro/php/media-library-rest.php:209
+#: includes/pro/php/media-library-rest.php:276
 msgid "You cannot delete this media file."
 msgstr "Du kan inte ta bort mediefilen."
 
-#: includes/pro/php/media-library-organization.php:145
+#: includes/pro/php/media-library-organization.php:330
 msgid "You cannot manage media categories or tags."
 msgstr "Du kan inte hantera mediekategorier eller medieetiketter."
 

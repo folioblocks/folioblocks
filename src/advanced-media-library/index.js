@@ -1,3 +1,5 @@
+import { requestItems } from './items-request.mjs';
+import { FilePreview } from './file-preview';
 import { InlineUploader, inlineUploaderId, supportsInlineUploader } from './inline-uploader';
 import { getCardMetadataFields, ColorClassFilterSwatches } from './card-metadata';
 import { metadataCriteria } from './metadata-filters.mjs';
@@ -15,13 +17,14 @@ import {
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 import { decodeEntities } from '@wordpress/html-entities';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { Button, Notice, Spinner } from '@wordpress/components';
 import { Icon, stack, image, video, audio, file } from '@wordpress/icons';
 import { DataViews } from '@wordpress/dataviews';
 import { getMediaPreview } from './preview.mjs';
 import { OrganizationSidebar, AssignmentDialog } from './organization.js';
-import { DeleteMediaDialog } from './delete-media';
+import { BulkDeleteMediaDialog, DeleteMediaDialog } from './delete-media';
+import { getBulkDeletionTargets } from './bulk-deletion.mjs';
 import { useMediaDrag } from './use-media-drag';
 import { VideoPreview } from './video-preview';
 import { useWorkspace } from './use-workspace';
@@ -59,7 +62,9 @@ function MediaPreview({ item, compact = false, onPlaybackChange }) {
 				onPlaybackChange={onPlaybackChange}
 			/>
 		);
-	return preview ? (
+	if (item.mime_type?.startsWith('audio/') || !preview)
+		return <FilePreview key={item.source_url || item.id} item={item} onPlaybackChange={onPlaybackChange} />;
+	return (
 		<img
 			ref={imageRef}
 			className="fbks-media-preview"
@@ -70,17 +75,31 @@ function MediaPreview({ item, compact = false, onPlaybackChange }) {
 			decoding="async"
 			draggable={false}
 		/>
-	) : (
-		<Icon icon={file} size={48} />
 	);
 }
+const mediaEditUrl = (item) => `post.php?post=${item.id}&action=edit`;
+const editMedia = (item) => window.location.assign(mediaEditUrl(item));
+
 function DraggableMediaPreview({ item }) {
+	const lastDragEnd = useRef(-Infinity);
 	const drag = useContext(MediaDragContext);
 	const compact = drag.viewType === 'table';
 	const [playing, setPlaying] = useState(false);
 	return (
 		<div
 			className="fbks-media-draggable"
+			onDragEndCapture={(event) => {
+				lastDragEnd.current = event.timeStamp;
+			}}
+			onDoubleClick={(event) => {
+				if (
+					playing || drag.busy || event.button !== 0 ||
+					event.shiftKey || event.ctrlKey || event.metaKey || event.altKey ||
+					event.timeStamp - lastDragEnd.current < 400 ||
+					event.target.closest('button, a, input, video, [role="button"]')
+				) return;
+				editMedia(item);
+			}}
 			{...(playing && !compact
 				? { draggable: false }
 				: drag.sourceProps(item.id))}
@@ -101,7 +120,7 @@ const fields = [
 		getValue: ({ item }) =>
 			decodeEntities(item.title.raw || item.title.rendered || ''),
 		render: ({ item }) => (
-			<a href={`post.php?post=${item.id}&action=edit`}>
+			<a href={mediaEditUrl(item)}>
 				{decodeEntities(item.title.raw || item.title.rendered || '') ||
 					__('Untitled', 'folioblocks')}
 			</a>
@@ -145,6 +164,7 @@ function App() {
 	const [selection, setSelection] = useState([]);
 	const [assignment, setAssignment] = useState(null);
 	const [deletion, setDeletion] = useState(null);
+	const [bulkDeletion, setBulkDeletion] = useState(null);
 	const [uploadOpen, setUploadOpen] = useState(null);
 	const uploadToggleRef = useRef(null);
 	const [notice, setNotice] = useState(null);
@@ -194,14 +214,15 @@ function App() {
 			setView((previous) => ({ ...previous, filters, page: 1 }));
 		}
 	}, [organization, fileType, view.filters, setView]);
+	const previousQuery = useRef(null);
 	useEffect(() => {
-		const controller = new AbortController();
 		setLoading(true);
 		setError('');
-		const timer = setTimeout(async () => {
+		return requestItems(previousQuery, view.search, navigation, async (signal) => {
 			try {
 				const response = await apiFetch({
 					path: addQueryArgs('/folioblocks/v1/media-library/items', {
+						representation: 'dashboard',
 						page: view.page,
 						per_page: view.perPage,
 						search: view.search,
@@ -213,9 +234,9 @@ function App() {
 						category,
 						tag: activeTag,
 					}),
-					signal: controller.signal,
+					signal,
 				});
-				if (!controller.signal.aborted) {
+				if (!signal.aborted) {
 					if (view.page > Math.max(1, response.total_pages)) {
 						replaceNextUrl();
 						setView((previous) => ({
@@ -233,7 +254,7 @@ function App() {
 				}
 			} catch (failure) {
 				if (
-					!controller.signal.aborted &&
+					!signal.aborted &&
 					failure.code === 'rest_post_invalid_page_number' &&
 					view.page > 1
 				) {
@@ -242,18 +263,14 @@ function App() {
 					setSelection([]);
 					return;
 				}
-				if (!controller.signal.aborted)
+				if (!signal.aborted)
 					setError(
 						failure.message || __('Could not load media.', 'folioblocks')
 					);
 			} finally {
-				if (!controller.signal.aborted) setLoading(false);
+				if (!signal.aborted) setLoading(false);
 			}
-		}, 250);
-		return () => {
-			clearTimeout(timer);
-			controller.abort();
-		};
+		});
 	}, [
 		fileType,
 		formatsKey,
@@ -449,7 +466,8 @@ function App() {
 			!organizationError &&
 			!assignment &&
 			!undoBusy &&
-			!deletion,
+			!deletion &&
+			!bulkDeletion,
 		onDrop: performDrop,
 	});
 	const organizationActions = organization?.can_assign
@@ -475,6 +493,42 @@ function App() {
 				}))
 			)
 		: [];
+	const bulkDeletionTargets = getBulkDeletionTargets(result.items, selection);
+	const bulkDeleteButton = bulkDeletionTargets.length ? (
+		<Button
+			variant="secondary"
+			size="compact"
+			isDestructive
+			aria-haspopup="dialog"
+			disabled={loading || !!error || undoBusy || drag.busy || !!assignment || !!deletion || !!bulkDeletion}
+			onClick={() => setBulkDeletion(bulkDeletionTargets)}
+		>
+			{bulkDeletionTargets.every(({ force }) => !force)
+				? __('Move selected to Trash', 'folioblocks')
+				: __('Delete selected', 'folioblocks')}
+		</Button>
+	) : null;
+	const bulkDeletionFinished = ({ deleted, failed }) => {
+		const removed = new Set(deleted.map(String));
+		setSelection((previous) => previous.filter((id) => !removed.has(id)));
+		setRefresh((value) => value + 1);
+		setOrganizationRefresh((value) => value + 1);
+		const count = deleted.length;
+		const success = sprintf(
+			/* translators: %d is the number of media files removed from the library. */
+			_n('%d media file removed.', '%d media files removed.', count, 'folioblocks'),
+			count
+		);
+		const failure = sprintf(
+			/* translators: %d is the number of media files whose deletion could not be confirmed. */
+			_n('Could not confirm removal of %d file.', 'Could not confirm removal of %d files.', failed.length, 'folioblocks'),
+			failed.length
+		);
+		setNotice({
+			status: failed.length ? (count ? 'warning' : 'error') : 'success',
+			text: failed.length ? [count ? success : '', failure].filter(Boolean).join(' ') : success,
+		});
+	};
 	const metadataFields = ['all', 'image'].includes(fileType) ? getCardMetadataFields(organization?.card_metadata) : [];
 	const collectionFields = [
 		...fields,
@@ -501,6 +555,7 @@ function App() {
 	];
 	const collectionRef = useRef(null);
 	const [selectionToolbar, setSelectionToolbar] = useState(null);
+	const [bulkActions, setBulkActions] = useState(null);
 	useLayoutEffect(() => {
 		setSelectionToolbar(
 			view.type === 'grid'
@@ -509,10 +564,12 @@ function App() {
 					) ?? null)
 				: null
 		);
-	}, [view.type, loading, result, organization?.can_assign]);
+		setBulkActions(collectionRef.current?.querySelector('.dataviews-bulk-actions') ?? null);
+	}, [view.type, loading, result, organization?.can_assign, selection]);
 	const loadingWithoutResults = loading && result.items.length === 0;
 	const collectionStatus = (
 		<div className="fbks-media-collection-status">
+			{!bulkActions && bulkDeleteButton}
 			{category || activeTag ? (
 				<div className="fbks-media-filter-summary">
 					{category ? (
@@ -720,9 +777,18 @@ function App() {
 							fields={collectionFields}
 							selection={selection}
 							onChangeSelection={(ids) => {
-								if (!loading && !error && !drag.busy) setSelection(ids);
+								if (!loading && !error && !drag.busy && !bulkDeletion) {
+									setSelection(ids);
+								}
 							}}
 							actions={[
+								{
+									id: 'edit-media',
+									label: __('Edit Media', 'folioblocks'),
+									supportsBulk: false,
+									disabled: drag.busy || loading || !!error,
+									callback: ([item]) => editMedia(item),
+								},
 								...organizationActions,
 								{
 									id: 'delete-media',
@@ -772,6 +838,7 @@ function App() {
 							{selectionToolbar
 								? createPortal(collectionStatus, selectionToolbar)
 								: collectionStatus}
+							{bulkActions && bulkDeleteButton ? createPortal(bulkDeleteButton, bulkActions) : null}
 							{loadingWithoutResults ? (
 								<div role="status" className="fbks-media-initial-loading">
 									<span className="fbks-media-initial-loading-message">
@@ -794,6 +861,13 @@ function App() {
 					onClose={() => setAssignment(null)}
 					onStart={() => setAssignmentNotice(null)}
 					onSaved={assignmentSaved}
+				/>
+			)}
+			{bulkDeletion && (
+				<BulkDeleteMediaDialog
+					targets={bulkDeletion}
+					onClose={() => setBulkDeletion(null)}
+					onFinished={bulkDeletionFinished}
 				/>
 			)}
 			{deletion && (

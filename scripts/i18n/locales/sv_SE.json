@@ -311,6 +311,7 @@
     "E-Commerce Settings": "E-handelsinställningar",
     "E-Commerce Styles": "E-handelsstilar",
     "Edit": "Redigera",
+    "Edit Media": "Redigera media",
     "Edit Custom URL": "Redigera anpassad URL",
     "Edit Page/Post Link": "Redigera sid-/inläggslänk",
     "Edit WooCommerce Product": "Redigera WooCommerce-produkt",
@@ -1357,11 +1358,11 @@
     "Other files": "Övriga filer",
     "Could not save workspace preferences.": "Det gick inte att spara arbetsytans inställningar.",
     "Format": "Format",
-    "Enable Advanced Media Library": "Aktivera Avancerat mediabibliotek",
-    "Use Advanced Media Library in FolioBlock's blocks": "Använd Avancerat mediabibliotek i FolioBlocks block",
+    "Enable The Advanced Media Library": "Aktivera Avancerat mediabibliotek",
+    "Use Advanced Media Library when selecting media in FolioBlock's blocks": "Använd Avancerat mediabibliotek när du väljer media i FolioBlocks block",
     "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Ersätter WordPress standarddialog för mediabiblioteket med dialogen för Avancerat mediabibliotek",
     "Manage how you browse and select media with FolioBlocks.": "Hantera hur du bläddrar bland och väljer media med FolioBlocks.",
-    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Visa Avancerat i mediemenyn i WordPress för att bläddra bland filer efter kategori och etikett.",
+    "Show the Advanced Media Library in the WordPress Media menu to browse and organize files by type, category, and tag.": "Visa Avancerat mediabibliotek i mediemenyn i WordPress för att bläddra bland och organisera filer efter typ, kategori och etikett.",
     "Undo": "Ångra",
     "Could not undo all assignment changes.": "Det gick inte att ångra alla tilldelningsändringar.",
     "Assignment undone.": "Tilldelningen ångrades.",
@@ -1375,7 +1376,7 @@
     "Could not import filters. Please try again.": "Kunde inte importera filtren. Försök igen.",
     "Could not import gallery filters. Try again in Gallery Filtering Settings.": "Kunde inte importera gallerifiltren. Försök igen i inställningarna för gallerifiltrering.",
     "Default Filter Source": "Standardkälla för filter",
-    "Enable Gallery Filter Integration": "Aktivera integrering med gallerifilter",
+    "Enable Gallery Image Filtering Integration": "Aktivera integrering med bildfiltrering i gallerier",
     "Files uploaded, but some assignments failed.": "Filerna laddades upp, men vissa tilldelningar misslyckades.",
     "Filters imported: %1$d. Matching images: %2$d.": "Importerade filter: %1$d. Matchande bilder: %2$d.",
     "Image Categories": "Bildkategorier",
@@ -1391,6 +1392,31 @@
     "Retry assignment": "Försök tilldela igen",
     "Tag uploaded files with %s": "Ge uppladdade filer etiketten %s",
     "Tag: %1$s (%2$d failed)": "Etikett: %1$s (%2$d misslyckades)",
-    "These filters are already assigned.": "Dessa filter har redan tilldelats."
+    "These filters are already assigned.": "Dessa filter har redan tilldelats.",
+    "Delete selected": "Ta bort valda",
+    "Move selected to Trash": "Flytta valda till papperskorgen",
+    "%d media file removed.": [
+      "%d mediefil togs bort.",
+      "%d mediefiler togs bort."
+    ],
+    "Could not confirm removal of %d file.": [
+      "Det gick inte att bekräfta borttagningen av %d fil.",
+      "Det gick inte att bekräfta borttagningen av %d filer."
+    ],
+    "Permanently delete %d file?": [
+      "Ta bort %d fil permanent?",
+      "Ta bort %d filer permanent?"
+    ],
+    "This cannot be undone.": "Detta går inte att ångra.",
+    "Move %d file to the Trash?": [
+      "Flytta %d fil till papperskorgen?",
+      "Flytta %d filer till papperskorgen?"
+    ],
+    "You can restore trashed files from the WordPress Media Library.": "Du kan återställa filer från papperskorgen i WordPress mediebibliotek.",
+    "Posts or galleries using these files may show broken media.": "Inlägg eller gallerier som använder filerna kan få trasiga medielänkar.",
+    "Play audio": "Spela ljud",
+    "Pause audio": "Pausa ljud",
+    "Seek audio": "Spola i ljudet",
+    "Audio unavailable": "Ljudet är inte tillgängligt"
   }
 }

@@ -3,6 +3,73 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/media-library-palette.php';
 
+/**
+ * Core maps edit_post for inherited attachments to edit_posts or edit_others_posts.
+ * Only use that equivalence when no object-specific policy can change the result.
+ * An unrecognized callback always gets the full WP_Post and capability checks.
+ */
+function fbks_media_library_can_query_ids() {
+	global $wp_filter;
+	$type = get_post_type_object( 'attachment' );
+	if ( ! $type || ! $type->map_meta_cap || is_multisite() || 'WP_User' !== get_class( wp_get_current_user() )
+		|| 'edit_posts' !== $type->cap->edit_posts || 'edit_others_posts' !== $type->cap->edit_others_posts
+		|| ! current_user_can( 'edit_posts' ) || ! current_user_can( 'edit_others_posts' ) ) {
+		return false;
+	}
+
+	// ID queries skip posts_results and the_posts. Preserve plugins that filter
+	// those results, restrict the REST collection or replace the query itself.
+	$known = array(
+		'map_meta_cap' => array(
+			'fbks_map_media_term_caps', 'wc_modify_map_meta_cap',
+			'Automattic\Jetpack\Connection\Manager::jetpack_connection_custom_caps',
+			'Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::maybe_translate_order_caps',
+		),
+		'user_has_cap' => array(
+			'wp_maybe_grant_install_languages_cap', 'wp_maybe_grant_resume_extensions_caps',
+			'wp_maybe_grant_site_health_caps', 'wc_customer_has_capability', 'wc_shop_manager_has_capability',
+		),
+		'rest_attachment_query' => array( 'Automattic\WooCommerce\Internal\ProductDownloads\DownloadableFileAttachments::handle_rest_attachment_query' ),
+		'posts_results' => array( 'Automattic\WooCommerce\Internal\ProductDownloads\DownloadableFileAttachments::handle_posts_results' ),
+		'the_posts' => array( '_close_comments_for_old_posts', 'fbks_prime_proofing_sessions_for_admin_list' ),
+		'pre_get_posts' => array( 'WC_Query::pre_get_posts' ),
+		'posts_where' => array( 'Automattic\WooCommerce\Internal\ProductDownloads\DownloadableFileAttachments::handle_posts_where' ),
+		'posts_clauses' => array(
+			'Automattic\WooCommerce\Internal\ProductFilters\QueryClauses::add_query_clauses_for_main_query',
+			'Automattic\WooCommerce\Blocks\BlockTypes\ProductCollection\QueryBuilder::add_price_range_filter_posts_clauses',
+		),
+		'posts_pre_query' => array(),
+		'parse_query' => array(),
+		'all' => array(),
+	);
+	// A custom SQL restriction may depend on the original fields or paging.
+	foreach ( array( 'posts_where_paged', 'posts_where_request', 'posts_join', 'posts_join_paged',
+		'posts_join_request', 'posts_clauses_request', 'posts_request', 'posts_fields',
+		'posts_fields_request', 'post_limits', 'post_limits_request', 'posts_groupby', 'posts_search' ) as $hook ) {
+		if ( has_filter( $hook ) ) { return false; }
+	}
+	foreach ( $known as $hook => $allowed ) {
+		foreach ( $wp_filter[ $hook ]->callbacks ?? array() as $callbacks ) {
+			foreach ( $callbacks as $entry ) {
+				$callback = $entry['function'];
+				// WooCommerce registers its product collection SQL filter as a static closure.
+				if ( 'posts_clauses' === $hook && $callback instanceof Closure ) {
+					$scope = ( new ReflectionFunction( $callback ) )->getClosureScopeClass();
+					if ( $scope && 'Automattic\WooCommerce\Blocks\BlockTypes\ProductCollection\QueryBuilder' === $scope->getName() ) {
+						continue;
+					}
+				}
+				if ( is_array( $callback ) ) {
+					$class = is_object( $callback[0] ) ? get_class( $callback[0] ) : $callback[0];
+					$callback = $class . '::' . $callback[1];
+				}
+				if ( ! in_array( $callback, $allowed, true ) ) { return false; }
+			}
+		}
+	}
+	return true;
+}
+
 /** Request-local index, shared by counts and collection queries; never cached across users. */
 function fbks_media_library_visible_ids( $requested = null ) {
 	$user_id = get_current_user_id();
@@ -28,26 +95,75 @@ function fbks_media_library_visible_ids( $requested = null ) {
 		'fields' => '', 'orderby' => array( 'ID' => 'ASC' ),
 		'update_post_meta_cache' => false, 'update_post_term_cache' => false,
 	) );
-	// Limit gallery imports to the requested batch without losing native restrictions.
-	if ( null !== $requested ) {
-		$allowed = empty( $args['post__in'] ) ? $requested : array_intersect( $requested, $args['post__in'] );
-		$allowed = array_diff( $allowed, $args['post__not_in'] ?? array() );
-		if ( ! $allowed ) { return array(); }
-		$args['post__in'] = array_values( $allowed );
-	}
 	$initial_offset = isset( $args['offset'] ) ? max( 0, (int) $args['offset'] ) : 0;
+	// Only accelerate collection reads. Writes and gallery imports always
+	// recheck their selected objects. Never reuse this shortcut for those calls.
+	if ( null === $requested && ! $initial_offset && fbks_media_library_can_query_ids() ) {
+		$collection = new WP_Query( array_merge( $args, array(
+			'fields' => 'ids', 'posts_per_page' => -1, 'cache_results' => false,
+		) ) );
+		// Query hooks may have installed a new permission or result filter.
+		if ( 'ids' === $collection->get( 'fields' ) && 'attachment' === $collection->get( 'post_type' )
+			&& 'inherit' === $collection->get( 'post_status' ) && fbks_media_library_can_query_ids() ) {
+			$visible = $collection->posts;
+			// Core also requires manage_privacy_options for the privacy policy post.
+			$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+			if ( $privacy_id && in_array( $privacy_id, $visible, true ) && ! current_user_can( 'edit_post', $privacy_id ) ) {
+				$visible = array_diff( $visible, array( $privacy_id ) );
+			}
+			return array_values( array_unique( $visible, SORT_NUMERIC ) );
+		}
+	}
 	$ids = array();
+	$cursor = 0;
+	$batch = null === $requested ? array() : wp_parse_id_list( $requested );
+	if ( null !== $requested ) {
+		$batch = array_diff( $batch, $args['post__not_in'] ?? array() );
+		if ( ! $batch ) { return array(); }
+	}
 	do {
 		$args['offset'] = $initial_offset + ( $args['paged'] - 1 ) * 500;
-		$query = new WP_Query( $args );
+		$query = new WP_Query();
+		// Keep native query hooks and object permissions. Seek only for the standard
+		// ascending scan. Custom ordering, limits and offsets retain native paging.
+		$scope = function ( $clauses, $current ) use ( $query, $args, $cursor, $batch, $initial_offset ) {
+			if ( $current !== $query || $initial_offset ) { return $clauses; }
+			global $wpdb;
+			// Group third-party OR predicates before appending an ID constraint.
+			if ( $batch || $cursor ) {
+				$clauses['where'] = " AND ( 1=1 {$clauses['where']} )";
+			}
+			// A separate intersection preserves post__not_in, which WP_Query ignores
+			// when a post__in list is supplied alongside it.
+			if ( $batch ) {
+				$clauses['where'] .= " AND {$wpdb->posts}.ID IN (" . implode( ',', $batch ) . ')';
+			}
+			if ( $cursor && "{$wpdb->posts}.ID ASC" === $clauses['orderby']
+				&& 'LIMIT ' . $args['offset'] . ', 500' === $clauses['limits'] ) {
+				$clauses['where'] .= $wpdb->prepare( " AND {$wpdb->posts}.ID > %d", $cursor );
+				$clauses['limits'] = 'LIMIT 0, 500';
+			}
+			return $clauses;
+		};
+		add_filter( 'posts_clauses_request', $scope, PHP_INT_MAX, 2 );
+		try {
+			$query->query( $args );
+		} finally {
+			remove_filter( 'posts_clauses_request', $scope, PHP_INT_MAX );
+		}
+		$ascending = true;
 		foreach ( $query->posts as $post ) {
+			// Advance past denied files too, including a completely denied batch.
+			$ascending = $ascending && $cursor < (int) $post->ID;
+			$cursor = (int) $post->ID;
 			if ( 'attachment' === $post->post_type && 'inherit' === $post->post_status && current_user_can( 'edit_post', $post->ID ) ) {
 				$ids[] = (int) $post->ID;
 			}
 		}
+		if ( ! $ascending ) { $cursor = 0; }
 		$args['paged']++;
 	} while ( count( $query->posts ) === 500 );
-	if ( null !== $requested ) { return array_intersect( $requested, $ids ); }
+	if ( null !== $requested ) { return array_intersect( $requested, $batch, $ids ); }
 	$GLOBALS['fbks_media_library_visible_ids'][ $user_id ] = array_values( array_unique( $ids ) );
 	return $GLOBALS['fbks_media_library_visible_ids'][ $user_id ];
 }
@@ -64,6 +180,7 @@ function fbks_media_library_term_record( $term, $count = 0 ) {
 function fbks_media_library_document_mimes() {
 	return array(
 			'application/pdf', 'text/plain', 'text/csv', 'application/rtf', 'text/rtf',
+			'application/vnd.apple.pages', 'application/vnd.apple.numbers', 'application/vnd.apple.keynote',
 			'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 			'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 			'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
@@ -83,9 +200,9 @@ function fbks_media_library_totals( $ids ) {
 	global $wpdb;
 	$counts = array_fill_keys( array( 'image', 'video', 'audio', 'document', 'other' ), 0 );
 	$formats = array();
-	foreach ( array_chunk( $ids, 500 ) as $chunk ) {
-		$placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_mime_type AS mime, COUNT(*) AS quantity FROM {$wpdb->posts} WHERE ID IN ($placeholders) GROUP BY post_mime_type", $chunk ) );
+	foreach ( array_chunk( $ids, 2000 ) as $chunk ) {
+		$object_ids = implode( ',', array_map( 'intval', $chunk ) );
+		$rows = $wpdb->get_results( "SELECT post_mime_type AS mime, COUNT(*) AS quantity FROM {$wpdb->posts} WHERE ID IN ($object_ids) GROUP BY post_mime_type" );
 		foreach ( $rows as $row ) {
 			$key = fbks_media_library_mime_group( $row->mime );
 			if ( '' !== $row->mime ) {
@@ -111,31 +228,99 @@ function fbks_media_library_card_metadata_settings() {
 	);
 }
 
+/**
+ * Reading ID pairs avoids constructing a WP_Term for every membership. Keep the
+ * native, per-taxonomy query when a plugin may customize relationship results.
+ */
+function fbks_media_library_use_term_api() {
+	global $wp_filter;
+	foreach ( array( 'all', 'get_object_terms', 'get_object_terms_args', 'get_terms_args',
+		'terms_pre_query', 'list_terms_exclusions', 'get_terms_orderby', 'get_term',
+		'get_fbks_media_category', 'get_fbks_media_tag' ) as $hook ) {
+		if ( has_filter( $hook ) ) { return true; }
+	}
+	// Core post-format and WooCommerce product filters leave these taxonomies alone.
+	$known = array(
+		'wp_get_object_terms' => array( '_post_format_wp_get_object_terms' ),
+		'get_terms' => array( '_post_format_get_terms', 'wc_change_term_counts' ),
+		'terms_clauses' => array( 'wc_terms_clauses' ),
+		'pre_get_terms' => array( 'wc_change_pre_get_terms' ),
+	);
+	foreach ( $known as $hook => $allowed ) {
+		foreach ( $wp_filter[ $hook ]->callbacks ?? array() as $callbacks ) {
+			foreach ( $callbacks as $entry ) {
+				if ( ! in_array( $entry['function'], $allowed, true ) ) { return true; }
+			}
+		}
+	}
+	return false;
+}
+
+function fbks_media_library_memberships( $ids, $use_api ) {
+	global $wpdb;
+	$taxonomies = array( fbks_media_library_taxonomy( 'category' ), fbks_media_library_taxonomy( 'tag' ) );
+	if ( $use_api ) {
+		$rows = array();
+		foreach ( $taxonomies as $taxonomy ) {
+			$terms = wp_get_object_terms( $ids, $taxonomy, array( 'fields' => 'all_with_object_id' ) );
+			if ( is_wp_error( $terms ) ) { return $terms; }
+			$rows = array_merge( $rows, $terms );
+		}
+		return $rows;
+	}
+	// Only query the permission-scoped IDs from this batch, including for restricted authors.
+	$object_ids = implode( ',', array_map( 'intval', $ids ) );
+	$rows = $wpdb->get_results( $wpdb->prepare(
+		"SELECT r.object_id, t.term_id FROM {$wpdb->term_relationships} r
+		INNER JOIN {$wpdb->term_taxonomy} t ON t.term_taxonomy_id = r.term_taxonomy_id
+		WHERE r.object_id IN ($object_ids) AND t.taxonomy IN (%s, %s)",
+		$taxonomies
+	) );
+	if ( $wpdb->last_error ) {
+		return new WP_Error( 'fbks_media_counts', __( 'Could not load organization.', 'folioblocks' ), array( 'status' => 500 ) );
+	}
+	return $rows;
+}
+
 function fbks_media_library_organization() {
 	$ids = fbks_media_library_visible_ids();
 	if ( is_wp_error( $ids ) ) { return $ids; }
 	$output = array( 'can_manage' => current_user_can( 'fbks_manage_media_terms' ), 'can_assign' => current_user_can( 'fbks_assign_media_terms' ), 'totals' => fbks_media_library_totals( $ids ), 'folder_palette' => fbks_media_library_folder_palette() );
 	$output['card_metadata'] = fbks_media_library_card_metadata_settings();
+	$terms_by_key = array();
+	$parents = array();
+	$counts = array();
 	foreach ( array( 'category' => 'categories', 'tag' => 'tags' ) as $kind => $key ) {
 		$taxonomy = fbks_media_library_taxonomy( $kind );
 		$terms = get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
 		if ( is_wp_error( $terms ) ) { return $terms; }
-		$parents = array(); $counts = array();
-		foreach ( $terms as $term ) { $parents[ $term->term_id ] = (int) $term->parent; $counts[ $term->term_id ] = array(); }
-		foreach ( array_chunk( $ids, 500 ) as $chunk ) {
-			$relationships = wp_get_object_terms( $chunk, $taxonomy, array( 'fields' => 'all_with_object_id' ) );
-			if ( is_wp_error( $relationships ) ) { return $relationships; }
-			foreach ( $relationships as $relationship ) {
-				$term_id = (int) $relationship->term_id; $seen = array();
-				while ( isset( $parents[ $term_id ] ) && ! isset( $seen[ $term_id ] ) ) {
-					$seen[ $term_id ] = true;
-					$counts[ $term_id ][ $relationship->object_id ] = true;
-					$term_id = 'category' === $kind ? $parents[ $term_id ] : 0;
-				}
+		$terms_by_key[ $key ] = $terms;
+		foreach ( $terms as $term ) {
+			$parents[ $term->term_id ] = 'category' === $kind ? (int) $term->parent : 0;
+			$counts[ $term->term_id ] = 0;
+		}
+	}
+	// The visible IDs are unique. Deduplicate overlapping paths within each batch
+	// so an attachment contributes only once to any ancestor, even via siblings.
+	$use_api = fbks_media_library_use_term_api();
+	foreach ( array_chunk( $ids, $use_api ? 500 : 2000 ) as $chunk ) {
+		if ( ! $parents ) { break; }
+		$relationships = fbks_media_library_memberships( $chunk, $use_api );
+		if ( is_wp_error( $relationships ) ) { return $relationships; }
+		$seen = array();
+		foreach ( $relationships as $relationship ) {
+			$term_id = (int) $relationship->term_id;
+			$id = (int) $relationship->object_id;
+			while ( isset( $parents[ $term_id ] ) && ! isset( $seen[ $id ][ $term_id ] ) ) {
+				$seen[ $id ][ $term_id ] = true;
+				++$counts[ $term_id ];
+				$term_id = $parents[ $term_id ];
 			}
 		}
+	}
+	foreach ( $terms_by_key as $key => $terms ) {
 		$output[ $key ] = array();
-		foreach ( $terms as $term ) { $output[ $key ][] = fbks_media_library_term_record( $term, count( $counts[ $term->term_id ] ) ); }
+		foreach ( $terms as $term ) { $output[ $key ][] = fbks_media_library_term_record( $term, $counts[ $term->term_id ] ); }
 	}
 	return rest_ensure_response( $output );
 }
@@ -189,7 +374,7 @@ function fbks_media_library_assign( $request ) {
 	foreach ( $term_ids as $term_id ) {
 		if ( ! term_exists( $term_id, $taxonomy ) ) { return new WP_Error( 'fbks_term_missing', __( 'A selected category or tag no longer exists.', 'folioblocks' ), array( 'status' => 404 ) ); }
 	}
-	$visible = fbks_media_library_visible_ids();
+	$visible = fbks_media_library_visible_ids( $request['ids'] );
 	if ( is_wp_error( $visible ) ) { return $visible; }
 	$visible = array_fill_keys( $visible, true );
 	$results = array();

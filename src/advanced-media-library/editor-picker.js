@@ -1,3 +1,5 @@
+import { requestItems } from './items-request.mjs';
+import { FilePreview } from './file-preview';
 import { InlineUploader, inlineUploaderId, supportsInlineUploader } from './inline-uploader';
 import { pickerUploadRecords, uploadExtensions } from './upload-assignments.mjs';
 import { getCardMetadataFields, ColorClassFilterSwatches } from './card-metadata';
@@ -34,6 +36,8 @@ const fields = [
 	{
 		...previewField,
 		render: ({ item }) => {
+			if (item.mime_type?.startsWith('audio/'))
+				return <FilePreview key={item.source_url || item.id} item={item} />;
 			const preview = item.fbks_video_poster
 				? { src: item.fbks_video_poster }
 				: getMediaPreview(item);
@@ -41,7 +45,7 @@ const fields = [
 				<img {...preview} sizes="160px" alt="" loading="lazy" />
 			) : item.mime_type?.startsWith('video/') ? (
 				<Icon icon={video} size={32} />
-			) : null;
+			) : <FilePreview item={item} />;
 		},
 		filterBy: false,
 		enableSorting: false,
@@ -195,14 +199,15 @@ function EditorPicker({
 			});
 		return () => controller.abort();
 	}, [retry, organization]);
+	const previousQuery = useRef(null);
 	useEffect(() => {
-		const controller = new AbortController();
 		setLoading(true);
 		setItemsError('');
-		const timer = setTimeout(async () => {
+		return requestItems(previousQuery, view.search, 0, async (signal) => {
 			try {
 				const response = await apiFetch({
 					path: addQueryArgs('/folioblocks/v1/media-library/items', {
+						representation: 'picker',
 						file_type: fileType,
 						...(formats ? { formats } : {}),
 						...JSON.parse(metadataKey),
@@ -214,22 +219,18 @@ function EditorPicker({
 						orderby: view.sort.field,
 						order: view.sort.direction,
 					}),
-					signal: controller.signal,
+					signal,
 				});
-				if (!controller.signal.aborted) setResult(response);
+				if (!signal.aborted) setResult(response);
 			} catch (error) {
-				if (!controller.signal.aborted)
+				if (!signal.aborted)
 					setItemsError(
 						error.message || __('Could not load media.', 'folioblocks')
 					);
 			} finally {
-				if (!controller.signal.aborted) setLoading(false);
+				if (!signal.aborted) setLoading(false);
 			}
-		}, 250);
-		return () => {
-			clearTimeout(timer);
-			controller.abort();
-		};
+		});
 	}, [
 		fileType,
 		formats,

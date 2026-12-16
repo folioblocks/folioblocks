@@ -1,6 +1,7 @@
+import { FilePreview } from './file-preview';
 import { useEffect, useRef, useState } from '@wordpress/element';
-import { Button, Modal, Spinner } from '@wordpress/components';
-import { Icon, play, video } from '@wordpress/icons';
+import { Button, Modal } from '@wordpress/components';
+import { play } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 import { decodeEntities } from '@wordpress/html-entities';
 
@@ -12,11 +13,36 @@ function VideoPlayer({ item, onPlaybackChange }) {
 		interacting = useRef(false),
 		restoreFocus = useRef(false);
 	const [active, setActive] = useState(false),
-		[frameReady, setFrameReady] = useState(false),
+		[nearby, setNearby] = useState(false),
 		[failed, setFailed] = useState(!item.source_url);
 	const title =
 		decodeEntities(item.title?.raw || item.title?.rendered || '') ||
 		__('Preview video', 'folioblocks');
+	// Observe once. Scrolling away must not interrupt playback or repeat a seek.
+	useEffect(() => {
+		const player = playerRef.current;
+		if (!player) return;
+		if (typeof IntersectionObserver === 'undefined') {
+			setNearby(true);
+			return;
+		}
+		const observer = new IntersectionObserver((entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				observer.disconnect();
+				setNearby(true);
+			}
+		}, { rootMargin: '200px 0px' });
+		observer.observe(player);
+		return () => observer.disconnect();
+	}, [failed]);
+
+	// Withhold the URL entirely until we need a frame or the user requests playback.
+	useEffect(() => {
+		const player = playerRef.current;
+		if (nearby && !item.fbks_video_poster && player && !player.src)
+			player.src = item.source_url;
+	}, [nearby, item.fbks_video_poster, item.source_url]);
+
 	const seekPreview = () => {
 		const player = playerRef.current;
 		if (!player || player.readyState < 1 || activeRef.current) return;
@@ -25,9 +51,8 @@ function VideoPlayer({ item, onPlaybackChange }) {
 				? Math.min(1, player.duration / 10)
 				: 0;
 		if (Math.abs(player.currentTime - time) > 0.01) {
-			setFrameReady(false);
 			player.currentTime = time;
-		} else if (player.readyState >= 2) setFrameReady(true);
+		}
 	};
 	const reset = () => {
 		clearTimeout(pauseTimer.current);
@@ -77,11 +102,11 @@ function VideoPlayer({ item, onPlaybackChange }) {
 		};
 	}, [onPlaybackChange]);
 	useEffect(() => {
-		if (!active && frameReady && restoreFocus.current) {
+		if (!active && restoreFocus.current) {
 			playRef.current?.focus({ preventScroll: true });
 			restoreFocus.current = false;
 		}
-	}, [active, frameReady]);
+	}, [active]);
 	const start = () => {
 		const player = playerRef.current;
 		if (!player) return;
@@ -89,6 +114,8 @@ function VideoPlayer({ item, onPlaybackChange }) {
 		activeRef.current = true;
 		setActive(true);
 		onPlaybackChange?.(true);
+		// Assign synchronously so play() stays inside the click or keyboard gesture.
+		if (!player.src) player.src = item.source_url;
 		player.controls = true;
 		player.muted = false;
 		player.tabIndex = 0;
@@ -103,21 +130,21 @@ function VideoPlayer({ item, onPlaybackChange }) {
 	};
 	if (failed)
 		return (
-			<div className="fbks-media-video-error">
-				<Icon icon={video} size={48} />
-				<p>{__('Video preview unavailable.', 'folioblocks')}</p>
-				<a href={`post.php?post=${item.id}&action=edit`}>
+			<FilePreview item={item}>
+				<a
+					href={`post.php?post=${item.id}&action=edit`}
+					title={__('Video preview unavailable.', 'folioblocks')}
+				>
 					{__('Open media details', 'folioblocks')}
 				</a>
-			</div>
+			</FilePreview>
 		);
 	return (
 		<div className={`fbks-media-video-surface${active ? ' is-playing' : ''}`}>
 			<video
 				ref={playerRef}
 				className="fbks-media-video"
-				src={item.source_url}
-				poster={item.fbks_video_poster || undefined}
+				poster={nearby ? item.fbks_video_poster || undefined : undefined}
 				controls={active}
 				muted={!active}
 				playsInline
@@ -127,11 +154,6 @@ function VideoPlayer({ item, onPlaybackChange }) {
 				aria-label={title}
 				onLoadedMetadata={seekPreview}
 				onDurationChange={seekPreview}
-				onLoadedData={() => {
-					seekPreview();
-					if (!playerRef.current?.seeking) setFrameReady(true);
-				}}
-				onSeeked={() => setFrameReady(true)}
 				onClick={(event) => event.stopPropagation()}
 				onKeyDown={(event) => {
 					if (event.key !== 'Escape') event.stopPropagation();
@@ -162,32 +184,23 @@ function VideoPlayer({ item, onPlaybackChange }) {
 						event.currentTarget.muted = false;
 					}
 					for (const player of document.querySelectorAll(
-						'video.fbks-media-video'
+						'video.fbks-media-video, .fbks-file-preview audio'
 					))
 						if (player !== event.currentTarget) player.pause();
 				}}
 			/>
-			{!active &&
-				(frameReady ? (
-					<Button
-						ref={playRef}
-						className="fbks-media-video-play"
-						icon={play}
-						label={__('Play video', 'folioblocks')}
-						onClick={(event) => {
-							event.stopPropagation();
-							start();
-						}}
-					/>
-				) : (
-					<span
-						className="fbks-media-video-loading"
-						role="status"
-						aria-label={__('Loading media…', 'folioblocks')}
-					>
-						<Spinner />
-					</span>
-				))}
+			{!active && (
+				<Button
+					ref={playRef}
+					className="fbks-media-video-play"
+					icon={play}
+					label={__('Play video', 'folioblocks')}
+					onClick={(event) => {
+						event.stopPropagation();
+						start();
+					}}
+				/>
+			)}
 		</div>
 	);
 }

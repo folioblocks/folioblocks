@@ -311,6 +311,7 @@
     "E-Commerce Settings": "Impostazioni e-commerce",
     "E-Commerce Styles": "Stili e-commerce",
     "Edit": "Modifica",
+    "Edit Media": "Modifica media",
     "Edit Custom URL": "Modifica URL personalizzato",
     "Edit Page/Post Link": "Modifica link pagina/articolo",
     "Edit WooCommerce Product": "Modifica prodotto WooCommerce",
@@ -1357,11 +1358,11 @@
     "Other files": "Altri file",
     "Could not save workspace preferences.": "Impossibile salvare le preferenze dello spazio di lavoro.",
     "Format": "Formato",
-    "Enable Advanced Media Library": "Abilita la libreria media avanzata",
-    "Use Advanced Media Library in FolioBlock's blocks": "Usa la libreria media avanzata nei blocchi di FolioBlocks",
+    "Enable The Advanced Media Library": "Abilita la libreria media avanzata",
+    "Use Advanced Media Library when selecting media in FolioBlock's blocks": "Usa la libreria media avanzata quando selezioni i media nei blocchi FolioBlocks",
     "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal": "Sostituisce la finestra della libreria media predefinita di WordPress con quella della libreria media avanzata",
     "Manage how you browse and select media with FolioBlocks.": "Gestisci come sfogliare e selezionare i media con FolioBlocks.",
-    "Show the Advanced library in the WordPress Media menu to browse files by category and tag.": "Mostra la libreria avanzata nel menu Media di WordPress per sfogliare i file per categoria e tag.",
+    "Show the Advanced Media Library in the WordPress Media menu to browse and organize files by type, category, and tag.": "Mostra la libreria media avanzata nel menu Media di WordPress per sfogliare e organizzare i file per tipo, categoria e tag.",
     "Undo": "Annulla",
     "Could not undo all assignment changes.": "Impossibile annullare tutte le modifiche alle assegnazioni.",
     "Assignment undone.": "Assegnazione annullata.",
@@ -1375,7 +1376,7 @@
     "Could not import filters. Please try again.": "Impossibile importare i filtri. Riprova.",
     "Could not import gallery filters. Try again in Gallery Filtering Settings.": "Impossibile importare i filtri della galleria. Riprova nelle impostazioni dei filtri della galleria.",
     "Default Filter Source": "Origine predefinita dei filtri",
-    "Enable Gallery Filter Integration": "Attiva l’integrazione con i filtri della galleria",
+    "Enable Gallery Image Filtering Integration": "Abilita l’integrazione con i filtri per le immagini delle gallerie",
     "Files uploaded, but some assignments failed.": "File caricati, ma alcune assegnazioni non sono riuscite.",
     "Filters imported: %1$d. Matching images: %2$d.": "Filtri importati: %1$d. Immagini corrispondenti: %2$d.",
     "Image Categories": "Categorie delle immagini",
@@ -1391,6 +1392,31 @@
     "Retry assignment": "Riprova l’assegnazione",
     "Tag uploaded files with %s": "Assegna il tag %s ai file caricati",
     "Tag: %1$s (%2$d failed)": "Tag: %1$s (%2$d errori)",
-    "These filters are already assigned.": "Questi filtri sono già assegnati."
+    "These filters are already assigned.": "Questi filtri sono già assegnati.",
+    "Delete selected": "Elimina selezionati",
+    "Move selected to Trash": "Sposta i selezionati nel cestino",
+    "%d media file removed.": [
+      "%d file multimediale rimosso.",
+      "%d file multimediali rimossi."
+    ],
+    "Could not confirm removal of %d file.": [
+      "Impossibile confermare la rimozione di %d file.",
+      "Impossibile confermare la rimozione di %d file."
+    ],
+    "Permanently delete %d file?": [
+      "Eliminare definitivamente %d file?",
+      "Eliminare definitivamente %d file?"
+    ],
+    "This cannot be undone.": "Questa operazione non può essere annullata.",
+    "Move %d file to the Trash?": [
+      "Spostare %d file nel cestino?",
+      "Spostare %d file nel cestino?"
+    ],
+    "You can restore trashed files from the WordPress Media Library.": "Puoi ripristinare i file dal cestino della libreria media di WordPress.",
+    "Posts or galleries using these files may show broken media.": "Nei contenuti o nelle gallerie che usano questi file, gli elementi multimediali potrebbero non essere più visibili.",
+    "Play audio": "Riproduci audio",
+    "Pause audio": "Metti in pausa",
+    "Seek audio": "Scorri audio",
+    "Audio unavailable": "Audio non disponibile"
   }
 }

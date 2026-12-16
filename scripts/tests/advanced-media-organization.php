@@ -49,8 +49,113 @@ try {
 	$assign( array( $a, $b ), 'tag', array( $featured ) ); $assign( array( $b ), 'tag', array( $getty ) );
 	foreach ( array( $portfolio => 5, $sports => 3, $portraits => 2, $clients => 1 ) as $id => $expected ) { fbks_org_assert( $expected === $count( 'category', $id ), 'Recursive/overlap count mismatch.' ); }
 	fbks_org_assert( 2 === $count( 'tag', $featured ) && 1 === $count( 'tag', $getty ), 'Tag count mismatch.' );
+	// Exercise the collection endpoint with a mix of embedded and manually edited values.
+	$filter_settings = fbks_get_media_metadata_settings_defaults();
+	$metadata_option = static function () use ( &$filter_settings ) { return $filter_settings; };
+	$option_hook = 'pre_option_' . FBKS_MEDIA_METADATA_SETTINGS_OPTION;
+	add_filter( $option_hook, $metadata_option );
+	try {
+		$embedded = array( 'rating' => '5', 'colorClass' => '4' );
+		$record = array( 'version' => 1, 'embedded' => $embedded );
+		update_post_meta( $a, FBKS_MEDIA_METADATA_META_KEY, $record );
+		update_post_meta( $b, FBKS_MEDIA_METADATA_META_KEY, $record + array( 'library' => array( 'rating' => 3, 'colorClass' => 2 ) ) );
+		update_post_meta( $c, FBKS_MEDIA_METADATA_META_KEY, $record ); // PDF must never match.
+		$check_filter = static function ( $ratings, $colors, $expected ) use ( $call, $portfolio ) {
+			$response = $call( 'GET', 'items', array( 'category' => $portfolio, 'ratings' => $ratings, 'color_classes' => $colors ) );
+			$data = $response->get_data();
+			fbks_org_assert( 200 === $response->get_status(), 'Metadata filter failed.' );
+			$actual = array_column( $data['items'], 'id' );
+			sort( $actual );
+			sort( $expected );
+			fbks_org_assert( $actual === $expected && count( $expected ) === $data['total'], 'Metadata filter returned incorrect IDs or count.' );
+		};
+		$check_filter( array( 5 ), array(), array( $a ) );
+		$check_filter( array(), array( 2 ), array( $b ) );
+		$check_filter( array( 3, 5 ), array( 2, 4 ), array( $a, $b ) );
+		$check_filter( array( 5 ), array( 2 ), array() );
+		update_post_meta( $b, FBKS_MEDIA_METADATA_META_KEY, $record + array( 'library' => array( 'rating' => null ) ) );
+		$check_filter( array( 5 ), array( 4 ), array( $a ) );
+		$check_filter( array(), array( 4 ), array( $a, $b ) );
+		update_post_meta( $b, FBKS_MEDIA_METADATA_META_KEY, $record + array( 'library' => array( 'colorClass' => null ) ) );
+		$check_filter( array(), array( 4 ), array( $a ) );
+		$check_filter( array( 5 ), array(), array( $a, $b ) );
+		$filter_settings['enableStarRatings'] = false;
+		$check_filter( array( 5 ), array(), array() );
+		$filter_settings['enableColorClasses'] = false;
+		$check_filter( array(), array( 4 ), array() );
+		$filter_settings = fbks_get_media_metadata_settings_defaults();
+		$hide_photo = static function ( $args ) use ( $a ) {
+			$args['post__not_in'] = array( $a );
+			return $args;
+		};
+		add_filter( 'rest_attachment_query', $hide_photo );
+		fbks_media_library_reset_visibility();
+		try {
+			$check_filter( array( 5 ), array(), array( $b ) );
+		} finally {
+			remove_filter( 'rest_attachment_query', $hide_photo );
+			fbks_media_library_reset_visibility();
+		}
+	} finally {
+		remove_filter( $option_hook, $metadata_option );
+	}
+	// A plugin may hide memberships without hiding the term or attachment itself.
+	$hide_featured = static function ( $terms ) use ( $featured ) {
+		return array_filter( $terms, static function ( $term ) use ( $featured ) {
+			return (int) $term->term_id !== $featured;
+		} );
+	};
+	add_filter( 'get_object_terms', $hide_featured );
+	try {
+		fbks_org_assert( 0 === $count( 'tag', $featured ), 'Filtered tag memberships were counted.' );
+		fbks_org_assert( 5 === $count( 'category', $portfolio ), 'Filtered lookup changed ancestor counts.' );
+	} finally {
+		remove_filter( 'get_object_terms', $hide_featured );
+	}
+	// Compare native paging against the object-by-object path on mixed owners.
+	$page_args = array( 'category' => $portfolio, 'per_page' => 2, 'page' => 2, 'orderby' => 'title', 'order' => 'asc' );
+	$page_snapshot = function () use ( $call, $page_args ) {
+		$data = $call( 'GET', 'items', $page_args )->get_data();
+		return array( $data['total'], $data['total_pages'], array_column( $data['items'], 'id' ) );
+	};
+	$ordinary = $page_snapshot();
+	$passthrough = static function ( $caps ) { return $caps; };
+	add_filter( 'map_meta_cap', $passthrough );
+	fbks_media_library_reset_visibility();
+	try {
+		fbks_org_assert( $ordinary === $page_snapshot(), 'Visibility paths disagree on page IDs or totals.' );
+	} finally {
+		remove_filter( 'map_meta_cap', $passthrough );
+		fbks_media_library_reset_visibility();
+	}
+	// Even a user with edit_others_posts may be denied one specific attachment.
+	$deny_edit = function ( $caps, $cap, $user, $args ) use ( $b ) {
+		return 'edit_post' === $cap && ( $args[0] ?? 0 ) === $b ? array( 'do_not_allow' ) : $caps;
+	};
+	$deny_user = function ( $allcaps, $caps, $args ) use ( $b ) {
+		if ( 'edit_post' === $args[0] && ( $args[2] ?? 0 ) === $b ) { return array(); }
+		return $allcaps;
+	};
+	foreach ( array( 'map_meta_cap' => $deny_edit, 'user_has_cap' => $deny_user ) as $hook => $deny ) {
+		add_filter( $hook, $deny, 99, 4 );
+		fbks_media_library_reset_visibility();
+		try {
+			fbks_org_assert( ! fbks_media_library_can_query_ids(), 'Unexpected permission filter bypassed.' );
+			fbks_org_assert( 4 === $count( 'category', $portfolio ), 'Denied attachment counted.' );
+			$filtered = $call( 'GET', 'items', array( 'category' => $portfolio ) )->get_data();
+			fbks_org_assert( 4 === $filtered['total'] && ! in_array( $b, array_column( $filtered['items'], 'id' ), true ), 'Denied attachment returned.' );
+		} finally {
+			remove_filter( $hook, $deny, 99 );
+			fbks_media_library_reset_visibility();
+		}
+	}
 	$restriction = function ( $args ) use ( $b ) { $args['post__not_in'] = array( $b ); return $args; };
 	add_filter( 'rest_attachment_query', $restriction ); fbks_media_library_reset_visibility();
+	fbks_org_assert( array( $a ) === array_values( fbks_media_library_visible_ids( array( $a, $b ) ) ), 'Targeted lookup ignored native exclusions.' );
+	fbks_org_assert( empty( fbks_media_library_visible_ids( array() ) ), 'Empty selection broadened lookup.' );
+	fbks_org_assert( is_wp_error( fbks_media_library_delete_item_permission( array( 'id' => $b ) ) ), 'Hidden attachment passed deletion permission.' );
+	$denied = $assign( array( $b ), 'tag', array( $getty ) );
+	fbks_org_assert( 'failed' === $denied[0]['status'], 'Hidden attachment passed assignment permission.' );
 	$totals = $call( 'GET', 'organization' )->get_data()['totals'];
 	fbks_org_assert( count( fbks_media_library_visible_ids() ) === $totals['total'] && array_sum( $totals['types'] ) === $totals['total'], 'Totals must respect native visibility restrictions.' );
 	fbks_org_assert( 4 === $count( 'category', $portfolio ), 'Native REST restriction was not applied to counts.' );
