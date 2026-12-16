@@ -4,6 +4,24 @@ All notable changes to the FolioBlocks project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-15
+
+### Added
+- Added **Enable Gallery Filter Integration** to Advanced Media Library settings. It is on by default for eligible sites and works independently of the editor picker.
+- Grid, Justified and Masonry Gallery can now import categories or tags directly assigned to their images. Each import merges matching names, preserves manual filters and updates the filter bar and individual Image Blocks in one undoable edit. Names containing commas and the reserved name “All” are skipped.
+- Added **Default Filter Source** to Global Block Defaults for each of those three galleries. Choose Manual (the default), Image Categories or Image Tags. Automatic imports run once when the first images are added to a new gallery. Filters remain editable, and later library changes require a new import. Video Gallery stays manual.
+- Added optional upload destinations in both Media > Advanced and the editor picker. Users with assignment permission can apply the current category, tag or both to new uploads. Failed assignments can be retried without uploading the files again.
+
+### Changed
+- The editor picker now uses the same inline uploader as the dashboard. It respects the block’s media type and selection limits, selects successful uploads and keeps the current search, filters and page. The uploader stays open if errors occur.
+- The editor picker now shows the total selection count when selected items are outside the current page.
+- In both the dashboard and editor picker, Appearance > Properties now lets you hide Title and remembers your choice. Preview stays visible and no longer appears in the list of optional properties.
+- Updated Spanish, French, Italian and Swedish translations with 23 new strings per language and removed 60 obsolete strings from each catalog.
+
+### Removed
+- **Breaking change** — Removed the Background Video Block, retired in 1.6.0. Before upgrading, rebuild affected sections with the WordPress Cover block and move nested content into it. There is no automatic conversion. The old video background, poster, overlay and responsive positioning will no longer render.
+- Removed the block’s editor and front-end assets, Global Block Defaults controls and Page & Post Controls integration. Previously saved defaults remain in the database for sites that roll back to 1.6.x.
+
 ## [1.7.0] - 2026-12-11
 
 FolioBlocks requires WordPress 6.5 or later. Advanced Media Library, including its optional editor picker, requires WordPress 7.0 or later. Earlier supported versions use the native WordPress Media Library and picker.

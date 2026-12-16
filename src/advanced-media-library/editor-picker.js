@@ -1,6 +1,8 @@
+import { InlineUploader, inlineUploaderId, supportsInlineUploader } from './inline-uploader';
+import { pickerUploadRecords, uploadExtensions } from './upload-assignments.mjs';
 import { getCardMetadataFields, ColorClassFilterSwatches } from './card-metadata';
 import { metadataCriteria } from './metadata-filters.mjs';
-import { createRoot, useEffect, useState } from '@wordpress/element';
+import { createRoot, useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -9,7 +11,6 @@ import {
 	Button,
 	Icon,
 	CheckboxControl,
-	FormFileUpload,
 	Modal,
 	Notice,
 } from '@wordpress/components';
@@ -17,7 +18,7 @@ import { upload, video } from '@wordpress/icons';
 import { DataViewsPicker } from '@wordpress/dataviews';
 import { flattenCategories } from './organization.mjs';
 import { getMediaPreview } from './preview.mjs';
-import { mediaViewConfig, uploadedField, formatField } from './view-options';
+import { previewField, mediaViewConfig, uploadedField, formatField } from './view-options';
 import { defaultMediaPageSize } from './workspace.mjs';
 import './style.scss';
 import './editor-picker.scss';
@@ -31,8 +32,7 @@ const fields = [
 		filterBy: false,
 	},
 	{
-		id: 'preview',
-		label: __('Preview', 'folioblocks'),
+		...previewField,
 		render: ({ item }) => {
 			const preview = item.fbks_video_poster
 				? { src: item.fbks_video_poster }
@@ -43,7 +43,6 @@ const fields = [
 				<Icon icon={video} size={32} />
 			) : null;
 		},
-		enableHiding: false,
 		filterBy: false,
 		enableSorting: false,
 	},
@@ -88,8 +87,7 @@ function EditorPicker({
 	fileType = 'image',
 	formats,
 }) {
-	const acceptsMime = (mime) =>
-		formats ? formats.includes(mime) : mime?.startsWith(fileType + '/');
+	const extensions = uploadExtensions(window.fbksMediaPickerAssets?.mimeTypes || {}, fileType, formats);
 	const [organization, setOrganization] = useState(null);
 	const [view, setView] = useState({
 		type: 'pickerGrid',
@@ -156,53 +154,28 @@ function EditorPicker({
 	const [itemsError, setItemsError] = useState('');
 	const [organizationError, setOrganizationError] = useState('');
 	const [uploading, setUploading] = useState(false);
-	const [uploadErrors, setUploadErrors] = useState([]);
-	const uploadMedia = async (event) => {
-		const files = Array.from(event.target.files || []);
-		event.target.value = '';
-		if (!files.length || uploading) return;
-		setUploading(true);
-		setUploadErrors([]);
-		const uploaded = [];
-		const failures = [];
-		for (const file of multiple ? files : files.slice(0, 1)) {
-			if (file.type && !acceptsMime(file.type)) {
-				failures.push(file.name + ' — ' + __('This file type is not allowed.'));
-				continue;
-			}
-			const body = new FormData();
-			body.append('file', file);
-			try {
-				const item = await apiFetch({
-					path: '/wp/v2/media',
-					method: 'POST',
-					body,
-				});
-				if (acceptsMime(item.mime_type)) uploaded.push(item);
-			} catch (error) {
-				failures.push(
-					file.name + ' — ' + (error.message || __('Upload failed.'))
-				);
-			}
-		}
-		setUploadErrors(failures);
-		if (uploaded.length) {
+	const [retry, setRetry] = useState(0);
+	const [uploadOpen, setUploadOpen] = useState(null);
+	const uploadButton = useRef(null);
+	const closeUploader = useCallback(() => {
+		setUploadOpen(false);
+		uploadButton.current?.focus();
+	}, []);
+	const handleUploaded = useCallback(async (failed, uploaded = []) => {
+		const accepted = uploaded.filter(({ mime }) =>
+			formats ? formats.includes(mime) : mime?.startsWith(fileType + '/')
+		);
+		if (accepted.length) {
+			const records = await pickerUploadRecords(accepted, apiFetch);
 			setSelection((previous) => {
 				const next = multiple ? new Map(previous) : new Map();
-				for (const item of uploaded) next.set(getItemId(item), item);
+				for (const item of records) next.set(getItemId(item), item);
 				return next;
 			});
-			setView((previous) => ({
-				...previous,
-				page: 1,
-				filters: [],
-				search: '',
-			}));
-			setRetry((value) => value + 1);
 		}
-		setUploading(false);
-	};
-	const [retry, setRetry] = useState(0);
+		setRetry((value) => value + 1);
+		return !failed && accepted.length === uploaded.length;
+	}, [fileType, formats, multiple]);
 	useEffect(() => {
 		if (organization) return;
 		const controller = new AbortController();
@@ -294,6 +267,7 @@ function EditorPicker({
 	const allOnPage =
 		pageIds.length > 0 && selectedOnPage.length === pageIds.length;
 	const confirm = () => {
+		if (uploading) return;
 		const selected = [...selection.values()].map(toSelectedMedia);
 		if (selected.length) onSelect(multiple ? selected : selected[0]);
 	};
@@ -312,18 +286,36 @@ function EditorPicker({
 			onRequestClose={onClose}
 			className="fbks-editor-media-picker"
 			headerActions={
-				<FormFileUpload
-					accept={formats ? formats.join(',') : fileType + '/*'}
-					multiple={multiple}
-					onChange={uploadMedia}
-					icon={upload}
-					disabled={uploading}
-					isBusy={uploading}
-				>
-					{__('Upload Media')}
-				</FormFileUpload>
+				extensions && supportsInlineUploader() ? (
+					<Button
+						ref={uploadButton}
+						icon={upload}
+						aria-expanded={!!uploadOpen}
+						aria-controls={uploadOpen === null ? undefined : inlineUploaderId}
+						onClick={() => uploadOpen ? closeUploader() : setUploadOpen(true)}
+						isBusy={uploading}
+					>
+						{__('Upload Media')}
+					</Button>
+				) : null
 			}
 		>
+			{uploadOpen !== null && (
+				<div className="fbks-editor-media-picker__uploads">
+					<InlineUploader
+						open={uploadOpen}
+						onClose={closeUploader}
+						onUploaded={handleUploaded}
+						onBusy={setUploading}
+						onComplete={closeUploader}
+						multiple={multiple}
+						extensions={extensions}
+						organization={organization}
+						category={category}
+						activeTag={tag}
+					/>
+				</div>
+			)}
 			<ColorClassFilterSwatches palette={organization?.card_metadata?.palette} />
 			{error && (
 				<Notice
@@ -337,15 +329,6 @@ function EditorPicker({
 					]}
 				>
 					{error}
-				</Notice>
-			)}
-			{uploadErrors.length > 0 && (
-				<Notice status="error" onRemove={() => setUploadErrors([])}>
-					<ul>
-						{uploadErrors.map((message, index) => (
-							<li key={index}>{message}</li>
-						))}
-					</ul>
 				</Notice>
 			)}
 			<div className="fbks-editor-media-picker__workspace">
@@ -405,6 +388,9 @@ function EditorPicker({
 							items.length.toLocaleString()
 						)}
 					</span>
+					{selection.size > selectedOnPage.length && (
+						<span role="status">{sprintf(__('%d selected in total', 'folioblocks'), selection.size)}</span>
+					)}
 				</div>
 				<Button
 					variant="primary"

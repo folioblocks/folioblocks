@@ -52,8 +52,8 @@ The feature is for Business and Agency plans. Its native attachment organization
 - Opt-in Advanced Media Library picker for new and existing FolioBlocks galleries, sharing category/tag navigation and preserving curated gallery contents.
 - Business/Agency gating, permission enforcement, scoped assets, translations, accessibility, regression and performance coverage.
 
-- Add manual keywords, Advanced Media Library tags, and Advanced Media Library categories as filter sources for gallery blocks that already support visitor-facing filtering.
-- Add an optional category destination to the Advanced Media Library dashboard inline uploader.
+- Import Advanced Media Library categories and tags into editable Grid, Justified, and Masonry Gallery filters.
+- Support optional category and tag destinations in both inline uploaders.
 
 ### Deferred
 
@@ -85,17 +85,17 @@ The feature is for Business and Agency plans. Its native attachment organization
 - Reuse protected queries, entitlement checks, organization data, previews, and filters. Evaluate the pinned DataViewsPicker API or a selection wrapper before choosing the component; do not assume it replaces `wp.media` without an adapter.
 - Prove Grid Gallery first, then audit and cover the other FolioBlocks gallery entry points. Exact caller coverage and picker preference scope must be settled during implementation. The toggle belongs in the separate Advanced Media Library settings panel.
 
-### Gallery Filter Sources — Planned 13 December 2026
+### Gallery Filter Import — 15 December 2026
 
-- In gallery blocks that already support visitor-facing filtering, offer three sources when filtering is enabled: **Manual keywords**, **Media tags**, and **Media categories**. Keep the existing manual keyword behavior as the default for new and existing galleries.
-- In either automatic mode, build the public filter bar from terms attached to the images already in that gallery. Deduplicate terms by ID. Images with no terms remain visible under All.
-- Refresh the filter options when assignments change. Gallery membership and image order are controlled by the editor. Automatically adding or removing gallery images based on library terms belongs to the future Dynamic Gallery Block.
-- Show a preview of the terms the gallery will publish, since media organization labels can include internal project names. Confirm which eligible gallery blocks support the modes, how nested category labels are presented, and what happens if Advanced Media Library access is unavailable.
+- Enable Gallery Filter Integration defaults on with Advanced Media Library access, independently of the editor picker. Video Gallery stays manual.
+- Categories and Tags buttons merge directly assigned labels into the existing filter input and corresponding Image Blocks in a single undoable edit. Skip reserved “All” and comma-containing labels. Matching names share one filter.
+- Review public labels before publishing. Users can remove or add filters manually. Imports are snapshots, so later library changes require another import and never remove existing filters or change gallery membership.
 
-### Upload Directly to a Category — Planned 13 December 2026
+### Upload Directly to Categories and Tags — 15 December 2026
 
-- In the dashboard inline uploader, offer an **Add uploads to [category]** checkbox when a specific category is active. Leave it unchecked by default and identify the destination by its full path when nested.
-- Assign only files that upload successfully, using the existing category assignment permission checks. Refresh the collection and counts while retaining the current query. Report upload and assignment failures separately so a successful upload can be assigned again without re-uploading the file.
+- The shared dashboard and editor inline uploader offers independent, unchecked choices for the active category (full path) and tag. Only users with assignment permission see these options.
+- Capture choices per file when queued. Assign only successful uploads, preserving existing terms and the current workspace. Retry failed assignments independently of the upload.
+- In the editor, restrict uploads to the block’s supported types and selection mode. Select successful uploads without clearing the current search, filters, or page. Collapse the panel after a successful batch and leave it open on errors.
 
 ### Confirmed Settings Structure
 
@@ -216,7 +216,7 @@ Color  [blue][green][gold][gray][custom]  Color  [green] [Reset]
 
 - Attachment details panel/dialog shows preview, filename, MIME, dimensions/size when available, date/author, and editable title, alt text (images), caption, description, categories, and tags. Reuse existing metadata behavior without reprocessing metadata unnecessarily.
 - Use DataForm where verified compatible; provide explicit Save/Cancel, dirty-state warning, validation, focus return, and server errors. Do not treat DataForm as storage or authorization.
-- Add Media opens a native upload flow initially. Refresh queries/counts after completion. Proposed MVP uploads remain unassigned until explicitly assigned; automatic assignment to the active category is an open decision.
+- Add Media opens a native upload flow initially. Refresh queries/counts after completion. Users can opt into assigning uploads to the active category, tag, or both.
 - On narrow screens, keep the WordPress shell's native behavior and place organization navigation in a labeled drawer. Show active scope chips after closing it. Use fewer grid columns or a compact list without horizontal page overflow.
 - Keyboard bulk assignment provides full parity with dropping. Follow native component semantics, visible focus, labeled controls, accessible dialogs, live announcements, reduced-motion preference, RTL, and high-contrast support. Avoid nested clickable card controls with conflicting keyboard behavior.
 
@@ -500,7 +500,7 @@ Resolve before the relevant milestone exits; do not treat these as already appro
 4. **Term permissions (M0/M1):** determine who can create/edit/delete shared categories/tags versus assign existing terms; document role defaults and customization hooks.
 5. **Selection (M0):** approve explicit cross-page IDs within a query and clear-on-filter-change behavior. Global select-all remains deferred.
 6. **Deletion/reparenting (M0/M1):** approve child reparenting to the deleted parent's parent and whether deeper nesting needs a practical UI guardrail.
-7. **Upload context (M2):** confirmed an explicit, unchecked-by-default option to add uploads to the active category. See Upload Directly to a Category above.
+7. **Upload context (M2):** see Upload Directly to Categories and Tags above.
 8. **Colors/order (M2):** approve palette/custom colors, default fallback, alphabetical sibling/tag order, and whether manual ordering is needed later.
 9. **Downgrade exposure (M1/M4):** settle read-only taxonomy registration and metadata access after entitlement loss; preserve data in every case.
 10. **Release capacity (M0):** assign owners and estimates after the compatibility spike; do not promise a calendar date before its results.

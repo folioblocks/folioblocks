@@ -42,7 +42,7 @@ changeVideo('defaultOverlayContent', 'none'); assert(!videoVisible('video-conten
 changeVideo('defaultOverlayContent', 'play'); assert(videoVisible('video-content'));
 video.querySelector('[data-reset-block-defaults]').click();
 assert(!videoVisible('video-gradient') && !videoVisible('video-text') && videoVisible('video-content'));
-for (const key of ['before_after', 'background_video', 'loupe', 'video']) {
+for (const key of ['before_after', 'loupe', 'video']) {
     assert(window.document.querySelector(`[data-settings-section="block_${key}"] .fbks-block-default-group-title`), `${key}: missing section headings`);
 }
 for (const key of ['carousel', 'filmstrip']) {

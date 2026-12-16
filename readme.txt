@@ -113,8 +113,8 @@ No. Global Block Defaults provide starting settings for newly inserted, unconfig
 = Can I open videos from images in a photo gallery? =
 Yes. With Pro, choose **Play Video in Lightbox** for Image Block or a supported photo gallery, then assign a supported provider URL or self-hosted video to each image. Images remain the thumbnails, and a gallery can include both image and video lightbox slides.
 
-= What happens to existing Background Video blocks in 1.6.0? =
-The Background Video Block is retired and hidden from the inserter. Existing blocks remain editable and functional in 1.6.0, but the block will be removed completely in 1.7.0. Rebuild these sections with the WordPress Cover block and remove the old Background Video blocks before upgrading to 1.7.0.
+= What should I do with existing Background Video blocks? =
+FolioBlocks 1.7.0 removes the Background Video Block. Before upgrading, open affected pages, posts and templates in FolioBlocks 1.6.x. Rebuild each section with the WordPress Cover block, move any nested content into it and preview the result before deleting the old block. Existing sections are not converted automatically.
 
 = Can I use FolioBlocks with page builders like Elementor or Divi? =
 FolioBlocks is built specifically for the **WordPress Block Editor (Gutenberg)**. It will not work inside Elementor, Divi, or other third-party page builders.
@@ -143,9 +143,15 @@ No, the galleries will remain in place on your site. However, the **advanced lay
 5. Masonry Gallery block populated with images
 6. Video Gallery block populated with images
 
+== Upgrade Notice ==
+
+= 1.7.0 =
+Background Video is removed. Before upgrading, move nested content into WordPress Cover blocks and recreate your video backgrounds.
+
 == Changelog ==
 
 = 1.7.0 =
+* Removes the retired Background Video Block. Existing blocks lose their video background, overlay and layout controls.
 * Adds Advanced Media Library for Business and Agency users on WordPress 7.0 or later, including the optional editor picker. FolioBlocks supports WordPress 6.5 or later. Earlier supported versions use the native WordPress Media Library and picker.
 
 = 1.6.1 =

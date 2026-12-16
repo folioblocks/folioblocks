@@ -68,7 +68,6 @@ export default function useGlobalBlockDefaults(
 			attributes.id ||
 			attributes.beforeImage ||
 			attributes.afterImage ||
-			attributes.mediaDesktop ||
 			attributes.videoUrl
 		);
 		const defaults = hasMedia

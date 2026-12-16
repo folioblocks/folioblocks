@@ -12,6 +12,10 @@
 		margin: 0;
 		padding: 0;
 	}
+}
+
+#fbks-advanced-media,
+.fbks-editor-media-picker {
 	.fbks-media-inline-uploader {
 		position: relative;
 		border: 4px dashed #c3c4c7;
@@ -31,6 +35,15 @@
 		}
 	}
 
+	.fbks-media-upload-targets {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px 24px;
+		padding: 16px;
+		overflow-wrap: anywhere;
+	}
+
 	.fbks-media-inline-uploader-close {
 		position: absolute;
 		inset-block-start: 4px;
@@ -43,6 +56,9 @@
 		cursor: pointer;
 	}
 
+}
+
+#fbks-advanced-media {
 	.fbks-media-workspace {
 		display: grid;
 		grid-template-columns: 240px minmax(0, 1fr);
@@ -410,4 +426,9 @@
 	border: 1px solid rgba(0, 0, 0, 0.25);
 	border-radius: 2px;
 	vertical-align: middle;
+}
+
+/* The Properties popover renders outside the library container. */
+.dataviews-view-config__properties > * > :has(.fbks-fixed-preview) {
+	display: none;
 }

@@ -39,19 +39,6 @@ const presets = {
 		],
 		campaign: "loupe-appearance",
 	},
-	backgroundVideoResponsive: {
-		title: __("Responsive Background Video Controls", "folioblocks"),
-		description: __(
-			"Fine-tune the background video composition for every screen size.",
-			"folioblocks",
-		),
-		features: [
-			__("Set independent desktop, tablet, and mobile heights.", "folioblocks"),
-			__("Adjust horizontal focal points per device.", "folioblocks"),
-			__("Adjust vertical focal points per device.", "folioblocks"),
-		],
-		campaign: "background-video-responsive-controls",
-	},
 	protection: {
 		title: __("Media Protection", "folioblocks"),
 		description: __(

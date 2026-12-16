@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-11T07:44:49.533Z",
+  "translation-revision-date": "2026-12-15T13:44:37.206Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -18,6 +18,9 @@
       "%d selected files": [
         "%d fichiers sélectionnés"
       ],
+      "%d selected in total": [
+        "%d éléments sélectionnés au total"
+      ],
       "%d stars": [
         "%d étoiles"
       ],
@@ -35,9 +38,6 @@
       ],
       "Active Item Colors": [
         "Couleurs de l'élément actif"
-      ],
-      "Add Background Video": [
-        "Ajouter une vidéo d'arrière-plan"
       ],
       "Add First Image": [
         "Ajouter la premiere image"
@@ -71,9 +71,6 @@
       ],
       "Add category": [
         "Ajouter une catégorie"
-      ],
-      "Add content…": [
-        "Ajouter du contenu…"
       ],
       "Add first video. Upload, select from media library, or insert from URL.": [
         "Ajoutez une première vidéo. Téléversez, sélectionnez dans la médiathèque ou insérez depuis une URL."
@@ -114,35 +111,17 @@
       "Add to Image Stack": [
         "Ajouter à Image Stack"
       ],
+      "Add uploaded files to %s": [
+        "Ajouter les fichiers téléversés à %s"
+      ],
       "Adding assignment…": [
         "Ajout de l’affectation…"
       ],
       "Adds a soft blur overlay behind the title or product info.": [
         "Ajoute une superposition légèrement floutée derrière le titre ou les informations du produit."
       ],
-      "Adjust horizontal focal points per device.": [
-        "Ajustez les points focaux horizontaux par appareil."
-      ],
       "Adjust the default amount of columns on %s.": [
         "Ajustez le nombre de colonnes par defaut sur %s."
-      ],
-      "Adjust the height (%1$s) on %2$s.": [
-        "Ajustez la hauteur (%1$s) sur %2$s."
-      ],
-      "Adjust the horizontal focal point (%) for this screen size.": [
-        "Réglez le point focal horizontal (%) pour cette taille d’écran."
-      ],
-      "Adjust the horizontal focal point per device.": [
-        "Ajustez le point focal horizontal par appareil."
-      ],
-      "Adjust the vertical focal point (%) for this screen size.": [
-        "Réglez le point focal vertical (%) pour cette taille d’écran."
-      ],
-      "Adjust the vertical focal point per device.": [
-        "Ajustez le point focal vertical par appareil."
-      ],
-      "Adjust vertical focal points per device.": [
-        "Ajustez les points focaux verticaux par appareil."
       ],
       "Advanced": [
         "Avancé"
@@ -234,9 +213,6 @@
       "Automatically advance to the next image in the gallery.": [
         "Passer automatiquement à l'image suivante dans la galerie."
       ],
-      "Automatically loop the video for continous play.": [
-        "Répétez automatiquement la vidéo pour une lecture continue."
-      ],
       "Automatically shuffle gallery images.": [
         "Mélangez automatiquement les images de la galerie."
       ],
@@ -254,12 +230,6 @@
       ],
       "Background & Border": [
         "Arrière-plan et bordure"
-      ],
-      "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.": [
-        "Le bloc Vidéo d’arrière-plan est abandonné dans FolioBlocks 1.6.0 et sera complètement supprimé dans la version 1.7.0. Les blocs existants continuent de fonctionner dans la version 1.6.0. Recréez cette section avec le bloc Bannière de WordPress avant de passer à la version 1.7.0, puis supprimez le bloc Vidéo d’arrière-plan."
-      ],
-      "Background Video Overlay Styles": [
-        "Styles de superposition de la vidéo d'arrière-plan"
       ],
       "Before": [
         "Avant"
@@ -335,6 +305,9 @@
       ],
       "Category": [
         "Catégorie"
+      ],
+      "Category: %1$s (%2$d failed)": [
+        "Catégorie : %1$s (%2$d échecs)"
       ],
       "Category: %s ×": [
         "Catégorie : %s ×"
@@ -573,6 +546,12 @@
       "Could not finish the assignment. Completed batches have been refreshed; retrying is safe.": [
         "Impossible de terminer l’affectation. Les lots terminés ont été actualisés ; vous pouvez réessayer sans risque."
       ],
+      "Could not import filters. Please try again.": [
+        "Impossible d’importer les filtres. Réessayez."
+      ],
+      "Could not import gallery filters. Try again in Gallery Filtering Settings.": [
+        "Impossible d’importer les filtres de la galerie. Réessayez dans les réglages de filtrage de la galerie."
+      ],
       "Could not load media.": [
         "Impossible de charger les médias."
       ],
@@ -716,12 +695,6 @@
       ],
       "Disable Right-Click on Page": [
         "Désactiver le clic droit sur la page"
-      ],
-      "Disable background video is on mobile and display poster image.": [
-        "Désactivez la vidéo d’arrière-plan sur mobile et affichez l’image d’affiche."
-      ],
-      "Disable on Mobile": [
-        "Désactiver sur mobile"
       ],
       "Disable right-click on compatible FolioBlocks media.": [
         "Désactivez le clic droit sur les supports FolioBlocks compatibles."
@@ -921,9 +894,6 @@
       "Enter a valid URL beginning with http:// or https://.": [
         "Saisissez une URL valide commençant par http:// ou https://."
       ],
-      "Enter a valid Vimeo URL beginning with http:// or https://.": [
-        "Saisissez une URL Vimeo valide commençant par http:// ou https://."
-      ],
       "Enter a valid YouTube, Vimeo, or self-hosted video URL. Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia require FolioBlocks Pro.": [
         "Saisissez une URL valide YouTube, Vimeo ou d’une vidéo auto-hébergée. Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress et Wistia nécessitent FolioBlocks Pro."
       ],
@@ -957,6 +927,9 @@
       "File Types": [
         "Types de fichiers"
       ],
+      "Files uploaded, but some assignments failed.": [
+        "Les fichiers ont été téléversés, mais certaines affectations ont échoué."
+      ],
       "Filmstrip Color Mode": [
         "Mode couleur de la pellicule"
       ],
@@ -984,26 +957,20 @@
       "Filter by star rating": [
         "Filtrer par note par étoiles"
       ],
+      "Filters imported: %1$d. Matching images: %2$d.": [
+        "Filtres importés : %1$d. Images correspondantes : %2$d."
+      ],
       "Fine-tune gallery spacing independently for every screen size.": [
         "Ajustez l’espacement de la galerie indépendamment pour chaque taille d’écran."
       ],
       "Fine-tune how visitors explore your before and after images.": [
         "Ajustez la manière dont les visiteurs explorent vos images avant et après."
       ],
-      "Fine-tune the background video composition for every screen size.": [
-        "Ajustez la composition de la vidéo d’arrière-plan pour chaque taille d’écran."
-      ],
       "Flag mode": [
         "Mode des marqueurs"
       ],
       "Focal Length": [
         "Distance focale"
-      ],
-      "Focal Point X (Left - Right)": [
-        "Point focal X (gauche - droite)"
-      ],
-      "Focal Point Y (Up - Down)": [
-        "Point focal Y (haut - bas)"
       ],
       "Folder color": [
         "Couleur du dossier"
@@ -1128,9 +1095,6 @@
       "Hearted": [
         "Aimée"
       ],
-      "Height": [
-        "Hauteur"
-      ],
       "Help visitors quickly find the images that interest them.": [
         "Aidez les visiteurs à trouver rapidement les images qui les intéressent."
       ],
@@ -1220,6 +1184,12 @@
       ],
       "Images without a selected page or post will not be linked.": [
         "Les images sans page ou article sélectionné ne seront pas liées."
+      ],
+      "Import categories or tags assigned to the images in this gallery. Review the filters before publishing.": [
+        "Importez les catégories ou les étiquettes attribuées aux images de cette galerie. Vérifiez les filtres avant de publier."
+      ],
+      "Import from Media Library": [
+        "Importer depuis la médiathèque"
       ],
       "Inactive Item Colors": [
         "Couleurs de l'élément inactif"
@@ -1374,9 +1344,6 @@
       "Loading organization…": [
         "Chargement de l’organisation…"
       ],
-      "Loop": [
-        "Boucle"
-      ],
       "Loop Carousel Slides": [
         "Boucler les diapositives de Carousel"
       ],
@@ -1473,6 +1440,9 @@
       "Name": [
         "Nom"
       ],
+      "Names containing commas or equal to “All” were skipped.": [
+        "Les noms contenant des virgules ou identiques à « All » ont été ignorés."
+      ],
       "Next": [
         "Suivant"
       ],
@@ -1485,6 +1455,9 @@
       "No Thumbnail Selected": [
         "Aucune miniature sélectionnée"
       ],
+      "No categories found on these images.": [
+        "Aucune catégorie trouvée pour ces images."
+      ],
       "No categories yet.": [
         "Aucune catégorie pour le moment."
       ],
@@ -1493,6 +1466,9 @@
       ],
       "No saved watermarks are available. Create and save a watermark in FolioBlocks Settings before enabling watermarking.": [
         "Aucun filigrane enregistré disponible. Créez et enregistrez un filigrane dans les Réglages de FolioBlocks avant d’activer les filigranes."
+      ],
+      "No tags found on these images.": [
+        "Aucune étiquette trouvée pour ces images."
       ],
       "No tags yet.": [
         "Aucune étiquette pour le moment."
@@ -1578,12 +1554,6 @@
       "Overlay Typography": [
         "Typographie de superposition"
       ],
-      "Overlay color": [
-        "Couleur de la superposition"
-      ],
-      "Overlay opacity": [
-        "Opacité de la superposition"
-      ],
       "Override Gallery Click Settings": [
         "Remplacer les paramètres de clic de la galerie"
       ],
@@ -1635,9 +1605,6 @@
       "Password protection is managed by the Proofing Gallery block on this post.": [
         "La protection par mot de passe est gérée par le bloc Proofing Gallery de cet article."
       ],
-      "Paste a Vimeo URL. The block will extract the Vimeo video ID when possible.": [
-        "Collez une URL Vimeo. Le bloc extraira l’ID de la vidéo Vimeo lorsque cela est possible."
-      ],
       "Pause autoplay": [
         "Mettre en pause la lecture automatique"
       ],
@@ -1671,9 +1638,6 @@
       "Play video": [
         "Lire la vidéo"
       ],
-      "Playback": [
-        "Lecture"
-      ],
       "Playback Control Colors": [
         "Couleurs des contrôles de lecture"
       ],
@@ -1682,9 +1646,6 @@
       ],
       "Post Password": [
         "Mot de passe de l’article"
-      ],
-      "Poster Image": [
-        "Image d'affiche"
       ],
       "Present images in a different order whenever the gallery loads.": [
         "Présentez les images dans un ordre différent à chaque chargement de la galerie."
@@ -1782,9 +1743,6 @@
       "Regular": [
         "Normal"
       ],
-      "Remove": [
-        "Retirer"
-      ],
       "Remove Image Gap": [
         "Supprimer l'espace entre les images"
       ],
@@ -1815,9 +1773,6 @@
       "Replace Image": [
         "Remplacer l'image"
       ],
-      "Replace Video": [
-        "Remplacer la vidéo"
-      ],
       "Require a password before visitors can view the page.": [
         "Exiger un mot de passe avant que les visiteurs puissent consulter la page."
       ],
@@ -1827,14 +1782,14 @@
       "Resolution": [
         "Résolution"
       ],
-      "Responsive Background Video Controls": [
-        "Contrôles vidéo d'arrière-plan réactifs"
-      ],
       "Responsive Gallery Gaps": [
         "Lacunes de la galerie réactive"
       ],
       "Retry": [
         "Réessayer"
+      ],
+      "Retry assignment": [
+        "Réessayer l’affectation"
       ],
       "Right": [
         "Droite"
@@ -1890,9 +1845,6 @@
       "Select Thumbnail": [
         "Sélectionner une miniature"
       ],
-      "Select Video": [
-        "Sélectionner une vidéo"
-      ],
       "Select a video": [
         "Sélectionner une vidéo"
       ],
@@ -1925,9 +1877,6 @@
       ],
       "Selected gallery image": [
         "Image de galerie sélectionnée"
-      ],
-      "Self-Hosted": [
-        "Auto-hébergé"
       ],
       "Semi Bold": [
         "Demi-gras"
@@ -1986,9 +1935,6 @@
       "Set flag color": [
         "Définir la couleur du marqueur"
       ],
-      "Set independent desktop, tablet, and mobile heights.": [
-        "Définissez des hauteurs indépendantes pour les ordinateurs de bureau, les tablettes et les appareils mobiles."
-      ],
       "Set starting position for slider drag handle.": [
         "Définissez la position de départ de la poignée du curseur."
       ],
@@ -1998,23 +1944,14 @@
       "Set the client email address and gallery password in Client Settings.": [
         "Définissez l’adresse e-mail du client et le mot de passe de la galerie dans les Réglages client."
       ],
-      "Set the color for the Overlay.": [
-        "Définissez la couleur de la superposition."
-      ],
       "Set the desired strength of the magnification effect.": [
         "Définissez l’intensité souhaitée de l’effet de grossissement."
       ],
       "Set the destination on this Image Block.": [
         "Définissez la destination de ce bloc d’image."
       ],
-      "Set the height (vh) for this screen size.": [
-        "Définissez la hauteur (vh) pour cette taille d’écran."
-      ],
       "Set the horizontal alignment of carousel controls.": [
         "Définissez l'alignement horizontal des contrôles de Carousel."
-      ],
-      "Set the level of opacity for the Overlay.": [
-        "Définissez le niveau d’opacité de la superposition."
       ],
       "Set the number of columns for this screen size.": [
         "Définissez le nombre de colonnes pour cette taille d’écran."
@@ -2115,9 +2052,6 @@
       "Size & Spacing": [
         "Dimensions et espacement"
       ],
-      "Sizing & Focal Point": [
-        "Taille et point focal"
-      ],
       "Slide Down": [
         "Glisser vers le bas"
       ],
@@ -2196,11 +2130,14 @@
       "Tablet": [
         "Tablette"
       ],
-      "Tablet and mobile inherit this value.": [
-        "Les tablettes et mobiles héritent de cette valeur."
-      ],
       "Tag": [
         "Étiquette"
+      ],
+      "Tag uploaded files with %s": [
+        "Attribuer l’étiquette %s aux fichiers téléversés"
+      ],
+      "Tag: %1$s (%2$d failed)": [
+        "Étiquette : %1$s (%2$d échecs)"
       ],
       "Tag: %s ×": [
         "Étiquette : %s ×"
@@ -2213,6 +2150,9 @@
       ],
       "Text & Border": [
         "Texte et bordure"
+      ],
+      "These filters are already assigned.": [
+        "Ces filtres sont déjà attribués."
       ],
       "Thin": [
         "Fin"
@@ -2273,9 +2213,6 @@
       ],
       "Untitled": [
         "Sans titre"
-      ],
-      "Upload a video, select one from your media library, or insert a URL (including Vimeo).": [
-        "Téléversez une vidéo, sélectionnez-en une dans la médiathèque ou insérez une URL (y compris Vimeo)."
       ],
       "Upload images or select them from the Media Library.": [
         "Téléversez des images ou sélectionnez-les dans la médiathèque."
@@ -2379,12 +2316,6 @@
       "Video Only": [
         "Vidéo uniquement"
       ],
-      "Video Settings": [
-        "Réglages vidéo"
-      ],
-      "Video Source": [
-        "Source vidéo"
-      ],
       "Video Thumbnail Styles": [
         "Styles des miniatures vidéo"
       ],
@@ -2409,15 +2340,6 @@
       "View Product": [
         "Voir le produit"
       ],
-      "Vimeo": [
-        "Vimeo"
-      ],
-      "Vimeo URL": [
-        "URL Vimeo"
-      ],
-      "Vimeo background video": [
-        "Vidéo d'arrière-plan Vimeo"
-      ],
       "Visitors must enter this password before they can view the Proofing Gallery.": [
         "Les visiteurs doivent saisir ce mot de passe pour consulter la galerie de sélection."
       ],
@@ -2432,9 +2354,6 @@
       ],
       "Watermark Overlay": [
         "Superposition de filigrane"
-      ],
-      "We could not detect a Vimeo video ID from this URL yet. The front end may fall back to the poster until a valid Vimeo URL is provided.": [
-        "Nous n’avons pas encore détecté d’ID de vidéo Vimeo dans cette URL. Le site peut afficher l’image d’affiche jusqu’à ce qu’une URL Vimeo valide soit fournie."
       ],
       "WooCommerce Integration": [
         "Intégration WooCommerce"
@@ -2453,9 +2372,6 @@
       ],
       "Zoom Out": [
         "Zoom arrière"
-      ],
-      "https://vimeo.com/12345678": [
-        "https://vimeo.com/12345678"
       ],
       "self-hosted videos": [
         "vidéos auto-hébergées"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FolioBlocks 1.7.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://folioblocks.com\n"
-"POT-Creation-Date: 2026-12-11 08:20:09+0000\n"
+"POT-Creation-Date: 2026-12-15 13:44:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -35,7 +35,7 @@ msgstr ""
 msgid "%1$d — %2$s"
 msgstr ""
 
-#: src/advanced-media-library/index.js:370
+#: src/advanced-media-library/index.js:367
 #, php-format
 msgid "%1$d updated, %2$d already matched, %3$d failed."
 msgstr ""
@@ -53,6 +53,11 @@ msgstr ""
 #: src/advanced-media-library/index.js:627 src/advanced-media-library/organization.js:515 src/advanced-media-library/use-media-drag.js:144
 #, php-format
 msgid "%d selected files"
+msgstr ""
+
+#: src/advanced-media-library/editor-picker.js:392
+#, php-format
+msgid "%d selected in total"
 msgstr ""
 
 #: includes/pro/admin/media-metadata.php:23 src/proofing-gallery-block/render.php:108
@@ -79,17 +84,17 @@ msgstr ""
 msgid "%s (current)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:340
+#: includes/pro/php/block-defaults.php:318
 #, php-format
 msgid "%s Columns"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:748
+#: includes/pro/php/block-defaults.php:733
 #, php-format
 msgid "%s opacity"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:323
+#: includes/pro/php/block-defaults.php:301
 #, php-format
 msgid "%s Row Height (px)"
 msgstr ""
@@ -98,27 +103,27 @@ msgstr ""
 msgid "1 star"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "1:1"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "16:9"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "21:9"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "3:2"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "4:3"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "9:16"
 msgstr ""
 
@@ -128,10 +133,6 @@ msgstr ""
 
 #: src/proofing-gallery-block/edit.js:795
 msgid "A client proofing session is in progress for this page. Avoid updating this page until the client submits their selections."
-msgstr ""
-
-#: src/background-video-block/block.json:9
-msgid "A container block capable of displaying a background video (Self-Hosted or Vimeo)."
 msgstr ""
 
 #: includes/pro/php/media-library-access.php:19
@@ -146,7 +147,7 @@ msgstr ""
 msgid "A proofing session is active or unfinished. Avoid updating this page until the client submits their selections."
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:181 includes/pro/php/media-library-rest.php:117
+#: includes/pro/php/media-library-organization.php:190 includes/pro/php/media-library-rest.php:128
 msgid "A selected category or tag no longer exists."
 msgstr ""
 
@@ -166,11 +167,11 @@ msgstr ""
 msgid "Activate and set your overlay style."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:531
+#: src/fbks-helpers/filteringPremiumControls.js:515
 msgid "Active Item Colors"
 msgstr ""
 
-#: src/fbks-helpers/specialistProFeatureNotices.js:57
+#: src/fbks-helpers/specialistProFeatureNotices.js:44
 msgid "Add a page-level control that discourages visitors from copying displayed media."
 msgstr ""
 
@@ -182,16 +183,8 @@ msgstr ""
 msgid "Add assignment"
 msgstr ""
 
-#: src/background-video-block/edit.js:958
-msgid "Add Background Video"
-msgstr ""
-
-#: src/advanced-media-library/index.js:468 src/advanced-media-library/organization.js:457
+#: src/advanced-media-library/index.js:465 src/advanced-media-library/organization.js:457
 msgid "Add category"
-msgstr ""
-
-#: src/background-video-block/edit.js:159 src/background-video-block/edit.js:417
-msgid "Add content…"
 msgstr ""
 
 #: src/carousel-gallery-block/edit.js:125 src/justified-gallery-block/edit.js:148 src/masonry-gallery-block/edit.js:154 src/modular-gallery-block/edit.js:133
@@ -222,15 +215,15 @@ msgstr ""
 msgid "Add Image Stack"
 msgstr ""
 
-#: src/carousel-gallery-block/edit.js:655 src/carousel-gallery-block/edit.js:663 src/filmstrip-gallery-block/edit.js:1141 src/filmstrip-gallery-block/edit.js:1144 src/grid-gallery-block/edit.js:675 src/grid-gallery-block/edit.js:683 src/justified-gallery-block/edit.js:588 src/justified-gallery-block/edit.js:596 src/masonry-gallery-block/edit.js:587 src/masonry-gallery-block/edit.js:595
+#: src/carousel-gallery-block/edit.js:655 src/carousel-gallery-block/edit.js:663 src/filmstrip-gallery-block/edit.js:1141 src/filmstrip-gallery-block/edit.js:1144 src/grid-gallery-block/edit.js:676 src/grid-gallery-block/edit.js:684 src/justified-gallery-block/edit.js:589 src/justified-gallery-block/edit.js:597 src/masonry-gallery-block/edit.js:588 src/masonry-gallery-block/edit.js:596
 msgid "Add Images"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1387
+#: includes/pro/admin/global-settings.php:1398
 msgid "Add New Watermark"
 msgstr ""
 
-#: src/fbks-helpers/imageProFeatureNotices.js:93 src/fbks-helpers/specialistProFeatureNotices.js:69 src/video-block/edit.js:1047 src/video-gallery-block/edit.js:704
+#: src/fbks-helpers/imageProFeatureNotices.js:93 src/fbks-helpers/specialistProFeatureNotices.js:56 src/video-block/edit.js:1047 src/video-gallery-block/edit.js:704
 msgid "Add page-level controls for protecting and loading your media."
 msgstr ""
 
@@ -246,7 +239,7 @@ msgstr ""
 msgid "Add subcategory"
 msgstr ""
 
-#: src/advanced-media-library/index.js:469 src/advanced-media-library/organization.js:458
+#: src/advanced-media-library/index.js:466 src/advanced-media-library/organization.js:458
 msgid "Add tag"
 msgstr ""
 
@@ -255,7 +248,7 @@ msgstr ""
 msgid "Add to %s"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:473 src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1057 src/image-block/premium.js:1073 src/image-block/premium.js:1342 src/image-block/premium.js:1358 src/image-block/premium.js:1733 src/image-block/render.php:924 src/video-block/premium.js:611 src/video-block/premium.js:627 src/video-block/premium.js:847 src/video-block/render.php:324 src/video-gallery-block/premium.js:150
+#: includes/pro/php/block-defaults.php:203 includes/pro/php/block-defaults.php:397 includes/pro/php/block-defaults.php:472 src/fbks-helpers/imageClickActionPremiumControls.js:473 src/filmstrip-gallery-block/render.php:910 src/image-block/premium.js:1057 src/image-block/premium.js:1073 src/image-block/premium.js:1342 src/image-block/premium.js:1358 src/image-block/premium.js:1733 src/image-block/render.php:924 src/video-block/premium.js:611 src/video-block/premium.js:627 src/video-block/premium.js:847 src/video-block/render.php:324 src/video-gallery-block/premium.js:150
 msgid "Add to Cart"
 msgstr ""
 
@@ -267,12 +260,17 @@ msgstr ""
 msgid "Add to Cart Icon Colors"
 msgstr ""
 
-#: src/carousel-gallery-block/edit.js:660 src/filmstrip-gallery-block/edit.js:466 src/grid-gallery-block/edit.js:680 src/justified-gallery-block/edit.js:593 src/masonry-gallery-block/edit.js:592
+#: src/carousel-gallery-block/edit.js:660 src/filmstrip-gallery-block/edit.js:466 src/grid-gallery-block/edit.js:681 src/justified-gallery-block/edit.js:594 src/masonry-gallery-block/edit.js:593
 msgid "Add to Gallery"
 msgstr ""
 
 #: src/image-block/edit.js:1163 src/image-block/edit.js:1165
 msgid "Add to Image Stack"
+msgstr ""
+
+#: src/advanced-media-library/inline-uploader.js:192
+#, php-format
+msgid "Add uploaded files to %s"
 msgstr ""
 
 #: src/video-block/edit.js:1130
@@ -283,11 +281,11 @@ msgstr ""
 msgid "Add Videos"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:805
+#: includes/pro/admin/global-settings.php:806
 msgid "Add Watermark"
 msgstr ""
 
-#: src/advanced-media-library/index.js:388
+#: src/advanced-media-library/index.js:385
 msgid "Adding assignment…"
 msgstr ""
 
@@ -299,45 +297,16 @@ msgstr ""
 msgid "Adds a soft blur overlay behind the title or product info."
 msgstr ""
 
-#: src/fbks-helpers/specialistProFeatureNotices.js:50
-msgid "Adjust horizontal focal points per device."
-msgstr ""
-
 #: src/fbks-helpers/ResponsiveRangeControl.js:85
 #, php-format
 msgid "Adjust the default amount of columns on %s."
 msgstr ""
 
-#: src/fbks-helpers/ResponsiveHeightRangeControl.js:129
-#, php-format
-msgid "Adjust the height (%1$s) on %2$s."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:37 includes/pro/php/block-defaults.php:38 includes/pro/php/block-defaults.php:39 src/background-video-block/premium.js:126
-msgid "Adjust the horizontal focal point (%) for this screen size."
-msgstr ""
-
-#: src/background-video-block/premium.js:44
-msgid "Adjust the horizontal focal point per device."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:40 includes/pro/php/block-defaults.php:41 includes/pro/php/block-defaults.php:42 src/background-video-block/premium.js:138
-msgid "Adjust the vertical focal point (%) for this screen size."
-msgstr ""
-
-#: src/background-video-block/premium.js:67
-msgid "Adjust the vertical focal point per device."
-msgstr ""
-
-#: src/fbks-helpers/specialistProFeatureNotices.js:51
-msgid "Adjust vertical focal points per device."
-msgstr ""
-
-#: includes/pro/admin/global-settings.php:1158
+#: includes/pro/admin/global-settings.php:1169
 msgid "Administrators always retain access. Attachment permissions are checked in addition to the selected role."
 msgstr ""
 
-#: includes/pro/admin/advanced-media-library.php:7 includes/pro/php/block-defaults.php:264 src/proofing-gallery-block/edit.js:1102
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/php/block-defaults.php:242 src/proofing-gallery-block/edit.js:1102
 msgid "Advanced"
 msgstr ""
 
@@ -365,7 +334,7 @@ msgstr ""
 msgid "Advanced lightbox controls: light/dark themes, fullscreen, image counter, zoom, captions, EXIF, product info, and social sharing"
 msgstr ""
 
-#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1001 src/advanced-media-library/editor-picker.js:311 src/advanced-media-library/index.js:558
+#: includes/pro/admin/advanced-media-library.php:7 includes/pro/admin/global-settings.php:1003 src/advanced-media-library/editor-picker.js:285 src/advanced-media-library/index.js:555
 msgid "Advanced Media Library"
 msgstr ""
 
@@ -389,7 +358,7 @@ msgstr ""
 msgid "Alignment & Style Controls for Save & Continue and Submit buttons"
 msgstr ""
 
-#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:33 src/fbks-helpers/filteringPremiumControls.js:226
+#: includes/pro/admin/proofing-sessions.php:498 includes/pro/php/filter-helpers.php:38 src/advanced-media-library/index.js:33 src/fbks-helpers/filteringPremiumControls.js:210
 msgid "All"
 msgstr ""
 
@@ -405,19 +374,19 @@ msgstr ""
 msgid "All tags"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1053
+#: includes/pro/admin/global-settings.php:1064
 msgid "Allow FolioBlocks Media Library tools to retain supported camera and exposure fields."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1130
+#: includes/pro/admin/global-settings.php:1141
 msgid "Allow Metadata Editing"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:63
+#: includes/pro/php/block-defaults.php:41
 msgid "Allow visitors to zoom into the lightbox image."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:91 src/video-block/edit.js:873
+#: includes/pro/php/block-defaults.php:69 src/video-block/edit.js:873
 msgid "Allows video to open in a Lightbox while editing."
 msgstr ""
 
@@ -429,11 +398,11 @@ msgstr ""
 msgid "Alternative Text"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:264 src/fbks-helpers/imageClickActionPremiumControls.js:405 src/fbks-helpers/imageClickActionPremiumControls.js:518 src/fbks-helpers/videoLightboxControls.js:173 src/image-block/premium.js:583 src/image-block/premium.js:1137 src/image-block/premium.js:1241 src/video-block/premium.js:492 src/video-gallery-block/premium.js:133
+#: includes/pro/php/block-defaults.php:34 includes/pro/php/block-defaults.php:396 includes/pro/php/block-defaults.php:453 includes/pro/php/block-defaults.php:473 src/fbks-helpers/imageClickActionPremiumControls.js:264 src/fbks-helpers/imageClickActionPremiumControls.js:405 src/fbks-helpers/imageClickActionPremiumControls.js:518 src/fbks-helpers/videoLightboxControls.js:173 src/image-block/premium.js:583 src/image-block/premium.js:1137 src/image-block/premium.js:1241 src/video-block/premium.js:492 src/video-gallery-block/premium.js:133
 msgid "Always"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:96 src/video-block/edit.js:961 src/video-gallery-block/edit.js:635
+#: includes/pro/php/block-defaults.php:74 src/video-block/edit.js:961 src/video-gallery-block/edit.js:635
 msgid "Always Display Overlay"
 msgstr ""
 
@@ -441,7 +410,7 @@ msgstr ""
 msgid "Aperture"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:357 src/fbks-helpers/filteringPremiumControls.js:382 src/fbks-helpers/overlayTypographyControls.js:74
+#: src/fbks-helpers/filteringPremiumControls.js:341 src/fbks-helpers/filteringPremiumControls.js:366 src/fbks-helpers/overlayTypographyControls.js:74
 msgid "Appearance"
 msgstr ""
 
@@ -473,7 +442,7 @@ msgstr ""
 msgid "Assign multiple categories to videos."
 msgstr ""
 
-#: src/advanced-media-library/index.js:442
+#: src/advanced-media-library/index.js:439
 msgid "Assignment undone."
 msgstr ""
 
@@ -481,7 +450,7 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:436 src/carousel-gallery-block/edit.js:720
+#: includes/pro/php/block-defaults.php:422 src/carousel-gallery-block/edit.js:720
 msgid "Automatic"
 msgstr ""
 
@@ -499,14 +468,6 @@ msgstr ""
 
 #: src/filmstrip-gallery-block/premium.js:184
 msgid "Automatically advance to the next image in the gallery."
-msgstr ""
-
-#: src/background-video-block/edit.js:794
-msgid "Automatically loop the video for continous play."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:32
-msgid "Automatically loop the video for continuous play."
 msgstr ""
 
 #: src/fbks-helpers/imageProFeatureNotices.js:12
@@ -541,24 +502,12 @@ msgstr ""
 msgid "Back to Sessions"
 msgstr ""
 
-#: src/carousel-gallery-block/premium.js:377 src/fbks-helpers/filteringPremiumControls.js:547 src/fbks-helpers/filteringPremiumControls.js:570 src/fbks-helpers/imageClickStylePremiumControls.js:58 src/fbks-helpers/imageHoverActionPremiumControls.js:412 src/proofing-gallery-block/edit.js:350 src/video-block/premium.js:326 src/video-block/premium.js:773 src/video-gallery-block/premium.js:417 src/video-gallery-block/premium.js:493
+#: src/carousel-gallery-block/premium.js:377 src/fbks-helpers/filteringPremiumControls.js:531 src/fbks-helpers/filteringPremiumControls.js:554 src/fbks-helpers/imageClickStylePremiumControls.js:58 src/fbks-helpers/imageHoverActionPremiumControls.js:412 src/proofing-gallery-block/edit.js:350 src/video-block/premium.js:326 src/video-block/premium.js:773 src/video-gallery-block/premium.js:417 src/video-gallery-block/premium.js:493
 msgid "Background"
 msgstr ""
 
 #: src/proofing-gallery-block/edit.js:373
 msgid "Background & Border"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:26 src/background-video-block/block.json:6
-msgid "Background Video Block"
-msgstr ""
-
-#: src/background-video-block/edit.js:602
-msgid "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:877
-msgid "Background Video Overlay Styles"
 msgstr ""
 
 #: src/before-after-block/edit.js:259 src/before-after-block/premium.js:147 src/before-after-block/render.php:88
@@ -581,7 +530,7 @@ msgstr ""
 msgid "Before/After Label Position"
 msgstr ""
 
-#: includes/admin/system-info.php:342
+#: includes/admin/system-info.php:340
 msgid "Below you can find your server configuration, active FolioBlocks Settings, and customized Global Block Defaults. Copy and paste this information when requesting support. Client credentials and watermark image URLs are excluded."
 msgstr ""
 
@@ -593,7 +542,7 @@ msgstr ""
 msgid "Block defaults require a paid plan."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:901
+#: includes/pro/admin/global-settings.php:902
 msgid "Block settings saved."
 msgstr ""
 
@@ -617,11 +566,11 @@ msgstr ""
 msgid "BlueSky"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:92
+#: includes/pro/php/block-defaults.php:70
 msgid "Blur"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:14 src/video-block/premium.js:217 src/video-gallery-block/premium.js:308
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:14 src/video-block/premium.js:217 src/video-gallery-block/premium.js:308
 msgid "Blur Overlay"
 msgstr ""
 
@@ -629,11 +578,11 @@ msgstr ""
 msgid "Bold"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:102
+#: includes/pro/php/block-defaults.php:80
 msgid "Border color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:75 src/fbks-helpers/ImageStyleControl.js:46
+#: includes/pro/php/block-defaults.php:53 src/fbks-helpers/ImageStyleControl.js:46
 msgid "Border Color"
 msgstr ""
 
@@ -641,11 +590,11 @@ msgstr ""
 msgid "Border Radius"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:101
+#: includes/pro/php/block-defaults.php:79
 msgid "Border radius (px)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:77
+#: includes/pro/php/block-defaults.php:55
 msgid "Border Radius (px)"
 msgstr ""
 
@@ -653,27 +602,27 @@ msgstr ""
 msgid "Border Width"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:100
+#: includes/pro/php/block-defaults.php:78
 msgid "Border width (px)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:76
+#: includes/pro/php/block-defaults.php:54
 msgid "Border Width (px)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:100 src/filmstrip-gallery-block/edit.js:1188
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:439 src/before-after-block/premium.js:100 src/filmstrip-gallery-block/edit.js:1188
 msgid "Bottom"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:16
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:16
 msgid "Bottom Gradient Overlay"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:679 includes/pro/admin/global-settings.php:1455
+#: includes/pro/admin/global-settings.php:680 includes/pro/admin/global-settings.php:1466
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:680 includes/pro/admin/global-settings.php:1456
+#: includes/pro/admin/global-settings.php:681 includes/pro/admin/global-settings.php:1467
 msgid "Bottom Right"
 msgstr ""
 
@@ -689,11 +638,11 @@ msgstr ""
 msgid "Button Gap"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278
+#: includes/pro/php/block-defaults.php:256
 msgid "Button Shape"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278
+#: includes/pro/php/block-defaults.php:256
 msgid "Button Size & Spacing"
 msgstr ""
 
@@ -713,7 +662,7 @@ msgstr ""
 msgid "Capture One"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:852 src/fbks-helpers/imageProFeatureNotices.js:145
+#: includes/pro/php/block-defaults.php:486 src/carousel-gallery-block/edit.js:852 src/fbks-helpers/imageProFeatureNotices.js:145
 msgid "Carousel Control Styles"
 msgstr ""
 
@@ -721,11 +670,11 @@ msgstr ""
 msgid "Carousel Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:27 includes/admin/settings-page.php:519 includes/pro/php/block-defaults.php:507
+#: includes/admin/free-pro.php:27 includes/admin/settings-page.php:519 includes/pro/php/block-defaults.php:493
 msgid "Carousel Gallery Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:681
+#: includes/pro/php/block-defaults.php:486 src/carousel-gallery-block/edit.js:681
 msgid "Carousel Gallery Settings"
 msgstr ""
 
@@ -745,7 +694,7 @@ msgstr ""
 msgid "Carousel Styles"
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:131 src/advanced-media-library/index.js:491 src/advanced-media-library/organization.js:34
+#: src/advanced-media-library/editor-picker.js:129 src/advanced-media-library/index.js:488 src/advanced-media-library/organization.js:34 src/fbks-helpers/GalleryFilterImportControl.js:204
 msgid "Categories"
 msgstr ""
 
@@ -753,16 +702,21 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/advanced-media-library/index.js:527
+#: src/advanced-media-library/inline-uploader.js:219
+#, php-format
+msgid "Category: %1$s (%2$d failed)"
+msgstr ""
+
+#: src/advanced-media-library/index.js:524
 #, php-format
 msgid "Category: %s ×"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:676 includes/pro/admin/global-settings.php:1452 includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:450 src/before-after-block/premium.js:76 src/before-after-block/premium.js:93 src/carousel-gallery-block/premium.js:275 src/fbks-helpers/filteringPremiumControls.js:168 src/proofing-gallery-block/edit.js:189
+#: includes/pro/admin/global-settings.php:677 includes/pro/admin/global-settings.php:1463 includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:234 includes/pro/php/block-defaults.php:390 includes/pro/php/block-defaults.php:436 src/before-after-block/premium.js:76 src/before-after-block/premium.js:93 src/carousel-gallery-block/premium.js:275 src/fbks-helpers/filteringPremiumControls.js:148 src/proofing-gallery-block/edit.js:189
 msgid "Center"
 msgstr ""
 
-#: src/fbks-helpers/ResponsiveHeightRangeControl.js:161 src/fbks-helpers/ResponsiveRangeControl.js:119
+#: src/fbks-helpers/ResponsiveRangeControl.js:119
 msgid "Change device"
 msgstr ""
 
@@ -770,11 +724,11 @@ msgstr ""
 msgid "Change Image"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:114 src/loupe-block/premium.js:59
+#: includes/pro/php/block-defaults.php:92 src/loupe-block/premium.js:59
 msgid "Change the color of the Loupe frame."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:113 src/loupe-block/premium.js:22
+#: includes/pro/php/block-defaults.php:91 src/loupe-block/premium.js:22
 msgid "Change the shape of the Loupe."
 msgstr ""
 
@@ -790,23 +744,23 @@ msgstr ""
 msgid "Changelog:"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:71
+#: includes/pro/php/block-defaults.php:49
 msgid "Chip Background Color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:74
+#: includes/pro/php/block-defaults.php:52
 msgid "Chip Background Gradient"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:20 src/fbks-helpers/imageHoverActionPremiumControls.js:388
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:20 src/fbks-helpers/imageHoverActionPremiumControls.js:388
 msgid "Chip Gradient Overlay"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:23 src/fbks-helpers/imageHoverActionPremiumControls.js:386
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:23 src/fbks-helpers/imageHoverActionPremiumControls.js:386
 msgid "Chip Overlay"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:72
+#: includes/pro/php/block-defaults.php:50
 msgid "Chip Text Color"
 msgstr ""
 
@@ -819,11 +773,11 @@ msgstr ""
 msgid "Choose a drop shadow style for the %s."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78
+#: includes/pro/php/block-defaults.php:56
 msgid "Choose a drop shadow style for the image."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:103
+#: includes/pro/php/block-defaults.php:81
 msgid "Choose a drop shadow style for the video thumbnail."
 msgstr ""
 
@@ -831,7 +785,7 @@ msgstr ""
 msgid "Choose a light or dark appearance."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:92 src/image-block/premium.js:696 src/video-block/premium.js:71 src/video-gallery-block/premium.js:59
+#: includes/pro/php/block-defaults.php:39 src/fbks-helpers/imageClickActionPremiumControls.js:92 src/image-block/premium.js:696 src/video-block/premium.js:71 src/video-gallery-block/premium.js:59
 msgid "Choose a light or dark lightbox background."
 msgstr ""
 
@@ -839,15 +793,11 @@ msgstr ""
 msgid "Choose a light or dark presentation for your filmstrip."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:31
-msgid "Choose a self-hosted video or a Vimeo video."
-msgstr ""
-
-#: includes/pro/php/media-library-organization.php:152
+#: includes/pro/php/media-library-organization.php:161
 msgid "Choose a valid parent category outside this category’s descendants."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:93
+#: includes/pro/php/block-defaults.php:71
 msgid "Choose an effect for the thumbnail on hover."
 msgstr ""
 
@@ -879,15 +829,15 @@ msgstr ""
 msgid "Choose how the carousel height is set."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 src/fbks-helpers/imageHoverActionPremiumControls.js:180
+#: includes/pro/php/block-defaults.php:42 src/fbks-helpers/imageHoverActionPremiumControls.js:180
 msgid "Choose how the image itself moves or changes on hover."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 src/fbks-helpers/imageHoverActionPremiumControls.js:254
+#: includes/pro/php/block-defaults.php:44 src/fbks-helpers/imageHoverActionPremiumControls.js:254
 msgid "Choose how the overlay enters the image."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:94
+#: includes/pro/php/block-defaults.php:72
 msgid "Choose how the overlay enters the thumbnail."
 msgstr ""
 
@@ -915,11 +865,11 @@ msgstr ""
 msgid "Choose pages or posts from the individual Image Block settings."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:89
+#: includes/pro/php/block-defaults.php:67
 msgid "Choose the appearance of the video lightbox."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:69 includes/pro/php/block-defaults.php:70 includes/pro/php/block-defaults.php:71 includes/pro/php/block-defaults.php:72
+#: includes/pro/php/block-defaults.php:47 includes/pro/php/block-defaults.php:48 includes/pro/php/block-defaults.php:49 includes/pro/php/block-defaults.php:50
 msgid "Choose the color for this overlay style."
 msgstr ""
 
@@ -931,7 +881,7 @@ msgstr ""
 msgid "Choose the gallery layout clients will use to proof these images."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:73 includes/pro/php/block-defaults.php:74 includes/pro/php/block-defaults.php:98
+#: includes/pro/php/block-defaults.php:51 includes/pro/php/block-defaults.php:52 includes/pro/php/block-defaults.php:76
 msgid "Choose the gradient colors, stops, angle, and opacity."
 msgstr ""
 
@@ -939,27 +889,27 @@ msgstr ""
 msgid "Choose the hover overlay style."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62
+#: includes/pro/php/block-defaults.php:40
 msgid "Choose the information shown with the image."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1332
+#: includes/pro/admin/global-settings.php:1343
 msgid "Choose the social networks available in lightbox and overlay sharing controls."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1399
+#: includes/pro/admin/global-settings.php:1410
 msgid "Choose the starting settings for newly inserted FolioBlocks blocks. Individual blocks can be adjusted in the editor, and existing blocks keep their saved settings."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65
+#: includes/pro/php/block-defaults.php:43
 msgid "Choose the visual style of the image overlay."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:92
+#: includes/pro/php/block-defaults.php:70
 msgid "Choose the visual style of the video overlay."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1338
+#: includes/pro/admin/global-settings.php:1349
 msgid "Choose up to 5 social sharing sources used when Social Media is selected for lightbox or overlay content."
 msgstr ""
 
@@ -967,19 +917,19 @@ msgstr ""
 msgid "Choose what appears below images in the lightbox."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:95 src/video-block/edit.js:951
+#: includes/pro/php/block-defaults.php:73 src/video-block/edit.js:951
 msgid "Choose what appears over the video thumbnail."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:67 src/fbks-helpers/imageHoverActionPremiumControls.js:284
+#: includes/pro/php/block-defaults.php:45 src/fbks-helpers/imageHoverActionPremiumControls.js:284
 msgid "Choose what appears when hovering over images."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:90 src/video-block/premium.js:157 src/video-gallery-block/premium.js:248
+#: includes/pro/php/block-defaults.php:68 src/video-block/premium.js:157 src/video-gallery-block/premium.js:248
 msgid "Choose what appears with the Video in the lightbox."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:463 src/carousel-gallery-block/edit.js:135 src/carousel-gallery-block/edit.js:774 src/filmstrip-gallery-block/edit.js:1234 src/grid-gallery-block/edit.js:769 src/justified-gallery-block/edit.js:158 src/justified-gallery-block/edit.js:711 src/masonry-gallery-block/edit.js:164 src/masonry-gallery-block/edit.js:710 src/modular-gallery-block/edit.js:143 src/modular-gallery-block/edit.js:1001
+#: includes/pro/php/block-defaults.php:449 src/carousel-gallery-block/edit.js:135 src/carousel-gallery-block/edit.js:774 src/filmstrip-gallery-block/edit.js:1234 src/grid-gallery-block/edit.js:770 src/justified-gallery-block/edit.js:158 src/justified-gallery-block/edit.js:712 src/masonry-gallery-block/edit.js:164 src/masonry-gallery-block/edit.js:711 src/modular-gallery-block/edit.js:143 src/modular-gallery-block/edit.js:1001
 msgid "Choose what happens when visitors click gallery images."
 msgstr ""
 
@@ -991,7 +941,7 @@ msgstr ""
 msgid "Choose what happens when visitors click the Add To Cart icon. Select Inherit to follow the gallery default."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54 src/image-block/edit.js:1278
+#: includes/pro/php/block-defaults.php:32 src/image-block/edit.js:1278
 msgid "Choose what happens when visitors click this image."
 msgstr ""
 
@@ -999,7 +949,7 @@ msgstr ""
 msgid "Choose what happens when visitors interact with gallery images."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:225
+#: includes/pro/php/block-defaults.php:203
 msgid "Choose what happens when visitors use the image product link."
 msgstr ""
 
@@ -1019,7 +969,7 @@ msgstr ""
 msgid "Choose when navigation controls appear."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:56
+#: includes/pro/php/block-defaults.php:34
 msgid "Choose when the link icon is displayed."
 msgstr ""
 
@@ -1043,7 +993,7 @@ msgstr ""
 msgid "Choose whether the link is attached to each image or an icon."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:55 src/image-block/premium.js:559
+#: includes/pro/php/block-defaults.php:33 src/image-block/premium.js:559
 msgid "Choose whether the link is attached to the image or an icon."
 msgstr ""
 
@@ -1063,11 +1013,11 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1199
+#: includes/pro/admin/global-settings.php:1210
 msgid "Choosing a preset copies its mapping below. Editing a row changes the selection to Custom."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:113 src/loupe-block/premium.js:28
+#: includes/pro/php/block-defaults.php:91 src/loupe-block/premium.js:28
 msgid "Circle"
 msgstr ""
 
@@ -1122,7 +1072,7 @@ msgstr ""
 msgid "Client: %s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1413 src/video-block/render.php:343
+#: includes/pro/admin/global-settings.php:1424 src/video-block/render.php:343
 msgid "Close"
 msgstr ""
 
@@ -1135,11 +1085,11 @@ msgstr ""
 msgid "Collapse %s"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:366 src/modular-gallery-block/edit.js:961
+#: includes/pro/php/block-defaults.php:352 src/modular-gallery-block/edit.js:961
 msgid "Collapse layout on Mobile"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1206 includes/pro/php/block-defaults.php:92 src/fbks-helpers/CompactColorControl.js:264
+#: includes/pro/admin/global-settings.php:1217 includes/pro/php/block-defaults.php:70 src/fbks-helpers/CompactColorControl.js:264
 msgid "Color"
 msgstr ""
 
@@ -1152,11 +1102,11 @@ msgstr ""
 msgid "Color class %d"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1115 includes/pro/admin/global-settings.php:1180
+#: includes/pro/admin/global-settings.php:1126 includes/pro/admin/global-settings.php:1191
 msgid "Color Classes"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1218
+#: includes/pro/admin/global-settings.php:1229
 #, php-format
 msgid "Color for class %d"
 msgstr ""
@@ -1165,7 +1115,7 @@ msgstr ""
 msgid "Color Mode"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:24 src/fbks-helpers/imageHoverActionPremiumControls.js:391 src/video-block/premium.js:221 src/video-block/premium.js:311 src/video-gallery-block/premium.js:312 src/video-gallery-block/premium.js:402
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:24 src/fbks-helpers/imageHoverActionPremiumControls.js:391 src/video-block/premium.js:221 src/video-block/premium.js:311 src/video-gallery-block/premium.js:312 src/video-gallery-block/premium.js:402
 msgid "Color Overlay"
 msgstr ""
 
@@ -1177,7 +1127,7 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: src/grid-gallery-block/edit.js:692 src/grid-gallery-block/edit.js:733 src/masonry-gallery-block/edit.js:602 src/masonry-gallery-block/edit.js:656 src/video-gallery-block/edit.js:459 src/video-gallery-block/edit.js:488
+#: src/grid-gallery-block/edit.js:693 src/grid-gallery-block/edit.js:734 src/masonry-gallery-block/edit.js:603 src/masonry-gallery-block/edit.js:657 src/video-gallery-block/edit.js:459 src/video-gallery-block/edit.js:488
 msgid "Columns"
 msgstr ""
 
@@ -1209,7 +1159,7 @@ msgstr ""
 msgid "Configure playback timing and behavior."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:987
+#: includes/pro/admin/global-settings.php:989
 msgid "Configure the default behavior of FolioBlocks across your website. Open a section to view its settings—changes are saved automatically as you make them."
 msgstr ""
 
@@ -1221,7 +1171,7 @@ msgstr ""
 msgid "Control filter-bar typography."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1291
+#: includes/pro/admin/global-settings.php:1302
 msgid "Control how long proofing sessions are stored and whether admins are notified when clients submit selections."
 msgstr ""
 
@@ -1233,7 +1183,7 @@ msgstr ""
 msgid "Copy Link"
 msgstr ""
 
-#: includes/admin/system-info.php:357
+#: includes/admin/system-info.php:355
 msgid "Copy to clipboard"
 msgstr ""
 
@@ -1245,27 +1195,35 @@ msgstr ""
 msgid "Could not finish the assignment. Completed batches have been refreshed; retrying is safe."
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:250 src/advanced-media-library/index.js:250
+#: src/fbks-helpers/GalleryFilterImportControl.js:184
+msgid "Could not import filters. Please try again."
+msgstr ""
+
+#: src/fbks-helpers/GalleryFilterImportControl.js:93
+msgid "Could not import gallery filters. Try again in Gallery Filtering Settings."
+msgstr ""
+
+#: src/advanced-media-library/editor-picker.js:223 src/advanced-media-library/index.js:247
 msgid "Could not load media."
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:220 src/advanced-media-library/index.js:180
+#: src/advanced-media-library/editor-picker.js:193 src/advanced-media-library/index.js:177
 msgid "Could not load organization."
 msgstr ""
 
-#: src/advanced-media-library/index.js:402 src/advanced-media-library/organization.js:88
+#: src/advanced-media-library/index.js:399 src/advanced-media-library/organization.js:88
 msgid "Could not save this change."
 msgstr ""
 
-#: includes/pro/php/media-library-workspace.php:42 src/advanced-media-library/index.js:591
+#: includes/pro/php/media-library-workspace.php:43 src/advanced-media-library/index.js:591
 msgid "Could not save workspace preferences."
 msgstr ""
 
-#: folioblocks.php:620
+#: folioblocks.php:617
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/advanced-media-library/index.js:439
+#: src/advanced-media-library/index.js:436
 msgid "Could not undo all assignment changes."
 msgstr ""
 
@@ -1301,7 +1259,7 @@ msgstr ""
 msgid "Create distinctive interactions for your video thumbnails."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1357
+#: includes/pro/admin/global-settings.php:1368
 msgid "Create reusable watermarks and choose the default for new compatible blocks."
 msgstr ""
 
@@ -1317,7 +1275,7 @@ msgstr ""
 msgid "Creates a justified gallery layout where rows are dynamically sized for balance."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:257
+#: includes/pro/php/block-defaults.php:235
 msgid "Current global palette"
 msgstr ""
 
@@ -1337,7 +1295,7 @@ msgstr ""
 msgid "Custom Drag Handle Starting Position"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:436 src/carousel-gallery-block/premium.js:60 src/carousel-gallery-block/premium.js:86 src/carousel-gallery-block/premium.js:98 src/carousel-gallery-block/premium.js:123
+#: includes/pro/php/block-defaults.php:422 src/carousel-gallery-block/premium.js:60 src/carousel-gallery-block/premium.js:86 src/carousel-gallery-block/premium.js:98 src/carousel-gallery-block/premium.js:123
 msgid "Custom Height"
 msgstr ""
 
@@ -1353,7 +1311,7 @@ msgstr ""
 msgid "Custom Slider Orientation"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54 src/image-block/premium.js:828 src/image-block/premium.js:893
+#: includes/pro/php/block-defaults.php:32 src/image-block/premium.js:828 src/image-block/premium.js:893
 msgid "Custom URL"
 msgstr ""
 
@@ -1405,7 +1363,7 @@ msgstr ""
 msgid "Customize the slider handle and line color."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1241 includes/pro/php/block-defaults.php:726
+#: includes/pro/admin/global-settings.php:1252 includes/pro/php/block-defaults.php:711
 msgid "Customized"
 msgstr ""
 
@@ -1413,24 +1371,28 @@ msgstr ""
 msgid "Cyan"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:107 src/filmstrip-gallery-block/premium.js:100 src/image-block/premium.js:717 src/loupe-block/premium.js:54 src/proofing-gallery-block/edit.js:217 src/video-block/premium.js:77 src/video-gallery-block/premium.js:65
+#: includes/pro/php/block-defaults.php:39 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:92 includes/pro/php/block-defaults.php:248 includes/pro/php/block-defaults.php:469 src/fbks-helpers/imageClickActionPremiumControls.js:107 src/filmstrip-gallery-block/premium.js:100 src/image-block/premium.js:717 src/loupe-block/premium.js:54 src/proofing-gallery-block/edit.js:217 src/video-block/premium.js:77 src/video-gallery-block/premium.js:65
 msgid "Dark"
 msgstr ""
 
-#: folioblocks.php:502 folioblocks.php:503 includes/admin/settings-page.php:462
+#: folioblocks.php:499 folioblocks.php:500 includes/admin/settings-page.php:462
 msgid "Dashboard"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:92 includes/pro/php/block-defaults.php:94 src/fbks-helpers/CompactColorControl.js:260 src/fbks-helpers/getThemeSettings.js:42 src/fbks-helpers/imageHoverActionPremiumControls.js:42 src/fbks-helpers/overlayTypographyControls.js:39 src/video-block/premium.js:45 src/video-gallery-block/premium.js:39
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:70 includes/pro/php/block-defaults.php:72 src/fbks-helpers/CompactColorControl.js:260 src/fbks-helpers/getThemeSettings.js:42 src/fbks-helpers/imageHoverActionPremiumControls.js:42 src/fbks-helpers/overlayTypographyControls.js:39 src/video-block/premium.js:45 src/video-gallery-block/premium.js:39
 msgid "Default"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:225
+#: includes/pro/php/block-defaults.php:203
 msgid "Default (Add to Cart)"
 msgstr ""
 
 #: src/video-block/premium.js:595 src/video-gallery-block/premium.js:146
 msgid "Default Add To Cart Icon Behavior"
+msgstr ""
+
+#: includes/pro/php/block-defaults.php:336
+msgid "Default Filter Source"
 msgstr ""
 
 #: src/video-block/premium.js:213 src/video-gallery-block/premium.js:304
@@ -1445,7 +1407,7 @@ msgstr ""
 msgid "Default Product Link Behavior"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:809 src/fbks-helpers/watermarkOverlayControls.js:332
+#: includes/pro/admin/global-settings.php:810 src/fbks-helpers/watermarkOverlayControls.js:332
 msgid "Default Watermark"
 msgstr ""
 
@@ -1479,15 +1441,15 @@ msgstr ""
 msgid "Delete this proofing session permanently? This only deletes the saved proofing results, not the Media Library images."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:872
+#: includes/pro/admin/global-settings.php:873
 msgid "Delete this watermark"
 msgstr ""
 
-#: folioblocks.php:623
+#: folioblocks.php:620
 msgid "Delete this watermark? This change will be saved immediately."
 msgstr ""
 
-#: src/advanced-media-library/index.js:348
+#: src/advanced-media-library/index.js:345
 msgid "Deleted. Files remain in the library."
 msgstr ""
 
@@ -1495,7 +1457,7 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:31 src/video-block/premium.js:35 src/video-gallery-block/premium.js:29
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:31 src/video-block/premium.js:35 src/video-gallery-block/premium.js:29
 msgid "Desaturate"
 msgstr ""
 
@@ -1507,63 +1469,35 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: src/fbks-helpers/ResponsiveHeightRangeControl.js:37 src/fbks-helpers/ResponsiveRangeControl.js:31
+#: src/fbks-helpers/ResponsiveRangeControl.js:31
 msgid "Desktop"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:37
-msgid "Desktop focal point X (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:40
-msgid "Desktop focal point Y (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:34
-msgid "Desktop height (vh)"
 msgstr ""
 
 #: includes/pro/admin/proofing-sessions.php:408
 msgid "Detached from current page content"
 msgstr ""
 
-#: src/background-video-block/edit.js:804
-msgid "Disable background video is on mobile and display poster image."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:33
-msgid "Disable background video on mobile and display the poster image."
-msgstr ""
-
-#: includes/pro/admin/global-settings.php:1274 includes/pro/js/page-media-settings.js:430
+#: includes/pro/admin/global-settings.php:1285 includes/pro/js/page-media-settings.js:428
 msgid "Disable Drag To Save"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:33
-msgid "Disable on mobile"
-msgstr ""
-
-#: src/background-video-block/edit.js:801
-msgid "Disable on Mobile"
 msgstr ""
 
 #: src/video-block/premium.js:674
 msgid "Disable Right-Click"
 msgstr ""
 
-#: src/fbks-helpers/specialistProFeatureNotices.js:62
+#: src/fbks-helpers/specialistProFeatureNotices.js:49
 msgid "Disable right-click on compatible FolioBlocks media."
 msgstr ""
 
-#: src/fbks-helpers/imageProFeatureNotices.js:98 src/fbks-helpers/specialistProFeatureNotices.js:74 src/video-block/edit.js:1052 src/video-gallery-block/edit.js:709
+#: src/fbks-helpers/imageProFeatureNotices.js:98 src/fbks-helpers/specialistProFeatureNotices.js:61 src/video-block/edit.js:1052 src/video-gallery-block/edit.js:709
 msgid "Disable right-click on displayed media."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:414 src/background-video-block/premium.js:83 src/before-after-block/premium.js:191 src/loupe-block/premium.js:77 src/video-gallery-block/premium.js:183
+#: includes/pro/js/page-media-settings.js:412 src/before-after-block/premium.js:191 src/loupe-block/premium.js:77 src/video-gallery-block/premium.js:183
 msgid "Disable Right-Click on Page"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1265
+#: includes/pro/admin/global-settings.php:1276
 msgid "Disable Right-Click on Page/Post"
 msgstr ""
 
@@ -1587,7 +1521,7 @@ msgstr ""
 msgid "Display Filtering Categories in Video Overlays"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:342
+#: includes/pro/php/block-defaults.php:320
 msgid "Display gallery images in random order."
 msgstr ""
 
@@ -1599,11 +1533,11 @@ msgstr ""
 msgid "Display images in a filmstrip gallery."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:56 src/fbks-helpers/imageClickActionPremiumControls.js:252 src/fbks-helpers/videoLightboxControls.js:158 src/image-block/premium.js:571
+#: includes/pro/php/block-defaults.php:34 src/fbks-helpers/imageClickActionPremiumControls.js:252 src/fbks-helpers/videoLightboxControls.js:158 src/image-block/premium.js:571
 msgid "Display Link Target Icon"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:96 src/video-block/edit.js:971 src/video-gallery-block/edit.js:645
+#: includes/pro/php/block-defaults.php:74 src/video-block/edit.js:971 src/video-gallery-block/edit.js:645
 msgid "Display overlay content at all times instead of on hover."
 msgstr ""
 
@@ -1611,7 +1545,7 @@ msgstr ""
 msgid "Display product information with videos."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1322
+#: includes/pro/admin/global-settings.php:1333
 msgid "Display the Proofing Gallery Block's status component in the Admin bar and see in real time when clients are interacting the proofing galleries."
 msgstr ""
 
@@ -1671,7 +1605,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54
+#: includes/pro/php/block-defaults.php:32
 msgid "Download"
 msgstr ""
 
@@ -1679,11 +1613,11 @@ msgstr ""
 msgid "Download Icon"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:59
+#: includes/pro/php/block-defaults.php:37
 msgid "Download Icon Background"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:58
+#: includes/pro/php/block-defaults.php:36
 msgid "Download Icon Color"
 msgstr ""
 
@@ -1707,7 +1641,7 @@ msgstr ""
 msgid "Drag Handle Starting Position (%)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:101
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:81 src/fbks-helpers/ImageStyleControl.js:101
 msgid "Dramatic"
 msgstr ""
 
@@ -1715,7 +1649,7 @@ msgstr ""
 msgid "Drop onto a category or tag to add an assignment."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:90
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:81 src/fbks-helpers/ImageStyleControl.js:90
 msgid "Drop Shadow"
 msgstr ""
 
@@ -1735,15 +1669,15 @@ msgstr ""
 msgid "Drop Shadow Effects on Video Thumbnails (Subtle, Soft, Elevated, & Dramatic)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:415 src/video-block/edit.js:991 src/video-gallery-block/edit.js:676
+#: includes/pro/php/block-defaults.php:401 src/video-block/edit.js:991 src/video-gallery-block/edit.js:676
 msgid "E-Commerce Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:415 src/video-block/premium.js:737 src/video-gallery-block/premium.js:459
+#: includes/pro/php/block-defaults.php:401 src/video-block/premium.js:737 src/video-gallery-block/premium.js:459
 msgid "E-Commerce Styles"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:783
+#: includes/pro/admin/global-settings.php:784
 msgid "Edit"
 msgstr ""
 
@@ -1767,11 +1701,11 @@ msgstr ""
 msgid "Edit WooCommerce Product"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:97
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:81 src/fbks-helpers/ImageStyleControl.js:97
 msgid "Elevated"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1312
+#: includes/pro/admin/global-settings.php:1323
 msgid "Email admin when session is submitted"
 msgstr ""
 
@@ -1788,7 +1722,7 @@ msgstr ""
 msgid "Embedded Rating: %s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1039
+#: includes/pro/admin/global-settings.php:1050
 msgid "Embedded values remain unchanged for provenance. These settings control future imports and how the separate editable Media Library values will be presented."
 msgstr ""
 
@@ -1802,11 +1736,11 @@ msgstr ""
 msgid "Embedded: %s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1011
+#: includes/pro/admin/global-settings.php:1013
 msgid "Enable Advanced Media Library"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:580
+#: includes/pro/admin/global-settings.php:581
 msgid "Enable at least one metadata import option before scanning existing media."
 msgstr ""
 
@@ -1818,12 +1752,12 @@ msgstr ""
 msgid "Enable Carousel Controls"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1213
+#: includes/pro/admin/global-settings.php:1224
 #, php-format
 msgid "Enable color class %d"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1186
+#: includes/pro/admin/global-settings.php:1197
 msgid "Enable Color Classes"
 msgstr ""
 
@@ -1843,7 +1777,11 @@ msgstr ""
 msgid "Enable Full-Screen Mode for the gallery on the frontend."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:353
+#: includes/pro/admin/global-settings.php:1031
+msgid "Enable Gallery Filter Integration"
+msgstr ""
+
+#: includes/pro/php/block-defaults.php:331
 msgid "Enable Gallery Filtering"
 msgstr ""
 
@@ -1851,43 +1789,43 @@ msgstr ""
 msgid "Enable Hearts"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:173 includes/pro/php/block-defaults.php:217 src/fbks-helpers/imageClickActionPremiumControls.js:330 src/image-block/premium.js:785
+#: includes/pro/php/block-defaults.php:151 includes/pro/php/block-defaults.php:195 src/fbks-helpers/imageClickActionPremiumControls.js:330 src/image-block/premium.js:785
 msgid "Enable Image Downloads"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:66
+#: src/fbks-helpers/filteringPremiumControls.js:43
 msgid "Enable Image Filtering"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:354 src/fbks-helpers/filteringPremiumControls.js:67
+#: includes/pro/php/block-defaults.php:332 src/fbks-helpers/filteringPremiumControls.js:44
 msgid "Enable image filtering with categories."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1256 includes/pro/js/page-media-settings.js:399 src/before-after-block/premium.js:213 src/video-block/premium.js:709 src/video-gallery-block/premium.js:200
+#: includes/pro/admin/global-settings.php:1267 includes/pro/js/page-media-settings.js:397 src/before-after-block/premium.js:213 src/video-block/premium.js:709 src/video-gallery-block/premium.js:200
 msgid "Enable Lazy Load of Images"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:469 src/fbks-helpers/imageClickActionPremiumControls.js:281 src/fbks-helpers/imageClickActionPremiumControls.js:423 src/fbks-helpers/imageClickActionPremiumControls.js:534 src/image-block/premium.js:600 src/image-block/premium.js:1156 src/image-block/premium.js:1257
+#: includes/pro/php/block-defaults.php:455 src/fbks-helpers/imageClickActionPremiumControls.js:281 src/fbks-helpers/imageClickActionPremiumControls.js:423 src/fbks-helpers/imageClickActionPremiumControls.js:534 src/image-block/premium.js:600 src/image-block/premium.js:1156 src/image-block/premium.js:1257
 msgid "Enable Lightbox"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:60
+#: includes/pro/php/block-defaults.php:38
 msgid "Enable Lightbox Alongside Download"
 msgstr ""
 
-#: includes/admin/free-pro.php:282 includes/admin/free-pro.php:308 includes/pro/php/block-defaults.php:91 src/video-block/edit.js:869 src/video-gallery-block/edit.js:561
+#: includes/admin/free-pro.php:282 includes/admin/free-pro.php:308 includes/pro/php/block-defaults.php:69 src/video-block/edit.js:869 src/video-gallery-block/edit.js:561
 msgid "Enable Lightbox in Editor"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:63 src/fbks-helpers/imageClickActionPremiumControls.js:150 src/image-block/premium.js:744
+#: includes/pro/php/block-defaults.php:41 src/fbks-helpers/imageClickActionPremiumControls.js:150 src/image-block/premium.js:744
 msgid "Enable Lightbox Zoom"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1168 src/proofing-gallery-block/edit.js:1117
+#: includes/pro/admin/global-settings.php:1179 src/proofing-gallery-block/edit.js:1117
 msgid "Enable Star Ratings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1369
+#: includes/pro/admin/global-settings.php:1380
 msgid "Enable the default watermark for new compatible blocks"
 msgstr ""
 
@@ -1911,7 +1849,7 @@ msgstr ""
 msgid "Enable WooCommerce Integration"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1205
+#: includes/pro/admin/global-settings.php:1216
 msgid "Enabled"
 msgstr ""
 
@@ -1935,15 +1873,15 @@ msgstr ""
 msgid "Enter"
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:146
+#: includes/pro/php/media-library-organization.php:155
 msgid "Enter a name."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:331
+#: includes/pro/js/page-media-settings.js:329
 msgid "Enter a password to protect this page."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:336
+#: includes/pro/js/page-media-settings.js:334
 msgid "Enter a password to protect this post."
 msgstr ""
 
@@ -1955,15 +1893,11 @@ msgstr ""
 msgid "Enter a valid URL beginning with http:// or https://."
 msgstr ""
 
-#: src/background-video-block/edit.js:764
-msgid "Enter a valid Vimeo URL beginning with http:// or https://."
-msgstr ""
-
 #: src/video-block/edit.js:669
 msgid "Enter a valid YouTube, Vimeo, or self-hosted video URL. Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia require FolioBlocks Pro."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1113 includes/pro/admin/media-metadata.php:374
+#: includes/pro/admin/global-settings.php:1124 includes/pro/admin/media-metadata.php:374
 msgid "EXIF Data"
 msgstr ""
 
@@ -2012,11 +1946,11 @@ msgstr ""
 msgid "Facebook"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:94 src/fbks-helpers/imageHoverActionPremiumControls.js:43 src/video-block/premium.js:46 src/video-gallery-block/premium.js:40
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:72 src/fbks-helpers/imageHoverActionPremiumControls.js:43 src/video-block/premium.js:46 src/video-gallery-block/premium.js:40
 msgid "Fade"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:25
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:25
 msgid "Fade Overlay"
 msgstr ""
 
@@ -2032,6 +1966,10 @@ msgstr ""
 msgid "File Types"
 msgstr ""
 
+#: src/advanced-media-library/inline-uploader.js:214
+msgid "Files uploaded, but some assignments failed."
+msgstr ""
+
 #: src/fbks-helpers/imageProFeatureNotices.js:170
 msgid "Filmstrip Color Mode"
 msgstr ""
@@ -2040,11 +1978,11 @@ msgstr ""
 msgid "Filmstrip Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:56 includes/admin/settings-page.php:538 includes/pro/php/block-defaults.php:507
+#: includes/admin/free-pro.php:56 includes/admin/settings-page.php:538 includes/pro/php/block-defaults.php:493
 msgid "Filmstrip Gallery Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1151
+#: includes/pro/php/block-defaults.php:486 src/filmstrip-gallery-block/edit.js:1151
 msgid "Filmstrip Gallery Settings"
 msgstr ""
 
@@ -2060,11 +1998,11 @@ msgstr ""
 msgid "filter"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:151 src/proofing-gallery-block/edit.js:1059
+#: src/fbks-helpers/filteringPremiumControls.js:131 src/proofing-gallery-block/edit.js:1059
 msgid "Filter Bar Alignment"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:505
+#: src/fbks-helpers/filteringPremiumControls.js:489
 msgid "Filter Bar Colors"
 msgstr ""
 
@@ -2072,12 +2010,17 @@ msgstr ""
 msgid "Filter by star rating"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:177 src/image-block/premium.js:1455 src/video-block/premium.js:399
+#: src/fbks-helpers/filteringPremiumControls.js:157 src/image-block/premium.js:1455 src/video-block/premium.js:399
 msgid "Filter Categories"
 msgstr ""
 
 #: includes/admin/free-pro.php:254
 msgid "Filter images by client likes, star ratings, flag colors, and comments"
+msgstr ""
+
+#: src/fbks-helpers/GalleryFilterImportControl.js:157
+#, php-format
+msgid "Filters imported: %1$d. Matching images: %2$d."
 msgstr ""
 
 #: src/fbks-helpers/imageProFeatureNotices.js:20
@@ -2086,10 +2029,6 @@ msgstr ""
 
 #: src/fbks-helpers/specialistProFeatureNotices.js:7
 msgid "Fine-tune how visitors explore your before and after images."
-msgstr ""
-
-#: src/fbks-helpers/specialistProFeatureNotices.js:44
-msgid "Fine-tune the background video composition for every screen size."
 msgstr ""
 
 #: src/proofing-gallery-block/edit.js:1100
@@ -2104,19 +2043,11 @@ msgstr ""
 msgid "Focal Length"
 msgstr ""
 
-#: src/background-video-block/edit.js:633 src/background-video-block/premium.js:28 src/background-video-block/premium.js:120
-msgid "Focal Point X (Left - Right)"
-msgstr ""
-
-#: src/background-video-block/edit.js:652 src/background-video-block/premium.js:51 src/background-video-block/premium.js:132
-msgid "Focal Point Y (Up - Down)"
-msgstr ""
-
 #: src/advanced-media-library/organization.js:162 src/advanced-media-library/organization.js:164
 msgid "Folder color"
 msgstr ""
 
-#: folioblocks.php:216 folioblocks.php:492 folioblocks.php:493 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:329 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:976 includes/pro/admin/global-settings.php:977 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
+#: folioblocks.php:216 folioblocks.php:489 folioblocks.php:490 includes/admin/free-pro.php:365 includes/admin/free-pro.php:366 includes/admin/settings-page.php:461 includes/admin/settings-page.php:462 includes/admin/system-info.php:327 includes/admin/system-info.php:329 includes/pro/admin/global-settings.php:978 includes/pro/admin/global-settings.php:979 includes/pro/admin/proofing-sessions.php:477 includes/pro/php/icon-registration.php:22
 msgid "FolioBlocks"
 msgstr ""
 
@@ -2128,7 +2059,7 @@ msgstr ""
 msgid "FolioBlocks is a paid premium plugin. This free version available in the WordPress plugin repository is only meant to give you a taste of what the full version can do."
 msgstr ""
 
-#: src/fbks-helpers/icons.js:193
+#: src/fbks-helpers/icons.js:175
 msgid "Folioblocks loading"
 msgstr ""
 
@@ -2144,11 +2075,11 @@ msgstr ""
 msgid "FolioBlocks metadata import currently supports JPEG images."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:297
+#: includes/pro/js/page-media-settings.js:295
 msgid "FolioBlocks Page Settings"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:296
+#: includes/pro/js/page-media-settings.js:294
 msgid "FolioBlocks Post Settings"
 msgstr ""
 
@@ -2156,19 +2087,19 @@ msgstr ""
 msgid "FolioBlocks Pro - Proofing Sessions"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:297 src/fbks-helpers/filteringPremiumControls.js:305 src/fbks-helpers/overlayTypographyControls.js:190
+#: src/fbks-helpers/filteringPremiumControls.js:281 src/fbks-helpers/filteringPremiumControls.js:289 src/fbks-helpers/overlayTypographyControls.js:190
 msgid "Font Family"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:328 src/proofing-gallery-block/edit.js:440
+#: src/fbks-helpers/filteringPremiumControls.js:312 src/proofing-gallery-block/edit.js:440
 msgid "Font Size"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1399
+#: includes/pro/admin/global-settings.php:1410
 msgid "For blocks that can be nested inside other blocks, global defaults apply only when they are used on their own, outside another block."
 msgstr ""
 
-#: src/advanced-media-library/view-options.js:18
+#: src/advanced-media-library/view-options.js:25
 msgid "Format"
 msgstr ""
 
@@ -2176,7 +2107,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: folioblocks.php:531 folioblocks.php:532 includes/admin/free-pro.php:366 includes/admin/settings-page.php:739
+#: folioblocks.php:528 folioblocks.php:529 includes/admin/free-pro.php:366 includes/admin/settings-page.php:739
 msgid "Free vs Pro"
 msgstr ""
 
@@ -2184,7 +2115,7 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:8 includes/pro/php/block-defaults.php:395 includes/pro/php/block-defaults.php:433
+#: includes/pro/php/block-defaults.php:8 includes/pro/php/block-defaults.php:381 includes/pro/php/block-defaults.php:419
 msgid "Full Size"
 msgstr ""
 
@@ -2200,11 +2131,11 @@ msgstr ""
 msgid "Gallery Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:762 src/filmstrip-gallery-block/edit.js:1222 src/grid-gallery-block/edit.js:749 src/justified-gallery-block/edit.js:699 src/masonry-gallery-block/edit.js:693 src/modular-gallery-block/edit.js:991 src/video-gallery-block/edit.js:535
+#: includes/pro/php/block-defaults.php:341 includes/pro/php/block-defaults.php:364 includes/pro/php/block-defaults.php:401 includes/pro/php/block-defaults.php:486 src/carousel-gallery-block/edit.js:762 src/filmstrip-gallery-block/edit.js:1222 src/grid-gallery-block/edit.js:750 src/justified-gallery-block/edit.js:700 src/masonry-gallery-block/edit.js:694 src/modular-gallery-block/edit.js:991 src/video-gallery-block/edit.js:535
 msgid "Gallery Click Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:132 includes/pro/php/block-defaults.php:502 src/fbks-helpers/imageClickStylePremiumControls.js:66
+#: includes/pro/php/block-defaults.php:110 includes/pro/php/block-defaults.php:488 src/fbks-helpers/imageClickStylePremiumControls.js:66
 msgid "Gallery Click Styles"
 msgstr ""
 
@@ -2216,19 +2147,19 @@ msgstr ""
 msgid "Gallery Filtering Categories"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:415 src/grid-gallery-block/edit.js:832 src/justified-gallery-block/edit.js:768 src/masonry-gallery-block/edit.js:770 src/video-gallery-block/edit.js:654
+#: includes/pro/php/block-defaults.php:341 includes/pro/php/block-defaults.php:401 src/grid-gallery-block/edit.js:833 src/justified-gallery-block/edit.js:769 src/masonry-gallery-block/edit.js:771 src/video-gallery-block/edit.js:654
 msgid "Gallery Filtering Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:415 src/fbks-helpers/filteringPremiumControls.js:282 src/fbks-helpers/imageProFeatureNotices.js:118 src/grid-gallery-block/edit.js:900 src/justified-gallery-block/edit.js:832 src/masonry-gallery-block/edit.js:838 src/video-gallery-block/edit.js:314 src/video-gallery-block/edit.js:318
+#: includes/pro/php/block-defaults.php:341 includes/pro/php/block-defaults.php:401 src/fbks-helpers/filteringPremiumControls.js:266 src/fbks-helpers/imageProFeatureNotices.js:118 src/grid-gallery-block/edit.js:901 src/justified-gallery-block/edit.js:833 src/masonry-gallery-block/edit.js:839 src/video-gallery-block/edit.js:314 src/video-gallery-block/edit.js:318
 msgid "Gallery Filtering Styles"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:415 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:817 src/fbks-helpers/imageProFeatureNotices.js:49 src/filmstrip-gallery-block/edit.js:1296 src/grid-gallery-block/edit.js:816 src/justified-gallery-block/edit.js:756 src/masonry-gallery-block/edit.js:758 src/modular-gallery-block/edit.js:1045 src/video-gallery-block/edit.js:572 src/video-gallery-block/edit.js:578
+#: includes/pro/php/block-defaults.php:341 includes/pro/php/block-defaults.php:364 includes/pro/php/block-defaults.php:401 includes/pro/php/block-defaults.php:486 src/carousel-gallery-block/edit.js:817 src/fbks-helpers/imageProFeatureNotices.js:49 src/filmstrip-gallery-block/edit.js:1296 src/grid-gallery-block/edit.js:817 src/justified-gallery-block/edit.js:757 src/masonry-gallery-block/edit.js:759 src/modular-gallery-block/edit.js:1045 src/video-gallery-block/edit.js:572 src/video-gallery-block/edit.js:578
 msgid "Gallery Hover Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:133 includes/pro/php/block-defaults.php:142 includes/pro/php/block-defaults.php:503 src/carousel-gallery-block/premium.js:317 src/filmstrip-gallery-block/premium.js:40 src/grid-gallery-block/premium.js:27 src/justified-gallery-block/premium.js:104 src/masonry-gallery-block/premium.js:126 src/modular-gallery-block/premium.js:51 src/video-gallery-block/premium.js:375
+#: includes/pro/php/block-defaults.php:111 includes/pro/php/block-defaults.php:120 includes/pro/php/block-defaults.php:489 src/carousel-gallery-block/premium.js:317 src/filmstrip-gallery-block/premium.js:40 src/grid-gallery-block/premium.js:27 src/justified-gallery-block/premium.js:104 src/masonry-gallery-block/premium.js:126 src/modular-gallery-block/premium.js:51 src/video-gallery-block/premium.js:375
 msgid "Gallery Hover Styles"
 msgstr ""
 
@@ -2236,7 +2167,7 @@ msgstr ""
 msgid "Gallery icons from FolioBlocks Pro."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 includes/pro/php/block-defaults.php:378 includes/pro/php/block-defaults.php:500 src/carousel-gallery-block/edit.js:856 src/fbks-helpers/imageProFeatureNotices.js:105 src/grid-gallery-block/edit.js:872 src/justified-gallery-block/edit.js:805 src/masonry-gallery-block/edit.js:810 src/modular-gallery-block/edit.js:1072
+#: includes/pro/php/block-defaults.php:341 includes/pro/php/block-defaults.php:364 includes/pro/php/block-defaults.php:486 src/carousel-gallery-block/edit.js:856 src/fbks-helpers/imageProFeatureNotices.js:105 src/grid-gallery-block/edit.js:873 src/justified-gallery-block/edit.js:806 src/masonry-gallery-block/edit.js:811 src/modular-gallery-block/edit.js:1072
 msgid "Gallery Image Styles"
 msgstr ""
 
@@ -2256,7 +2187,7 @@ msgstr ""
 msgid "Gallery Password"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:500 src/filmstrip-gallery-block/edit.js:1330
+#: includes/pro/php/block-defaults.php:486 src/filmstrip-gallery-block/edit.js:1330
 msgid "Gallery Styles"
 msgstr ""
 
@@ -2280,11 +2211,11 @@ msgstr ""
 msgid "Gap Between Items"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:378 src/modular-gallery-block/edit.js:946
+#: includes/pro/php/block-defaults.php:364 src/modular-gallery-block/edit.js:946
 msgid "General Gallery Settings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:995
+#: includes/pro/admin/global-settings.php:997
 msgid "General Settings"
 msgstr ""
 
@@ -2312,23 +2243,23 @@ msgstr ""
 msgid "Give this image different behavior from the rest of its gallery."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:32 src/video-block/premium.js:36 src/video-gallery-block/premium.js:30
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:32 src/video-block/premium.js:36 src/video-gallery-block/premium.js:30
 msgid "Glare"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1398
+#: includes/pro/admin/global-settings.php:1409
 msgid "Global Block Defaults"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:935
+#: includes/pro/admin/global-settings.php:937
 msgid "Global settings saved."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:92 src/fbks-helpers/CompactColorControl.js:265 src/fbks-helpers/imageHoverActionPremiumControls.js:420
+#: includes/pro/php/block-defaults.php:70 src/fbks-helpers/CompactColorControl.js:265 src/fbks-helpers/imageHoverActionPremiumControls.js:420
 msgid "Gradient"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:26 src/fbks-helpers/imageHoverActionPremiumControls.js:390 src/video-block/premium.js:225 src/video-block/premium.js:310 src/video-gallery-block/premium.js:316 src/video-gallery-block/premium.js:401
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:26 src/fbks-helpers/imageHoverActionPremiumControls.js:390 src/video-block/premium.js:225 src/video-block/premium.js:310 src/video-gallery-block/premium.js:316 src/video-gallery-block/premium.js:401
 msgid "Gradient Overlay"
 msgstr ""
 
@@ -2348,19 +2279,19 @@ msgstr ""
 msgid "grid"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:260 src/proofing-gallery-block/edit.js:51
+#: includes/pro/php/block-defaults.php:238 src/proofing-gallery-block/edit.js:51
 msgid "Grid"
 msgstr ""
 
-#: includes/pro/php/icon-registration.php:29 src/grid-gallery-block/block.json:6 src/grid-gallery-block/edit.js:923
+#: includes/pro/php/icon-registration.php:29 src/grid-gallery-block/block.json:6 src/grid-gallery-block/edit.js:924
 msgid "Grid Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:85 includes/admin/settings-page.php:558 includes/pro/php/block-defaults.php:358
+#: includes/admin/free-pro.php:85 includes/admin/settings-page.php:558 includes/pro/php/block-defaults.php:344
 msgid "Grid Gallery Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:355 src/grid-gallery-block/edit.js:706
+#: includes/pro/php/block-defaults.php:341 src/grid-gallery-block/edit.js:707
 msgid "Grid Gallery Settings"
 msgstr ""
 
@@ -2376,10 +2307,6 @@ msgstr ""
 msgid "Hearts"
 msgstr ""
 
-#: src/background-video-block/edit.js:615 src/background-video-block/premium.js:17 src/background-video-block/premium.js:108
-msgid "Height"
-msgstr ""
-
 #: src/fbks-helpers/imageProFeatureNotices.js:67
 msgid "Help visitors quickly find the images that interest them."
 msgstr ""
@@ -2388,7 +2315,7 @@ msgstr ""
 msgid "Help visitors quickly find the videos that interest them."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:68 src/fbks-helpers/imageHoverActionPremiumControls.js:300
+#: includes/pro/php/block-defaults.php:46 src/fbks-helpers/imageHoverActionPremiumControls.js:300
 msgid "Hide EXIF fields that do not have a value."
 msgstr ""
 
@@ -2400,7 +2327,7 @@ msgstr ""
 msgid "Hide Password"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:68 src/fbks-helpers/imageClickActionPremiumControls.js:166 src/fbks-helpers/imageHoverActionPremiumControls.js:291 src/image-block/premium.js:762
+#: includes/pro/php/block-defaults.php:46 src/fbks-helpers/imageClickActionPremiumControls.js:166 src/fbks-helpers/imageHoverActionPremiumControls.js:291 src/image-block/premium.js:762
 msgid "Hide Unknown EXIF Fields"
 msgstr ""
 
@@ -2420,11 +2347,11 @@ msgstr ""
 msgid "Hover"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:93
+#: includes/pro/php/block-defaults.php:71
 msgid "Hover effect"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 src/fbks-helpers/imageHoverActionPremiumControls.js:172 src/video-block/premium.js:175 src/video-gallery-block/premium.js:266
+#: includes/pro/php/block-defaults.php:42 src/fbks-helpers/imageHoverActionPremiumControls.js:172 src/video-block/premium.js:175 src/video-gallery-block/premium.js:266
 msgid "Hover Effect"
 msgstr ""
 
@@ -2452,15 +2379,11 @@ msgstr ""
 msgid "Hover Overlays: Fade Overlay, Bottom Gradient, Chip, Blur Overlay, Color Overlay, & Gradient Overlay"
 msgstr ""
 
-#: src/background-video-block/edit.js:761
-msgid "https://vimeo.com/12345678"
-msgstr ""
-
 #: includes/admin/review-request.php:182
 msgid "I already did"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:55 src/carousel-gallery-block/premium.js:378 src/fbks-helpers/imageClickActionPremiumControls.js:203 src/fbks-helpers/imageClickStylePremiumControls.js:57 src/fbks-helpers/videoLightboxControls.js:142 src/image-block/premium.js:519 src/video-block/premium.js:772 src/video-gallery-block/premium.js:492
+#: includes/pro/php/block-defaults.php:33 src/carousel-gallery-block/premium.js:378 src/fbks-helpers/imageClickActionPremiumControls.js:203 src/fbks-helpers/imageClickStylePremiumControls.js:57 src/fbks-helpers/videoLightboxControls.js:142 src/image-block/premium.js:519 src/video-block/premium.js:772 src/video-gallery-block/premium.js:492
 msgid "Icon"
 msgstr ""
 
@@ -2468,11 +2391,11 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: includes/admin/free-pro.php:114 includes/admin/settings-page.php:570 includes/pro/php/block-defaults.php:48 src/image-block/block.json:6
+#: includes/admin/free-pro.php:114 includes/admin/settings-page.php:570 includes/pro/php/block-defaults.php:26 src/image-block/block.json:6
 msgid "Image Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:51 src/image-block/edit.js:1173
+#: includes/pro/php/block-defaults.php:29 src/image-block/edit.js:1173
 msgid "Image Block Settings"
 msgstr ""
 
@@ -2484,19 +2407,23 @@ msgstr ""
 msgid "Image Caption"
 msgstr ""
 
+#: includes/pro/php/block-defaults.php:338
+msgid "Image Categories"
+msgstr ""
+
 #: includes/admin/free-pro.php:121
 msgid "Image Click Actions: Play videos in a lightbox, or link images to Downloads, WooCommerce products, Media Files, Custom URLs, and Pages/Posts"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54 src/carousel-gallery-block/edit.js:766 src/filmstrip-gallery-block/edit.js:1226 src/grid-gallery-block/edit.js:756 src/image-block/edit.js:1265 src/justified-gallery-block/edit.js:703 src/masonry-gallery-block/edit.js:697 src/modular-gallery-block/edit.js:995
+#: includes/pro/php/block-defaults.php:32 src/carousel-gallery-block/edit.js:766 src/filmstrip-gallery-block/edit.js:1226 src/grid-gallery-block/edit.js:757 src/image-block/edit.js:1265 src/justified-gallery-block/edit.js:704 src/masonry-gallery-block/edit.js:698 src/modular-gallery-block/edit.js:995
 msgid "Image Click Behavior"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:51 src/image-block/edit.js:1239
+#: includes/pro/php/block-defaults.php:29 src/image-block/edit.js:1239
 msgid "Image Click Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:242 src/image-block/premium.js:351
+#: includes/pro/php/block-defaults.php:220 src/image-block/premium.js:351
 msgid "Image Click Styles"
 msgstr ""
 
@@ -2512,11 +2439,11 @@ msgstr ""
 msgid "Image has per-image overrides"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:51 src/image-block/edit.js:1387
+#: includes/pro/php/block-defaults.php:29 src/image-block/edit.js:1387
 msgid "Image Hover Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:243 src/fbks-helpers/imageHoverActionPremiumControls.js:127
+#: includes/pro/php/block-defaults.php:221 src/fbks-helpers/imageHoverActionPremiumControls.js:127
 msgid "Image Hover Styles"
 msgstr ""
 
@@ -2524,7 +2451,7 @@ msgstr ""
 msgid "Image lightbox"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:365 src/modular-gallery-block/edit.js:950
+#: includes/pro/php/block-defaults.php:351 src/modular-gallery-block/edit.js:950
 msgid "Image Resolution"
 msgstr ""
 
@@ -2536,8 +2463,12 @@ msgstr ""
 msgid "Image Stack"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:51 src/image-block/premium.js:1502
+#: includes/pro/php/block-defaults.php:29 src/image-block/premium.js:1502
 msgid "Image Styles"
+msgstr ""
+
+#: includes/pro/php/block-defaults.php:338
+msgid "Image Tags"
 msgstr ""
 
 #: src/image-block/premium.js:106
@@ -2564,23 +2495,39 @@ msgstr ""
 msgid "img"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1070
+#: src/fbks-helpers/GalleryFilterImportControl.js:194
+msgid "Import categories or tags assigned to the images in this gallery. Review the filters before publishing."
+msgstr ""
+
+#: includes/pro/admin/global-settings.php:1081
 msgid "Import Color Classes"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1052
+#: includes/pro/admin/global-settings.php:1063
 msgid "Import EXIF Data"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1044
+#: includes/pro/php/block-defaults.php:337
+msgid "Import filters once when you first add images to a new gallery. You can edit the filters afterwards."
+msgstr ""
+
+#: src/fbks-helpers/GalleryFilterImportControl.js:200
+msgid "Import from Media Library"
+msgstr ""
+
+#: includes/pro/admin/global-settings.php:1032
+msgid "Import image categories and tags from the Advanced Media Library into supported gallery filters."
+msgstr ""
+
+#: includes/pro/admin/global-settings.php:1055
 msgid "Import options apply to future uploads and rescans. Turning one off does not delete metadata already stored."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1061
+#: includes/pro/admin/global-settings.php:1072
 msgid "Import Star Ratings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1033
+#: includes/pro/admin/global-settings.php:1044
 msgid "Import, display, and manage ratings and color classes used throughout FolioBlocks."
 msgstr ""
 
@@ -2596,7 +2543,7 @@ msgstr ""
 msgid "In session"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:554
+#: src/fbks-helpers/filteringPremiumControls.js:538
 msgid "Inactive Item Colors"
 msgstr ""
 
@@ -2608,7 +2555,7 @@ msgstr ""
 msgid "Inherit Gallery"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:846
+#: includes/pro/admin/global-settings.php:847
 msgid "Inset (% of short edge)"
 msgstr ""
 
@@ -2628,19 +2575,19 @@ msgstr ""
 msgid "Italic"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:260 src/proofing-gallery-block/edit.js:52
+#: includes/pro/php/block-defaults.php:238 src/proofing-gallery-block/edit.js:52
 msgid "Justified"
 msgstr ""
 
-#: includes/pro/php/icon-registration.php:30 src/justified-gallery-block/block.json:6 src/justified-gallery-block/edit.js:847
+#: includes/pro/php/icon-registration.php:30 src/justified-gallery-block/block.json:6 src/justified-gallery-block/edit.js:848
 msgid "Justified Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:139 includes/admin/settings-page.php:589 includes/pro/php/block-defaults.php:328
+#: includes/admin/free-pro.php:139 includes/admin/settings-page.php:589 includes/pro/php/block-defaults.php:306
 msgid "Justified Gallery Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:331 src/justified-gallery-block/edit.js:625
+#: includes/pro/php/block-defaults.php:309 src/justified-gallery-block/edit.js:626
 msgid "Justified Gallery Settings"
 msgstr ""
 
@@ -2660,7 +2607,7 @@ msgstr ""
 msgid "Keep watermark styling managed globally."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1207
+#: includes/pro/admin/global-settings.php:1218
 msgid "Label"
 msgstr ""
 
@@ -2672,7 +2619,7 @@ msgstr ""
 msgid "Label Background Color"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1222
+#: includes/pro/admin/global-settings.php:1233
 #, php-format
 msgid "Label for class %d"
 msgstr ""
@@ -2697,11 +2644,11 @@ msgstr ""
 msgid "Label Text Color"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:713
+#: includes/pro/admin/global-settings.php:714
 msgid "Landscape 3:2"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:708
+#: includes/pro/admin/global-settings.php:709
 msgid "Landscape 4:3"
 msgstr ""
 
@@ -2709,7 +2656,7 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1089
+#: includes/pro/admin/global-settings.php:1100
 msgid "Last Scanned:"
 msgstr ""
 
@@ -2726,15 +2673,15 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1257
+#: includes/pro/admin/global-settings.php:1268
 msgid "Lazy load compatible FolioBlocks images and thumbnails by default."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:402
+#: includes/pro/js/page-media-settings.js:400
 msgid "Lazy load compatible FolioBlocks images and thumbnails on this page."
 msgstr ""
 
-#: src/fbks-helpers/specialistProFeatureNotices.js:75
+#: src/fbks-helpers/specialistProFeatureNotices.js:62
 msgid "Lazy-load compatible images."
 msgstr ""
 
@@ -2746,7 +2693,7 @@ msgstr ""
 msgid "Lazy-load videos and thumbnails."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:72 src/carousel-gallery-block/premium.js:210 src/carousel-gallery-block/premium.js:270 src/fbks-helpers/filteringPremiumControls.js:164 src/filmstrip-gallery-block/edit.js:1192 src/proofing-gallery-block/edit.js:185
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:234 includes/pro/php/block-defaults.php:390 includes/pro/php/block-defaults.php:433 includes/pro/php/block-defaults.php:436 includes/pro/php/block-defaults.php:439 src/before-after-block/premium.js:72 src/carousel-gallery-block/premium.js:210 src/carousel-gallery-block/premium.js:270 src/fbks-helpers/filteringPremiumControls.js:144 src/filmstrip-gallery-block/edit.js:1192 src/proofing-gallery-block/edit.js:185
 msgid "Left"
 msgstr ""
 
@@ -2766,11 +2713,11 @@ msgstr ""
 msgid "Let visitors zoom into this image in the lightbox."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:486
+#: src/fbks-helpers/filteringPremiumControls.js:470
 msgid "Letter case"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:452
+#: src/fbks-helpers/filteringPremiumControls.js:436
 msgid "Letter spacing"
 msgstr ""
 
@@ -2778,11 +2725,11 @@ msgstr ""
 msgid "Library totals"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:33 src/video-block/premium.js:37 src/video-gallery-block/premium.js:31
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:33 src/video-block/premium.js:37 src/video-gallery-block/premium.js:31
 msgid "Lift"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:61 includes/pro/php/block-defaults.php:89 includes/pro/php/block-defaults.php:114 includes/pro/php/block-defaults.php:270 includes/pro/php/block-defaults.php:483 src/fbks-helpers/imageClickActionPremiumControls.js:103 src/fbks-helpers/overlayTypographyControls.js:46 src/filmstrip-gallery-block/premium.js:96 src/image-block/premium.js:713 src/loupe-block/premium.js:50 src/proofing-gallery-block/edit.js:213 src/video-block/premium.js:76 src/video-gallery-block/premium.js:64
+#: includes/pro/php/block-defaults.php:39 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:92 includes/pro/php/block-defaults.php:248 includes/pro/php/block-defaults.php:469 src/fbks-helpers/imageClickActionPremiumControls.js:103 src/fbks-helpers/overlayTypographyControls.js:46 src/filmstrip-gallery-block/premium.js:96 src/image-block/premium.js:713 src/loupe-block/premium.js:50 src/proofing-gallery-block/edit.js:213 src/video-block/premium.js:76 src/video-gallery-block/premium.js:64
 msgid "Light"
 msgstr ""
 
@@ -2798,19 +2745,19 @@ msgstr ""
 msgid "Lightbox"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:89
+#: includes/pro/php/block-defaults.php:67
 msgid "Lightbox appearance"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:61 src/fbks-helpers/imageClickActionPremiumControls.js:91 src/image-block/premium.js:695 src/video-block/premium.js:61 src/video-gallery-block/premium.js:49
+#: includes/pro/php/block-defaults.php:39 src/fbks-helpers/imageClickActionPremiumControls.js:91 src/image-block/premium.js:695 src/video-block/premium.js:61 src/video-gallery-block/premium.js:49
 msgid "Lightbox Appearance"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:90
+#: includes/pro/php/block-defaults.php:68
 msgid "Lightbox content"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62 src/fbks-helpers/imageClickActionPremiumControls.js:114 src/image-block/premium.js:722 src/video-block/premium.js:149 src/video-gallery-block/premium.js:242
+#: includes/pro/php/block-defaults.php:40 src/fbks-helpers/imageClickActionPremiumControls.js:114 src/image-block/premium.js:722 src/video-block/premium.js:149 src/video-gallery-block/premium.js:242
 msgid "Lightbox Content"
 msgstr ""
 
@@ -2838,7 +2785,7 @@ msgstr ""
 msgid "Like image"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:409
+#: src/fbks-helpers/filteringPremiumControls.js:393
 msgid "Line Height"
 msgstr ""
 
@@ -2846,19 +2793,19 @@ msgstr ""
 msgid "Link gallery videos to WooCommerce products."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:175 includes/pro/php/block-defaults.php:219 src/fbks-helpers/imageClickActionPremiumControls.js:338 src/image-block/premium.js:793
+#: includes/pro/php/block-defaults.php:153 includes/pro/php/block-defaults.php:197 src/fbks-helpers/imageClickActionPremiumControls.js:338 src/image-block/premium.js:793
 msgid "Link Image to Custom URL"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:174 includes/pro/php/block-defaults.php:218 src/fbks-helpers/imageClickActionPremiumControls.js:334 src/image-block/premium.js:789
+#: includes/pro/php/block-defaults.php:152 includes/pro/php/block-defaults.php:196 src/fbks-helpers/imageClickActionPremiumControls.js:334 src/image-block/premium.js:789
 msgid "Link Image to Media File"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:176 includes/pro/php/block-defaults.php:220 src/fbks-helpers/imageClickActionPremiumControls.js:342 src/image-block/premium.js:797
+#: includes/pro/php/block-defaults.php:154 includes/pro/php/block-defaults.php:198 src/fbks-helpers/imageClickActionPremiumControls.js:342 src/image-block/premium.js:797
 msgid "Link Image to Page/Post"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:199 src/fbks-helpers/videoLightboxControls.js:138 src/image-block/premium.js:515
+#: includes/pro/php/block-defaults.php:33 src/fbks-helpers/imageClickActionPremiumControls.js:199 src/fbks-helpers/videoLightboxControls.js:138 src/image-block/premium.js:515
 msgid "Link Target"
 msgstr ""
 
@@ -2910,16 +2857,12 @@ msgstr ""
 msgid "Loading latest news..."
 msgstr ""
 
-#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:548 src/advanced-media-library/index.js:779 src/advanced-media-library/video-preview.js:186
+#: includes/pro/js/media-picker-loader.js:100 src/advanced-media-library/index.js:545 src/advanced-media-library/index.js:779 src/advanced-media-library/video-preview.js:186
 msgid "Loading media…"
 msgstr ""
 
 #: src/advanced-media-library/organization.js:291
 msgid "Loading organization…"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:32 src/background-video-block/edit.js:791
-msgid "Loop"
 msgstr ""
 
 #: includes/admin/free-pro.php:35 src/carousel-gallery-block/premium.js:215
@@ -2934,7 +2877,7 @@ msgstr ""
 msgid "Loupe Appearance"
 msgstr ""
 
-#: includes/admin/free-pro.php:170 includes/admin/settings-page.php:601 includes/pro/php/block-defaults.php:107 src/loupe-block/block.json:6 src/loupe-block/edit.js:155
+#: includes/admin/free-pro.php:170 includes/admin/settings-page.php:601 includes/pro/php/block-defaults.php:85 src/loupe-block/block.json:6 src/loupe-block/edit.js:155
 msgid "Loupe Block"
 msgstr ""
 
@@ -2942,7 +2885,7 @@ msgstr ""
 msgid "Loupe Block Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:110 src/loupe-block/edit.js:260
+#: includes/pro/php/block-defaults.php:88 src/loupe-block/edit.js:260
 msgid "Loupe Settings"
 msgstr ""
 
@@ -2954,7 +2897,7 @@ msgstr ""
 msgid "Loupe Theme"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:112 src/loupe-block/edit.js:264
+#: includes/pro/php/block-defaults.php:90 src/loupe-block/edit.js:264
 msgid "Magnification"
 msgstr ""
 
@@ -2966,11 +2909,11 @@ msgstr ""
 msgid "Main Image Resolution"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1187
+#: includes/pro/admin/global-settings.php:1198
 msgid "Make Media Color Classes available to compatible FolioBlocks tools and blocks."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1169
+#: includes/pro/admin/global-settings.php:1180
 msgid "Make Media Ratings available to compatible FolioBlocks tools and blocks."
 msgstr ""
 
@@ -2979,31 +2922,35 @@ msgstr ""
 msgid "Manage %s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1002
+#: includes/pro/admin/global-settings.php:1004
 msgid "Manage how you browse and select media with FolioBlocks."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1285
+#: includes/pro/admin/global-settings.php:1296
 msgid "Manage proofing retention, notifications, and the admin bar activity indicator."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:996
+#: includes/pro/admin/global-settings.php:998
 msgid "Manage site-wide preferences for media, sharing, proofing, and watermarks. Open a card to adjust its settings; changes are saved automatically."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:260 src/proofing-gallery-block/edit.js:53
+#: includes/pro/php/block-defaults.php:338
+msgid "Manual"
+msgstr ""
+
+#: includes/pro/php/block-defaults.php:238 src/proofing-gallery-block/edit.js:53
 msgid "Masonry"
 msgstr ""
 
-#: includes/pro/php/icon-registration.php:31 src/masonry-gallery-block/block.json:6 src/masonry-gallery-block/edit.js:865
+#: includes/pro/php/icon-registration.php:31 src/masonry-gallery-block/block.json:6 src/masonry-gallery-block/edit.js:866
 msgid "Masonry Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:185 includes/admin/settings-page.php:621 includes/pro/php/block-defaults.php:311
+#: includes/admin/free-pro.php:185 includes/admin/settings-page.php:621 includes/pro/php/block-defaults.php:289
 msgid "Masonry Gallery Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:314 src/masonry-gallery-block/edit.js:620
+#: includes/pro/php/block-defaults.php:292 src/masonry-gallery-block/edit.js:621
 msgid "Masonry Gallery Settings"
 msgstr ""
 
@@ -3039,7 +2986,7 @@ msgstr ""
 msgid "Media Color Class"
 msgstr ""
 
-#: includes/pro/php/media-library-rest.php:210
+#: includes/pro/php/media-library-rest.php:221
 msgid "Media deletion settings changed. Refresh and try again."
 msgstr ""
 
@@ -3047,23 +2994,23 @@ msgstr ""
 msgid "Media EXIF values can be edited without rewriting the embedded originals."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54
+#: includes/pro/php/block-defaults.php:32
 msgid "Media File"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1097
+#: includes/pro/admin/global-settings.php:1108
 msgid "Media Library"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1032
+#: includes/pro/admin/global-settings.php:1043
 msgid "Media Metadata"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:256 includes/pro/admin/global-settings.php:558 includes/pro/php/media-metadata.php:547 includes/pro/php/media-metadata.php:596 includes/pro/php/media-metadata.php:622
+#: includes/pro/admin/global-settings.php:257 includes/pro/admin/global-settings.php:559 includes/pro/php/media-metadata.php:547 includes/pro/php/media-metadata.php:596 includes/pro/php/media-metadata.php:622
 msgid "Media Metadata requires a Business or Agency plan."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:258
+#: includes/pro/admin/global-settings.php:259
 msgid "Media Metadata settings are unavailable."
 msgstr ""
 
@@ -3079,7 +3026,7 @@ msgstr ""
 msgid "Media permanently deleted."
 msgstr ""
 
-#: src/fbks-helpers/specialistProFeatureNotices.js:56
+#: src/fbks-helpers/specialistProFeatureNotices.js:43
 msgid "Media Protection"
 msgstr ""
 
@@ -3095,7 +3042,7 @@ msgstr ""
 msgid "Media tags"
 msgstr ""
 
-#: src/advanced-media-library/index.js:164
+#: src/advanced-media-library/index.js:161
 msgid "Media uploaded."
 msgstr ""
 
@@ -3115,7 +3062,7 @@ msgstr ""
 msgid "Metadata could not be synced to the Media Library."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1043
+#: includes/pro/admin/global-settings.php:1054
 msgid "Metadata Import"
 msgstr ""
 
@@ -3127,7 +3074,7 @@ msgstr ""
 msgid "Metadata Synchronization: Sync Image Metadata back to the WordPress Media Library"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1109
+#: includes/pro/admin/global-settings.php:1120
 msgid "Metadata to Show"
 msgstr ""
 
@@ -3139,27 +3086,15 @@ msgstr ""
 msgid "Missing proofing gallery key."
 msgstr ""
 
-#: src/fbks-helpers/ResponsiveHeightRangeControl.js:39 src/fbks-helpers/ResponsiveRangeControl.js:33
+#: src/fbks-helpers/ResponsiveRangeControl.js:33
 msgid "Mobile"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:39
-msgid "Mobile focal point X (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:42
-msgid "Mobile focal point Y (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:36
-msgid "Mobile height (vh)"
 msgstr ""
 
 #: includes/pro/php/icon-registration.php:32 src/modular-gallery-block/block.json:6
 msgid "Modular Gallery"
 msgstr ""
 
-#: includes/admin/settings-page.php:639 includes/pro/php/block-defaults.php:378
+#: includes/admin/settings-page.php:639 includes/pro/php/block-defaults.php:364
 msgid "Modular Gallery Block"
 msgstr ""
 
@@ -3192,11 +3127,15 @@ msgstr ""
 msgid "Multiple Layout Options"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:818 src/advanced-media-library/organization.js:131
+#: includes/pro/admin/global-settings.php:819 src/advanced-media-library/organization.js:131
 msgid "Name"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:56
+#: src/fbks-helpers/GalleryFilterImportControl.js:169
+msgid "Names containing commas or equal to “All” were skipped."
+msgstr ""
+
+#: includes/pro/php/block-defaults.php:34
 msgid "Never"
 msgstr ""
 
@@ -3220,6 +3159,10 @@ msgstr ""
 msgid "No active proofing sessions"
 msgstr ""
 
+#: src/fbks-helpers/GalleryFilterImportControl.js:151
+msgid "No categories found on these images."
+msgstr ""
+
 #: src/advanced-media-library/organization.js:296
 msgid "No categories yet."
 msgstr ""
@@ -3232,7 +3175,7 @@ msgstr ""
 msgid "No colors are enabled in this palette. Choose another palette or enable colors in Settings."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:442
+#: includes/pro/admin/global-settings.php:443
 msgid "No existing JPEG images were found."
 msgstr ""
 
@@ -3248,7 +3191,7 @@ msgstr ""
 msgid "No label"
 msgstr ""
 
-#: folioblocks.php:663 includes/admin/settings-page.php:366
+#: folioblocks.php:660 includes/admin/settings-page.php:366
 msgid "No news items found right now. Please check back later."
 msgstr ""
 
@@ -3260,15 +3203,19 @@ msgstr ""
 msgid "No saved watermarks are available. Create and save a watermark in FolioBlocks Settings before enabling watermarking."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1379
+#: includes/pro/admin/global-settings.php:1390
 msgid "No saved watermarks yet. Add your first watermark below."
+msgstr ""
+
+#: src/fbks-helpers/GalleryFilterImportControl.js:152
+msgid "No tags found on these images."
 msgstr ""
 
 #: src/advanced-media-library/organization.js:297
 msgid "No tags yet."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:319 src/fbks-helpers/overlayTypographyControls.js:204
+#: src/fbks-helpers/filteringPremiumControls.js:303 src/fbks-helpers/overlayTypographyControls.js:204
 msgid "No theme fonts found. Add font families in theme.json or Global Styles."
 msgstr ""
 
@@ -3276,7 +3223,7 @@ msgstr ""
 msgid "No Thumbnail Selected"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54 includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:65 includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:93 includes/pro/php/block-defaults.php:95 includes/pro/php/block-defaults.php:103 includes/pro/php/block-defaults.php:171 includes/pro/php/block-defaults.php:215 includes/pro/php/block-defaults.php:224 includes/pro/php/block-defaults.php:487 src/carousel-gallery-block/edit.js:635 src/fbks-helpers/CompactColorControl.js:227 src/fbks-helpers/ImageStyleControl.js:93 src/fbks-helpers/imageClickActionPremiumControls.js:36 src/fbks-helpers/imageClickActionPremiumControls.js:256 src/fbks-helpers/imageClickActionPremiumControls.js:510 src/fbks-helpers/imageHoverActionPremiumControls.js:13 src/fbks-helpers/imageHoverActionPremiumControls.js:30 src/fbks-helpers/watermarkOverlayControls.js:245 src/filmstrip-gallery-block/edit.js:697 src/grid-gallery-block/edit.js:559 src/image-block/edit.js:1042 src/image-block/premium.js:575 src/image-block/premium.js:656 src/image-block/premium.js:1233 src/justified-gallery-block/edit.js:568 src/masonry-gallery-block/edit.js:567 src/modular-gallery-block/edit.js:886 src/video-block/edit.js:924 src/video-block/premium.js:34 src/video-gallery-block/edit.js:602 src/video-gallery-block/premium.js:28
+#: includes/pro/php/block-defaults.php:32 includes/pro/php/block-defaults.php:40 includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:43 includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:71 includes/pro/php/block-defaults.php:73 includes/pro/php/block-defaults.php:81 includes/pro/php/block-defaults.php:149 includes/pro/php/block-defaults.php:193 includes/pro/php/block-defaults.php:202 includes/pro/php/block-defaults.php:473 src/carousel-gallery-block/edit.js:635 src/fbks-helpers/CompactColorControl.js:227 src/fbks-helpers/ImageStyleControl.js:93 src/fbks-helpers/imageClickActionPremiumControls.js:36 src/fbks-helpers/imageClickActionPremiumControls.js:256 src/fbks-helpers/imageClickActionPremiumControls.js:510 src/fbks-helpers/imageHoverActionPremiumControls.js:13 src/fbks-helpers/imageHoverActionPremiumControls.js:30 src/fbks-helpers/watermarkOverlayControls.js:245 src/filmstrip-gallery-block/edit.js:697 src/grid-gallery-block/edit.js:560 src/image-block/edit.js:1042 src/image-block/premium.js:575 src/image-block/premium.js:656 src/image-block/premium.js:1233 src/justified-gallery-block/edit.js:569 src/masonry-gallery-block/edit.js:568 src/modular-gallery-block/edit.js:886 src/video-block/edit.js:924 src/video-block/premium.js:34 src/video-gallery-block/edit.js:602 src/video-gallery-block/premium.js:28
 msgid "None"
 msgstr ""
 
@@ -3292,11 +3239,11 @@ msgstr ""
 msgid "Not scanned"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1304
+#: includes/pro/admin/global-settings.php:1315
 msgid "Number of days to keep submitted proofing sessions before cleanup."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1298
+#: includes/pro/admin/global-settings.php:1309
 msgid "Number of days to keep viewing and saved in-progress proofing sessions."
 msgstr ""
 
@@ -3304,7 +3251,7 @@ msgstr ""
 msgid "Offer downloads or connect WooCommerce products."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:410 includes/pro/php/block-defaults.php:467 includes/pro/php/block-defaults.php:487 src/fbks-helpers/imageClickActionPremiumControls.js:260 src/fbks-helpers/imageClickActionPremiumControls.js:401 src/fbks-helpers/imageClickActionPremiumControls.js:514 src/fbks-helpers/videoLightboxControls.js:169 src/image-block/premium.js:579 src/image-block/premium.js:1133 src/image-block/premium.js:1237 src/video-block/premium.js:488 src/video-gallery-block/premium.js:129
+#: includes/pro/php/block-defaults.php:34 includes/pro/php/block-defaults.php:396 includes/pro/php/block-defaults.php:453 includes/pro/php/block-defaults.php:473 src/fbks-helpers/imageClickActionPremiumControls.js:260 src/fbks-helpers/imageClickActionPremiumControls.js:401 src/fbks-helpers/imageClickActionPremiumControls.js:514 src/fbks-helpers/videoLightboxControls.js:169 src/image-block/premium.js:579 src/image-block/premium.js:1133 src/image-block/premium.js:1237 src/video-block/premium.js:488 src/video-gallery-block/premium.js:129
 msgid "On Hover"
 msgstr ""
 
@@ -3316,11 +3263,11 @@ msgstr ""
 msgid "Only this tag is removed. Other category and tag assignments are preserved."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:836 includes/pro/php/block-defaults.php:748
+#: includes/pro/admin/global-settings.php:837 includes/pro/php/block-defaults.php:733
 msgid "Opacity"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1524
+#: includes/pro/admin/global-settings.php:1535
 msgid "Opacity:"
 msgstr ""
 
@@ -3328,7 +3275,7 @@ msgstr ""
 msgid "Open Fullscreen"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:213 src/fbks-helpers/imageClickActionPremiumControls.js:429 src/fbks-helpers/imageClickActionPremiumControls.js:540 src/image-block/premium.js:1165 src/image-block/premium.js:1266
+#: includes/pro/php/block-defaults.php:191 src/fbks-helpers/imageClickActionPremiumControls.js:429 src/fbks-helpers/imageClickActionPremiumControls.js:540 src/image-block/premium.js:1165 src/image-block/premium.js:1266
 msgid "Open images in a lightbox when clicked."
 msgstr ""
 
@@ -3340,7 +3287,7 @@ msgstr ""
 msgid "Open images in a lightbox when thumbnails are clicked."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54 includes/pro/php/block-defaults.php:172 includes/pro/php/block-defaults.php:216 src/carousel-gallery-block/edit.js:637 src/fbks-helpers/imageClickActionPremiumControls.js:324 src/grid-gallery-block/edit.js:561 src/image-block/edit.js:1044 src/justified-gallery-block/edit.js:570 src/masonry-gallery-block/edit.js:569 src/modular-gallery-block/edit.js:888
+#: includes/pro/php/block-defaults.php:32 includes/pro/php/block-defaults.php:150 includes/pro/php/block-defaults.php:194 src/carousel-gallery-block/edit.js:637 src/fbks-helpers/imageClickActionPremiumControls.js:324 src/grid-gallery-block/edit.js:562 src/image-block/edit.js:1044 src/justified-gallery-block/edit.js:571 src/masonry-gallery-block/edit.js:570 src/modular-gallery-block/edit.js:888
 msgid "Open in Lightbox"
 msgstr ""
 
@@ -3348,7 +3295,7 @@ msgstr ""
 msgid "Open in new tab"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:796
+#: includes/pro/admin/global-settings.php:797
 msgid "Open larger watermark preview"
 msgstr ""
 
@@ -3364,7 +3311,7 @@ msgstr ""
 msgid "Open media details"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:225 includes/pro/php/block-defaults.php:411 includes/pro/php/block-defaults.php:486 src/fbks-helpers/imageClickActionPremiumControls.js:477 src/image-block/premium.js:1064 src/image-block/premium.js:1080 src/image-block/premium.js:1349 src/image-block/premium.js:1365 src/video-block/premium.js:618 src/video-block/premium.js:634 src/video-gallery-block/premium.js:154
+#: includes/pro/php/block-defaults.php:203 includes/pro/php/block-defaults.php:397 includes/pro/php/block-defaults.php:472 src/fbks-helpers/imageClickActionPremiumControls.js:477 src/image-block/premium.js:1064 src/image-block/premium.js:1080 src/image-block/premium.js:1349 src/image-block/premium.js:1365 src/video-block/premium.js:618 src/video-block/premium.js:634 src/video-gallery-block/premium.js:154
 msgid "Open Product Page"
 msgstr ""
 
@@ -3376,7 +3323,7 @@ msgstr ""
 msgid "Open the filmstrip in fullscreen mode."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:60
+#: includes/pro/php/block-defaults.php:38
 msgid "Open the image in a lightbox when its download icon is used separately."
 msgstr ""
 
@@ -3404,55 +3351,47 @@ msgstr ""
 msgid "Other files"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:97
+#: includes/pro/php/block-defaults.php:75
 msgid "Overlay background color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:69
+#: includes/pro/php/block-defaults.php:47
 msgid "Overlay Background Color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:73 includes/pro/php/block-defaults.php:98
+#: includes/pro/php/block-defaults.php:51 includes/pro/php/block-defaults.php:76
 msgid "Overlay Background Gradient"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:881
-msgid "Overlay color"
 msgstr ""
 
 #: src/fbks-helpers/imageHoverActionPremiumControls.js:370 src/video-block/premium.js:293 src/video-gallery-block/premium.js:384
 msgid "Overlay Colors"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:95 src/fbks-helpers/imageHoverActionPremiumControls.js:264 src/video-block/edit.js:915 src/video-gallery-block/edit.js:593
+#: includes/pro/php/block-defaults.php:45 includes/pro/php/block-defaults.php:73 src/fbks-helpers/imageHoverActionPremiumControls.js:264 src/video-block/edit.js:915 src/video-gallery-block/edit.js:593
 msgid "Overlay Content"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:94
+#: includes/pro/php/block-defaults.php:72
 msgid "Overlay entrance"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 src/fbks-helpers/imageHoverActionPremiumControls.js:246 src/video-block/premium.js:246 src/video-gallery-block/premium.js:337
+#: includes/pro/php/block-defaults.php:44 src/fbks-helpers/imageHoverActionPremiumControls.js:246 src/video-block/premium.js:246 src/video-gallery-block/premium.js:337
 msgid "Overlay Entrance"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:887
-msgid "Overlay opacity"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:92
+#: includes/pro/php/block-defaults.php:70
 msgid "Overlay style"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:65 src/fbks-helpers/imageHoverActionPremiumControls.js:187 src/video-block/premium.js:187 src/video-gallery-block/premium.js:278
+#: includes/pro/php/block-defaults.php:43 src/fbks-helpers/imageHoverActionPremiumControls.js:187 src/video-block/premium.js:187 src/video-gallery-block/premium.js:278
 msgid "Overlay Style"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:99
+#: includes/pro/php/block-defaults.php:77
 msgid "Overlay text color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:70
+#: includes/pro/php/block-defaults.php:48
 msgid "Overlay Text Color"
 msgstr ""
 
@@ -3508,11 +3447,11 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:54
+#: includes/pro/php/block-defaults.php:32
 msgid "Page or Post"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:384
+#: includes/pro/js/page-media-settings.js:382
 msgid "Page Password"
 msgstr ""
 
@@ -3537,7 +3476,7 @@ msgstr ""
 msgid "Page: %s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1240
+#: includes/pro/admin/global-settings.php:1251
 msgid "Page/Post Defaults"
 msgstr ""
 
@@ -3545,11 +3484,11 @@ msgstr ""
 msgid "Palette"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1193
+#: includes/pro/admin/global-settings.php:1204
 msgid "Palette Preset"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:34 src/video-block/premium.js:38 src/video-gallery-block/premium.js:32
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:34 src/video-block/premium.js:38 src/video-gallery-block/premium.js:32
 msgid "Pan"
 msgstr ""
 
@@ -3557,11 +3496,11 @@ msgstr ""
 msgid "Parent category"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:360
+#: includes/pro/js/page-media-settings.js:358
 msgid "Password Protect Page"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:359
+#: includes/pro/js/page-media-settings.js:357
 msgid "Password Protect Post"
 msgstr ""
 
@@ -3569,20 +3508,16 @@ msgstr ""
 msgid "Password Protection by default for security & privacy"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:315
+#: includes/pro/js/page-media-settings.js:313
 msgid "Password protection is managed by the Proofing Gallery block on this page."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:320
+#: includes/pro/js/page-media-settings.js:318
 msgid "Password protection is managed by the Proofing Gallery block on this post."
 msgstr ""
 
 #: src/proofing-gallery-block/render.php:245
 msgid "Password:"
-msgstr ""
-
-#: src/background-video-block/edit.js:768
-msgid "Paste a Vimeo URL. The block will extract the Vimeo video ID when possible."
 msgstr ""
 
 #: src/filmstrip-gallery-block/edit.js:805 src/filmstrip-gallery-block/render.php:835
@@ -3622,7 +3557,7 @@ msgstr ""
 msgid "Permission denied"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1131
+#: includes/pro/admin/global-settings.php:1142
 msgid "Permit selected roles to edit Media Library values without rewriting the original image file."
 msgstr ""
 
@@ -3650,7 +3585,7 @@ msgstr ""
 msgid "Play autoplay"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:95 src/video-block/edit.js:928 src/video-gallery-block/edit.js:606
+#: includes/pro/php/block-defaults.php:73 src/video-block/edit.js:928 src/video-gallery-block/edit.js:606
 msgid "Play Button"
 msgstr ""
 
@@ -3662,7 +3597,7 @@ msgstr ""
 msgid "Play video in lightbox"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:162 includes/pro/php/block-defaults.php:165 includes/pro/php/block-defaults.php:177 includes/pro/php/block-defaults.php:221 src/fbks-helpers/videoLightboxControls.js:114
+#: includes/pro/php/block-defaults.php:140 includes/pro/php/block-defaults.php:143 includes/pro/php/block-defaults.php:155 includes/pro/php/block-defaults.php:199 src/fbks-helpers/videoLightboxControls.js:114
 msgid "Play Video in Lightbox"
 msgstr ""
 
@@ -3675,76 +3610,68 @@ msgstr ""
 msgid "Play/Pause carousel"
 msgstr ""
 
-#: src/background-video-block/edit.js:787
-msgid "Playback"
-msgstr ""
-
 #: src/carousel-gallery-block/premium.js:340 src/carousel-gallery-block/premium.js:359
 msgid "Playback Control Colors"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:35 src/video-block/premium.js:39 src/video-gallery-block/premium.js:33
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:35 src/video-block/premium.js:39 src/video-gallery-block/premium.js:33
 msgid "Pop"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:698
+#: includes/pro/admin/global-settings.php:699
 msgid "Portrait 2:3"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:703
+#: includes/pro/admin/global-settings.php:704
 msgid "Portrait 3:4"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:851
+#: includes/pro/admin/global-settings.php:852
 msgid "Position"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1524
+#: includes/pro/admin/global-settings.php:1535
 msgid "Position:"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:776
+#: includes/pro/admin/global-settings.php:777
 #, php-format
 msgid "Position: %1$s · Opacity: %2$s"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:383
+#: includes/pro/js/page-media-settings.js:381
 msgid "Post Password"
-msgstr ""
-
-#: src/background-video-block/edit.js:814
-msgid "Poster Image"
 msgstr ""
 
 #: src/fbks-helpers/imageProFeatureNotices.js:7
 msgid "Present images in a different order whenever the gallery loads."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1275
+#: includes/pro/admin/global-settings.php:1286
 msgid "Prevent dragging compatible FolioBlocks images by default."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1266
+#: includes/pro/admin/global-settings.php:1277
 msgid "Prevent right-clicking on compatible FolioBlocks media by default."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:418
+#: includes/pro/js/page-media-settings.js:416
 msgid "Prevent right-clicking on compatible FolioBlocks media on this page."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:434
+#: includes/pro/js/page-media-settings.js:432
 msgid "Prevent visitors from dragging compatible FolioBlocks images on this page."
 msgstr ""
 
-#: src/background-video-block/premium.js:84 src/before-after-block/premium.js:192 src/loupe-block/premium.js:78 src/video-block/premium.js:680 src/video-gallery-block/premium.js:184
+#: src/before-after-block/premium.js:192 src/loupe-block/premium.js:78 src/video-block/premium.js:680 src/video-gallery-block/premium.js:184
 msgid "Prevents visitors from right-clicking."
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:35 src/advanced-media-library/index.js:113
+#: src/advanced-media-library/view-options.js:13
 msgid "Preview"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:789
+#: includes/pro/admin/global-settings.php:790
 msgid "Preview aspect ratio"
 msgstr ""
 
@@ -3768,7 +3695,7 @@ msgstr ""
 msgid "Private Client Proofing Galleries"
 msgstr ""
 
-#: includes/admin/settings-page.php:462 includes/admin/system-info.php:333 includes/pro/admin/global-settings.php:977
+#: includes/admin/settings-page.php:462 includes/admin/system-info.php:331 includes/pro/admin/global-settings.php:979
 msgid "Pro"
 msgstr ""
 
@@ -3796,7 +3723,7 @@ msgstr ""
 msgid "Pro-only blocks: Modular Gallery and Proofing Gallery on Business/Agency plans"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:225 src/image-block/premium.js:1041
+#: includes/pro/php/block-defaults.php:203 src/image-block/premium.js:1041
 msgid "Product Link Behavior"
 msgstr ""
 
@@ -3804,7 +3731,7 @@ msgstr ""
 msgid "Proofing"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278 src/proofing-gallery-block/edit.js:1188
+#: includes/pro/php/block-defaults.php:256 src/proofing-gallery-block/edit.js:1188
 msgid "Proofing Appearance"
 msgstr ""
 
@@ -3824,7 +3751,7 @@ msgstr ""
 msgid "Proofing Gallery"
 msgstr ""
 
-#: includes/admin/settings-page.php:655 includes/pro/php/block-defaults.php:278
+#: includes/admin/settings-page.php:655 includes/pro/php/block-defaults.php:256
 msgid "Proofing Gallery Block"
 msgstr ""
 
@@ -3832,19 +3759,19 @@ msgstr ""
 msgid "Proofing Gallery Block (Pro Only - Business & Agency Plans)"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278 src/proofing-gallery-block/edit.js:1040
+#: includes/pro/php/block-defaults.php:256 src/proofing-gallery-block/edit.js:1040
 msgid "Proofing Gallery Settings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:278
+#: includes/pro/admin/global-settings.php:279
 msgid "Proofing Gallery settings are unavailable."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278 src/proofing-gallery-block/edit.js:1073
+#: includes/pro/php/block-defaults.php:256 src/proofing-gallery-block/edit.js:1073
 msgid "Proofing Options"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278 src/proofing-gallery-block/edit.js:1142
+#: includes/pro/php/block-defaults.php:256 src/proofing-gallery-block/edit.js:1142
 msgid "Proofing Save & Submit Settings"
 msgstr ""
 
@@ -3882,7 +3809,7 @@ msgstr ""
 msgid "Proofing Session: %s"
 msgstr ""
 
-#: folioblocks.php:511 folioblocks.php:512 includes/pro/admin/global-settings.php:1284 includes/pro/admin/proofing-sessions.php:513 includes/pro/php/proofing-gallery.php:295
+#: folioblocks.php:508 folioblocks.php:509 includes/pro/admin/global-settings.php:1295 includes/pro/admin/proofing-sessions.php:513 includes/pro/php/proofing-gallery.php:295
 msgid "Proofing Sessions"
 msgstr ""
 
@@ -3902,7 +3829,7 @@ msgstr ""
 msgid "Proofing workflow on Business/Agency: private client galleries, hearts, color flags, comments, filters, save/continue, submit, email notifications, admin session reports, and PDF export"
 msgstr ""
 
-#: src/fbks-helpers/imageProFeatureNotices.js:92 src/fbks-helpers/specialistProFeatureNotices.js:68 src/video-block/edit.js:1046 src/video-gallery-block/edit.js:703
+#: src/fbks-helpers/imageProFeatureNotices.js:92 src/fbks-helpers/specialistProFeatureNotices.js:55 src/video-block/edit.js:1046 src/video-gallery-block/edit.js:703
 msgid "Protection and Performance"
 msgstr ""
 
@@ -3918,7 +3845,7 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
-#: includes/admin/free-pro.php:414 includes/admin/settings-page.php:767 includes/admin/system-info.php:364
+#: includes/admin/free-pro.php:414 includes/admin/settings-page.php:767 includes/admin/system-info.php:362
 msgid "Quick Links:"
 msgstr ""
 
@@ -3926,7 +3853,7 @@ msgstr ""
 msgid "Randomize Gallery Order"
 msgstr ""
 
-#: includes/admin/free-pro.php:67 includes/admin/free-pro.php:93 includes/admin/free-pro.php:149 includes/admin/free-pro.php:195 includes/admin/free-pro.php:223 includes/pro/php/block-defaults.php:342 src/fbks-helpers/simplePremiumControls.js:81
+#: includes/admin/free-pro.php:67 includes/admin/free-pro.php:93 includes/admin/free-pro.php:149 includes/admin/free-pro.php:195 includes/admin/free-pro.php:223 includes/pro/php/block-defaults.php:320 src/fbks-helpers/simplePremiumControls.js:81
 msgid "Randomize Image Order"
 msgstr ""
 
@@ -3958,7 +3885,7 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1114
+#: includes/pro/admin/global-settings.php:1125
 msgid "Ratings"
 msgstr ""
 
@@ -3966,11 +3893,11 @@ msgstr ""
 msgid "Read stored EXIF metadata."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1062
+#: includes/pro/admin/global-settings.php:1073
 msgid "Read supported embedded one-to-five-star ratings when JPEG images are imported."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1071
+#: includes/pro/admin/global-settings.php:1082
 msgid "Read supported numeric color classes, XMP labels, and Photo Mechanic tagged state."
 msgstr ""
 
@@ -4011,7 +3938,7 @@ msgstr ""
 msgid "Regular"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:827 src/background-video-block/edit.js:746 src/background-video-block/edit.js:859
+#: includes/pro/admin/global-settings.php:828
 msgid "Remove"
 msgstr ""
 
@@ -4019,15 +3946,15 @@ msgstr ""
 msgid "Remove assignment"
 msgstr ""
 
-#: src/advanced-media-library/index.js:465
+#: src/advanced-media-library/index.js:462
 msgid "Remove category"
 msgstr ""
 
-#: src/justified-gallery-block/edit.js:679 src/masonry-gallery-block/edit.js:674
+#: src/justified-gallery-block/edit.js:680 src/masonry-gallery-block/edit.js:675
 msgid "Remove gap between images."
 msgstr ""
 
-#: includes/admin/free-pro.php:147 includes/admin/free-pro.php:193 src/justified-gallery-block/edit.js:674 src/masonry-gallery-block/edit.js:666
+#: includes/admin/free-pro.php:147 includes/admin/free-pro.php:193 src/justified-gallery-block/edit.js:675 src/masonry-gallery-block/edit.js:667
 msgid "Remove Image Gap"
 msgstr ""
 
@@ -4039,11 +3966,11 @@ msgstr ""
 msgid "Remove Product"
 msgstr ""
 
-#: src/advanced-media-library/index.js:466
+#: src/advanced-media-library/index.js:463
 msgid "Remove tag"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:860
+#: includes/pro/admin/global-settings.php:861
 msgid "Repeat"
 msgstr ""
 
@@ -4055,23 +3982,19 @@ msgstr ""
 msgid "Replace Before Image"
 msgstr ""
 
-#: src/background-video-block/edit.js:854 src/image-block/edit.js:1099 src/loupe-block/edit.js:183
+#: src/image-block/edit.js:1099 src/loupe-block/edit.js:183
 msgid "Replace Image"
 msgstr ""
 
-#: src/background-video-block/edit.js:738
-msgid "Replace Video"
-msgstr ""
-
-#: includes/pro/admin/global-settings.php:1021
+#: includes/pro/admin/global-settings.php:1023
 msgid "Replaced the default WordPress Media Library modal with the Advanced Media Library Modal"
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:304
+#: includes/pro/js/page-media-settings.js:302
 msgid "Require a password before visitors can view the page."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:309
+#: includes/pro/js/page-media-settings.js:307
 msgid "Require a password before visitors can view the post."
 msgstr ""
 
@@ -4099,7 +4022,7 @@ msgstr ""
 msgid "Reset this Media Library value to the original value embedded in the image? The image file will not be changed."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:762
+#: includes/pro/php/block-defaults.php:747
 msgid "Reset to plugin defaults"
 msgstr ""
 
@@ -4107,12 +4030,8 @@ msgstr ""
 msgid "Reset…"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:53 src/before-after-block/edit.js:291 src/carousel-gallery-block/edit.js:685 src/grid-gallery-block/edit.js:710 src/image-block/edit.js:1186 src/justified-gallery-block/edit.js:629 src/loupe-block/edit.js:240 src/masonry-gallery-block/edit.js:624
+#: includes/pro/php/block-defaults.php:31 src/before-after-block/edit.js:291 src/carousel-gallery-block/edit.js:685 src/grid-gallery-block/edit.js:711 src/image-block/edit.js:1186 src/justified-gallery-block/edit.js:630 src/loupe-block/edit.js:240 src/masonry-gallery-block/edit.js:625
 msgid "Resolution"
-msgstr ""
-
-#: src/fbks-helpers/specialistProFeatureNotices.js:43
-msgid "Responsive Background Video Controls"
 msgstr ""
 
 #: includes/admin/free-pro.php:14 includes/admin/free-pro.php:30 includes/admin/free-pro.php:59 includes/admin/free-pro.php:88 includes/admin/free-pro.php:117 includes/admin/free-pro.php:142 includes/admin/free-pro.php:173 includes/admin/free-pro.php:188 includes/admin/free-pro.php:219 includes/admin/free-pro.php:275 includes/admin/free-pro.php:298
@@ -4131,12 +4050,16 @@ msgstr ""
 msgid "Responsive Pro controls for gaps, sizing, focal points, and per-device layout tuning"
 msgstr ""
 
-#: folioblocks.php:625 includes/pro/admin/global-settings.php:1080
+#: folioblocks.php:622 includes/pro/admin/global-settings.php:1091
 msgid "Resume Scan"
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:334 src/advanced-media-library/index.js:589 src/advanced-media-library/index.js:615 src/advanced-media-library/index.js:764 src/advanced-media-library/organization.js:251
+#: src/advanced-media-library/editor-picker.js:326 src/advanced-media-library/index.js:589 src/advanced-media-library/index.js:615 src/advanced-media-library/index.js:764 src/advanced-media-library/organization.js:251
 msgid "Retry"
+msgstr ""
+
+#: src/advanced-media-library/inline-uploader.js:208
+msgid "Retry assignment"
 msgstr ""
 
 #: includes/pro/admin/proofing-admin-bar.php:258 includes/pro/admin/proofing-sessions.php:550 includes/pro/php/media-metadata.php:69
@@ -4152,11 +4075,11 @@ msgstr ""
 msgid "Review the session: %s"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:256 includes/pro/php/block-defaults.php:404 includes/pro/php/block-defaults.php:447 includes/pro/php/block-defaults.php:450 includes/pro/php/block-defaults.php:453 src/before-after-block/premium.js:83 src/carousel-gallery-block/premium.js:211 src/carousel-gallery-block/premium.js:280 src/fbks-helpers/filteringPremiumControls.js:172 src/filmstrip-gallery-block/edit.js:1196 src/proofing-gallery-block/edit.js:193
+#: includes/pro/php/block-defaults.php:20 includes/pro/php/block-defaults.php:234 includes/pro/php/block-defaults.php:390 includes/pro/php/block-defaults.php:433 includes/pro/php/block-defaults.php:436 includes/pro/php/block-defaults.php:439 src/before-after-block/premium.js:83 src/carousel-gallery-block/premium.js:211 src/carousel-gallery-block/premium.js:280 src/fbks-helpers/filteringPremiumControls.js:152 src/filmstrip-gallery-block/edit.js:1196 src/proofing-gallery-block/edit.js:193
 msgid "Right"
 msgstr ""
 
-#: src/justified-gallery-block/edit.js:604 src/justified-gallery-block/edit.js:654
+#: src/justified-gallery-block/edit.js:605 src/justified-gallery-block/edit.js:655
 msgid "Row Height"
 msgstr ""
 
@@ -4176,7 +4099,7 @@ msgstr ""
 msgid "Save & Submit Button Alignment"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:278
+#: includes/pro/php/block-defaults.php:256
 msgid "Save & Submit Button Colors"
 msgstr ""
 
@@ -4192,19 +4115,19 @@ msgstr ""
 msgid "Save Button"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1363
+#: includes/pro/admin/global-settings.php:1374
 msgid "Save each watermark with a name that will appear in block editor select controls. One saved watermark can be marked as the default. Gallery blocks will decide where the watermark appears."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1403
+#: includes/pro/admin/global-settings.php:1414
 msgid "Save Settings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:880
+#: includes/pro/admin/global-settings.php:881
 msgid "Save Watermark"
 msgstr ""
 
-#: folioblocks.php:619 includes/pro/admin/global-settings.php:334
+#: folioblocks.php:616 includes/pro/admin/global-settings.php:335
 msgid "Saved"
 msgstr ""
 
@@ -4212,45 +4135,45 @@ msgstr ""
 msgid "Saved palette"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1296
+#: includes/pro/admin/global-settings.php:1307
 msgid "Saved Session Retention"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:349
+#: includes/pro/admin/global-settings.php:232 includes/pro/admin/global-settings.php:242 src/advanced-media-library/index.js:346
 msgid "Saved."
 msgstr ""
 
-#: folioblocks.php:621
+#: folioblocks.php:618
 msgid "Saving watermark…"
 msgstr ""
 
-#: folioblocks.php:618
+#: folioblocks.php:615
 msgid "Saving…"
 msgstr ""
 
-#: folioblocks.php:626
+#: folioblocks.php:623
 msgid "Scan Again"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:447
+#: includes/pro/admin/global-settings.php:448
 #, php-format
 msgid "Scan complete: %1$d imported, %2$d already scanned, %3$d failed."
 msgstr ""
 
-#: folioblocks.php:624 includes/pro/admin/global-settings.php:1080
+#: folioblocks.php:621 includes/pro/admin/global-settings.php:1091
 msgid "Scan Existing Media"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:454
+#: includes/pro/admin/global-settings.php:455
 msgid "Scan JPEG images already in the Media Library without changing image files or existing Library edits."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:434
+#: includes/pro/admin/global-settings.php:435
 #, php-format
 msgid "Scanned %1$d of %2$d JPEG images."
 msgstr ""
 
-#: folioblocks.php:627
+#: folioblocks.php:624
 msgid "Scanning…"
 msgstr ""
 
@@ -4274,7 +4197,7 @@ msgstr ""
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:303 src/advanced-media-library/editor-picker.js:414
+#: includes/pro/php/media-metadata.php:66 src/advanced-media-library/editor-picker.js:277 src/advanced-media-library/editor-picker.js:400
 msgid "Select"
 msgstr ""
 
@@ -4282,7 +4205,7 @@ msgstr ""
 msgid "Select a video"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:299
+#: includes/pro/admin/global-settings.php:300
 msgid "Select a watermark image before saving."
 msgstr ""
 
@@ -4298,11 +4221,11 @@ msgstr ""
 msgid "Select Before Image"
 msgstr ""
 
-#: src/background-video-block/edit.js:855 src/image-block/edit.js:1535 src/image-block/edit.js:1678 src/image-row/edit.js:53 src/image-stack/edit.js:54 src/image-stack/edit.js:88
+#: src/image-block/edit.js:1535 src/image-block/edit.js:1678 src/image-row/edit.js:53 src/image-stack/edit.js:54 src/image-stack/edit.js:88
 msgid "Select Image"
 msgstr ""
 
-#: src/carousel-gallery-block/edit.js:659 src/filmstrip-gallery-block/edit.js:465 src/grid-gallery-block/edit.js:679 src/justified-gallery-block/edit.js:592 src/masonry-gallery-block/edit.js:591
+#: src/carousel-gallery-block/edit.js:659 src/filmstrip-gallery-block/edit.js:465 src/grid-gallery-block/edit.js:680 src/justified-gallery-block/edit.js:593 src/masonry-gallery-block/edit.js:592
 msgid "Select Images"
 msgstr ""
 
@@ -4322,7 +4245,7 @@ msgstr ""
 msgid "Select or upload an image to use with the loupe effect."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:400
+#: src/fbks-helpers/filteringPremiumControls.js:384
 msgid "Select the font’s weight and style (matches WordPress Typography → Appearance)."
 msgstr ""
 
@@ -4330,7 +4253,7 @@ msgstr ""
 msgid "Select the size of the main gallery image."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:53 src/before-after-block/edit.js:295 src/carousel-gallery-block/edit.js:702 src/grid-gallery-block/edit.js:727 src/justified-gallery-block/edit.js:648 src/loupe-block/edit.js:256 src/masonry-gallery-block/edit.js:650
+#: includes/pro/php/block-defaults.php:31 src/before-after-block/edit.js:295 src/carousel-gallery-block/edit.js:702 src/grid-gallery-block/edit.js:728 src/justified-gallery-block/edit.js:649 src/loupe-block/edit.js:256 src/masonry-gallery-block/edit.js:651
 msgid "Select the size of the source image."
 msgstr ""
 
@@ -4342,24 +4265,12 @@ msgstr ""
 msgid "Select two images for Before & After Block. For best results, use images with the same dimensions (width and height)."
 msgstr ""
 
-#: src/background-video-block/edit.js:739
-msgid "Select Video"
-msgstr ""
-
 #: src/filmstrip-gallery-block/edit.js:486 src/filmstrip-gallery-block/render.php:1022
 msgid "Selected gallery image"
 msgstr ""
 
 #: includes/pro/admin/proofing-sessions.php:523 includes/pro/admin/proofing-sessions.php:546
 msgid "Selections"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:31
-msgid "Self-hosted"
-msgstr ""
-
-#: src/background-video-block/edit.js:688
-msgid "Self-Hosted"
 msgstr ""
 
 #: src/video-block/edit.js:691
@@ -4370,7 +4281,7 @@ msgstr ""
 msgid "Semi Bold"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1313
+#: includes/pro/admin/global-settings.php:1324
 msgid "Send an email to the site admin account when a Proofing Session is submitted."
 msgstr ""
 
@@ -4378,7 +4289,7 @@ msgstr ""
 msgid "Send email to the site admin when the client has submitted the session on the Proofing Gallery."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:191
+#: src/fbks-helpers/filteringPremiumControls.js:171
 msgid "Separate categories with commas"
 msgstr ""
 
@@ -4401,7 +4312,7 @@ msgstr ""
 msgid "Set a gallery password before creating the proofing gallery."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:155
+#: src/fbks-helpers/filteringPremiumControls.js:135
 msgid "Set alignment of the filter bar."
 msgstr ""
 
@@ -4445,15 +4356,15 @@ msgstr ""
 msgid "Set flag color"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:75
+#: includes/pro/php/block-defaults.php:53
 msgid "Set Image border color."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:77
+#: includes/pro/php/block-defaults.php:55
 msgid "Set Image border radius."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:76
+#: includes/pro/php/block-defaults.php:54
 msgid "Set Image border width."
 msgstr ""
 
@@ -4467,10 +4378,6 @@ msgstr ""
 
 #: includes/admin/free-pro.php:58
 msgid "Set Image Resolution on Slides"
-msgstr ""
-
-#: src/fbks-helpers/specialistProFeatureNotices.js:49
-msgid "Set independent desktop, tablet, and mobile heights."
 msgstr ""
 
 #: includes/admin/free-pro.php:175
@@ -4497,19 +4404,19 @@ msgstr ""
 msgid "Set the background color and opacity for Before & After labels."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:97
+#: includes/pro/php/block-defaults.php:75
 msgid "Set the background color for the overlay."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:102
+#: includes/pro/php/block-defaults.php:80
 msgid "Set the border color for the thumbnail."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:101
+#: includes/pro/php/block-defaults.php:79
 msgid "Set the border radius for the thumbnail."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:100
+#: includes/pro/php/block-defaults.php:78
 msgid "Set the border width for the thumbnail."
 msgstr ""
 
@@ -4521,15 +4428,11 @@ msgstr ""
 msgid "Set the client email address and gallery password in Client Settings."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:43 src/background-video-block/edit.js:884
-msgid "Set the color for the Overlay."
-msgstr ""
-
 #: includes/pro/php/block-defaults.php:18
 msgid "Set the color of the slider handle and line."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:112 src/loupe-block/edit.js:270
+#: includes/pro/php/block-defaults.php:90 src/loupe-block/edit.js:270
 msgid "Set the desired strength of the magnification effect."
 msgstr ""
 
@@ -4537,35 +4440,27 @@ msgstr ""
 msgid "Set the destination on this Image Block."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:59
+#: includes/pro/php/block-defaults.php:37
 msgid "Set the download icon background color."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:58
+#: includes/pro/php/block-defaults.php:36
 msgid "Set the download icon color."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:34 includes/pro/php/block-defaults.php:35 includes/pro/php/block-defaults.php:36 src/background-video-block/premium.js:114
-msgid "Set the height (vh) for this screen size."
 msgstr ""
 
 #: src/carousel-gallery-block/premium.js:260
 msgid "Set the horizontal alignment of carousel controls."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:44 src/background-video-block/edit.js:893
-msgid "Set the level of opacity for the Overlay."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:340 src/grid-gallery-block/edit.js:693 src/masonry-gallery-block/edit.js:603 src/video-gallery-block/edit.js:460
+#: includes/pro/php/block-defaults.php:318 src/grid-gallery-block/edit.js:694 src/masonry-gallery-block/edit.js:604 src/video-gallery-block/edit.js:460
 msgid "Set the number of columns for this screen size."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:326
+#: includes/pro/js/page-media-settings.js:324
 msgid "Set the password in the Proofing Gallery block settings."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:323 src/justified-gallery-block/edit.js:612 src/justified-gallery-block/edit.js:665
+#: includes/pro/php/block-defaults.php:301 src/justified-gallery-block/edit.js:613 src/justified-gallery-block/edit.js:666
 msgid "Set the preferred row height. Rows adjust as needed to fill the gallery width."
 msgstr ""
 
@@ -4573,7 +4468,7 @@ msgstr ""
 msgid "Set the slider handle starting position."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:307 includes/pro/php/block-defaults.php:325 includes/pro/php/block-defaults.php:369 src/fbks-helpers/responsiveGapPremiumControl.js:35 src/fbks-helpers/responsiveGapPremiumControl.js:63 src/modular-gallery-block/edit.js:941 src/modular-gallery-block/edit.js:987
+#: includes/pro/php/block-defaults.php:285 includes/pro/php/block-defaults.php:303 includes/pro/php/block-defaults.php:355 src/fbks-helpers/responsiveGapPremiumControl.js:35 src/fbks-helpers/responsiveGapPremiumControl.js:63 src/modular-gallery-block/edit.js:941 src/modular-gallery-block/edit.js:987
 msgid "Set the space between gallery images."
 msgstr ""
 
@@ -4581,7 +4476,7 @@ msgstr ""
 msgid "Set the space between video thumbnails."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1243
+#: includes/pro/admin/global-settings.php:1254
 msgid "Set the starting Page/Post Settings for newly added compatible FolioBlocks content."
 msgstr ""
 
@@ -4589,7 +4484,7 @@ msgstr ""
 msgid "Set the text color for Before & After labels."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:99
+#: includes/pro/php/block-defaults.php:77
 msgid "Set the text color for the overlay."
 msgstr ""
 
@@ -4601,7 +4496,7 @@ msgstr ""
 msgid "Set Thumbnail Resolution & Aspect Ratio"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:87 src/video-gallery-block/edit.js:513
+#: includes/pro/php/block-defaults.php:65 src/video-gallery-block/edit.js:513
 msgid "Set thumbnail resolution."
 msgstr ""
 
@@ -4609,7 +4504,7 @@ msgstr ""
 msgid "Set Video Link"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88 src/video-block/edit.js:827
+#: includes/pro/php/block-defaults.php:66 src/video-block/edit.js:827
 msgid "Set video Thumbnail aspect ratio."
 msgstr ""
 
@@ -4625,7 +4520,7 @@ msgstr ""
 msgid "Sets the default WooCommerce product action for this gallery. Individual images can override this setting."
 msgstr ""
 
-#: folioblocks.php:521 folioblocks.php:522 folioblocks.php:672 includes/pro/admin/global-settings.php:977
+#: folioblocks.php:518 folioblocks.php:519 folioblocks.php:669 includes/pro/admin/global-settings.php:979
 msgid "Settings"
 msgstr ""
 
@@ -4633,7 +4528,7 @@ msgstr ""
 msgid "Settings for reusable watermarks, social sharing sources, and proofing behavior"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:113 src/proofing-gallery-block/edit.js:381
+#: includes/pro/php/block-defaults.php:91 src/proofing-gallery-block/edit.js:381
 msgid "Shape"
 msgstr ""
 
@@ -4658,11 +4553,11 @@ msgstr ""
 msgid "Show Comment icon for image-specific client notes."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:57
+#: includes/pro/php/block-defaults.php:35
 msgid "Show Download Icon on Hover"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:231 src/fbks-helpers/imageClickActionPremiumControls.js:48 src/fbks-helpers/imageHoverActionPremiumControls.js:152 src/image-block/premium.js:659
+#: includes/pro/php/block-defaults.php:40 includes/pro/php/block-defaults.php:45 includes/pro/php/block-defaults.php:209 src/fbks-helpers/imageClickActionPremiumControls.js:48 src/fbks-helpers/imageHoverActionPremiumControls.js:152 src/image-block/premium.js:659
 msgid "Show EXIF Data"
 msgstr ""
 
@@ -4670,7 +4565,7 @@ msgstr ""
 msgid "Show Flag icon so clients can assign a color status to images."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1103
+#: includes/pro/admin/global-settings.php:1114
 msgid "Show FolioBlocks Metadata"
 msgstr ""
 
@@ -4678,7 +4573,7 @@ msgstr ""
 msgid "Show Heart icon so clients can mark images they like."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:230 src/fbks-helpers/imageClickActionPremiumControls.js:44 src/fbks-helpers/imageHoverActionPremiumControls.js:148 src/image-block/premium.js:658
+#: includes/pro/php/block-defaults.php:40 includes/pro/php/block-defaults.php:45 includes/pro/php/block-defaults.php:208 src/fbks-helpers/imageClickActionPremiumControls.js:44 src/fbks-helpers/imageHoverActionPremiumControls.js:148 src/image-block/premium.js:658
 msgid "Show Image Caption"
 msgstr ""
 
@@ -4686,7 +4581,7 @@ msgstr ""
 msgid "Show Image Caption & EXIF Data"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62
+#: includes/pro/php/block-defaults.php:40
 msgid "Show Image Caption + EXIF Data"
 msgstr ""
 
@@ -4694,7 +4589,7 @@ msgstr ""
 msgid "Show Image Counter"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62 includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:229 src/fbks-helpers/imageClickActionPremiumControls.js:40 src/fbks-helpers/imageHoverActionPremiumControls.js:144 src/image-block/premium.js:657
+#: includes/pro/php/block-defaults.php:40 includes/pro/php/block-defaults.php:45 includes/pro/php/block-defaults.php:207 src/fbks-helpers/imageClickActionPremiumControls.js:40 src/fbks-helpers/imageHoverActionPremiumControls.js:144 src/image-block/premium.js:657
 msgid "Show Image Title"
 msgstr ""
 
@@ -4706,15 +4601,15 @@ msgstr ""
 msgid "Show Image Title & EXIF Data"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62
+#: includes/pro/php/block-defaults.php:40
 msgid "Show Image Title + Caption"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62
+#: includes/pro/php/block-defaults.php:40
 msgid "Show Image Title + Caption + EXIF Data"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:62
+#: includes/pro/php/block-defaults.php:40
 msgid "Show Image Title + EXIF Data"
 msgstr ""
 
@@ -4726,27 +4621,27 @@ msgstr ""
 msgid "Show labels"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:226 includes/pro/php/block-defaults.php:233 includes/pro/php/block-defaults.php:494 src/fbks-helpers/imageClickActionPremiumControls.js:78 src/fbks-helpers/imageHoverActionPremiumControls.js:160 src/image-block/premium.js:683
+#: includes/pro/php/block-defaults.php:204 includes/pro/php/block-defaults.php:211 includes/pro/php/block-defaults.php:480 src/fbks-helpers/imageClickActionPremiumControls.js:78 src/fbks-helpers/imageHoverActionPremiumControls.js:160 src/image-block/premium.js:683
 msgid "Show Product Info"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:236
+#: includes/pro/php/block-defaults.php:214
 msgid "Show Product Price"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1321
+#: includes/pro/admin/global-settings.php:1332
 msgid "Show Proofing Status Component in the Admin bar"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1104
+#: includes/pro/admin/global-settings.php:1115
 msgid "Show ratings, color classes, and supported EXIF data in attachment details."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:67 includes/pro/php/block-defaults.php:234 includes/pro/php/block-defaults.php:465 src/fbks-helpers/imageClickActionPremiumControls.js:71 src/fbks-helpers/imageHoverActionPremiumControls.js:165
+#: includes/pro/php/block-defaults.php:45 includes/pro/php/block-defaults.php:212 includes/pro/php/block-defaults.php:451 src/fbks-helpers/imageClickActionPremiumControls.js:71 src/fbks-helpers/imageHoverActionPremiumControls.js:165
 msgid "Show Social Media"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1012
+#: includes/pro/admin/global-settings.php:1014
 msgid "Show the Advanced library in the WordPress Media menu to browse files by category and tag."
 msgstr ""
 
@@ -4758,11 +4653,11 @@ msgstr ""
 msgid "Show the current image number and total image count in gallery lightboxes."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:236
+#: includes/pro/php/block-defaults.php:214
 msgid "Show the product price with product information in the overlay."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:167 includes/pro/php/block-defaults.php:232 src/fbks-helpers/imageHoverActionPremiumControls.js:157
+#: includes/pro/php/block-defaults.php:145 includes/pro/php/block-defaults.php:210 src/fbks-helpers/imageHoverActionPremiumControls.js:157
 msgid "Show Video Play Button"
 msgstr ""
 
@@ -4778,15 +4673,15 @@ msgstr ""
 msgid "Shutter Speed"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:264 src/proofing-gallery-block/edit.js:1102
+#: includes/pro/php/block-defaults.php:242 src/proofing-gallery-block/edit.js:1102
 msgid "Simple"
 msgstr ""
 
-#: includes/admin/free-pro.php:381 includes/pro/admin/global-settings.php:862
+#: includes/admin/free-pro.php:381 includes/pro/admin/global-settings.php:863
 msgid "Single"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:841
+#: includes/pro/admin/global-settings.php:842
 msgid "Size (% of short edge)"
 msgstr ""
 
@@ -4794,15 +4689,11 @@ msgstr ""
 msgid "Size & Spacing"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:592 src/background-video-block/edit.js:608
-msgid "Sizing & Focal Point"
-msgstr ""
-
 #: includes/admin/free-pro.php:46
 msgid "Slide Borders & Rounded Corners"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:94 src/fbks-helpers/imageHoverActionPremiumControls.js:45 src/video-block/premium.js:48 src/video-gallery-block/premium.js:42
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:72 src/fbks-helpers/imageHoverActionPremiumControls.js:45 src/video-block/premium.js:48 src/video-gallery-block/premium.js:42
 msgid "Slide Down"
 msgstr ""
 
@@ -4810,15 +4701,15 @@ msgstr ""
 msgid "Slide Drop Shadows: Subtle, Soft, Elevated, and Dramatic"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:94 src/fbks-helpers/imageHoverActionPremiumControls.js:46 src/video-block/premium.js:49 src/video-gallery-block/premium.js:43
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:72 src/fbks-helpers/imageHoverActionPremiumControls.js:46 src/video-block/premium.js:49 src/video-gallery-block/premium.js:43
 msgid "Slide Left"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:94 src/fbks-helpers/imageHoverActionPremiumControls.js:47 src/video-block/premium.js:50 src/video-gallery-block/premium.js:44
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:72 src/fbks-helpers/imageHoverActionPremiumControls.js:47 src/video-block/premium.js:50 src/video-gallery-block/premium.js:44
 msgid "Slide Right"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:66 includes/pro/php/block-defaults.php:94 src/fbks-helpers/imageHoverActionPremiumControls.js:44 src/video-block/premium.js:47 src/video-gallery-block/premium.js:41
+#: includes/pro/php/block-defaults.php:44 includes/pro/php/block-defaults.php:72 src/fbks-helpers/imageHoverActionPremiumControls.js:44 src/video-block/premium.js:47 src/video-gallery-block/premium.js:41
 msgid "Slide Up"
 msgstr ""
 
@@ -4846,15 +4737,15 @@ msgstr ""
 msgid "Slider Settings"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1331
+#: includes/pro/admin/global-settings.php:1342
 msgid "Social Sharing"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:268
+#: includes/pro/admin/global-settings.php:269
 msgid "Social Sharing settings are unavailable."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:95
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:81 src/fbks-helpers/ImageStyleControl.js:95
 msgid "Soft"
 msgstr ""
 
@@ -4878,7 +4769,7 @@ msgstr ""
 msgid "Sorry, you are not allowed to perform this action."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:563
+#: includes/pro/admin/global-settings.php:564
 msgid "Sorry, you are not allowed to scan the Media Library."
 msgstr ""
 
@@ -4886,11 +4777,11 @@ msgstr ""
 msgid "Sorry, you are not allowed to update these settings."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:693 includes/pro/php/block-defaults.php:113 src/loupe-block/premium.js:32
+#: includes/pro/admin/global-settings.php:694 includes/pro/php/block-defaults.php:91 src/loupe-block/premium.js:32
 msgid "Square"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:366 src/modular-gallery-block/edit.js:965
+#: includes/pro/php/block-defaults.php:352 src/modular-gallery-block/edit.js:965
 msgid "Stack all images vertically on mobile devices."
 msgstr ""
 
@@ -4906,7 +4797,7 @@ msgstr ""
 msgid "Star Rating"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1162
+#: includes/pro/admin/global-settings.php:1173
 msgid "Star Ratings"
 msgstr ""
 
@@ -4922,7 +4813,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:819
+#: includes/pro/admin/global-settings.php:820
 msgid "Studio White Logo"
 msgstr ""
 
@@ -4950,11 +4841,11 @@ msgstr ""
 msgid "Submitted Selections"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1302
+#: includes/pro/admin/global-settings.php:1313
 msgid "Submitted Session Retention"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:78 includes/pro/php/block-defaults.php:103 src/fbks-helpers/ImageStyleControl.js:94
+#: includes/pro/php/block-defaults.php:56 includes/pro/php/block-defaults.php:81 src/fbks-helpers/ImageStyleControl.js:94
 msgid "Subtle"
 msgstr ""
 
@@ -5014,56 +4905,50 @@ msgstr ""
 msgid "Syncing…"
 msgstr ""
 
-#: folioblocks.php:551
+#: folioblocks.php:548
 msgid "System Info"
 msgstr ""
 
-#: folioblocks.php:550 includes/admin/system-info.php:335
+#: folioblocks.php:547 includes/admin/system-info.php:333
 msgid "System Information"
 msgstr ""
 
-#: includes/admin/system-info.php:341
+#: includes/admin/system-info.php:339
 msgid "System Report"
 msgstr ""
 
-#: src/fbks-helpers/ResponsiveHeightRangeControl.js:38 src/fbks-helpers/ResponsiveRangeControl.js:32
+#: src/fbks-helpers/ResponsiveRangeControl.js:32
 msgid "Tablet"
-msgstr ""
-
-#: src/background-video-block/edit.js:626 src/background-video-block/edit.js:645 src/background-video-block/edit.js:664
-msgid "Tablet and mobile inherit this value."
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:38
-msgid "Tablet focal point X (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:41
-msgid "Tablet focal point Y (%)"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:35
-msgid "Tablet height (vh)"
 msgstr ""
 
 #: src/advanced-media-library/organization.js:520
 msgid "Tag"
 msgstr ""
 
-#: src/advanced-media-library/index.js:536
+#: src/advanced-media-library/inline-uploader.js:194
+#, php-format
+msgid "Tag uploaded files with %s"
+msgstr ""
+
+#: src/advanced-media-library/inline-uploader.js:220
+#, php-format
+msgid "Tag: %1$s (%2$d failed)"
+msgstr ""
+
+#: src/advanced-media-library/index.js:533
 #, php-format
 msgid "Tag: %s ×"
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:142 src/advanced-media-library/index.js:492 src/advanced-media-library/organization.js:41
+#: src/advanced-media-library/editor-picker.js:140 src/advanced-media-library/index.js:489 src/advanced-media-library/organization.js:41 src/fbks-helpers/GalleryFilterImportControl.js:205
 msgid "Tags"
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:143
+#: includes/pro/php/media-library-organization.php:152
 msgid "Tags cannot have parent terms."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:546 src/fbks-helpers/filteringPremiumControls.js:569 src/fbks-helpers/imageHoverActionPremiumControls.js:411 src/proofing-gallery-block/edit.js:372 src/video-block/premium.js:325 src/video-gallery-block/premium.js:416
+#: src/fbks-helpers/filteringPremiumControls.js:530 src/fbks-helpers/filteringPremiumControls.js:553 src/fbks-helpers/imageHoverActionPremiumControls.js:411 src/proofing-gallery-block/edit.js:372 src/video-block/premium.js:325 src/video-gallery-block/premium.js:416
 msgid "Text"
 msgstr ""
 
@@ -5079,7 +4964,7 @@ msgstr ""
 msgid "Thank you for purchasing FolioBlocks Pro. FolioBlocks is purpose-built for the WordPress block editor and Site Editor, giving you the tools to create beautiful photo and video galleries directly in your pages, posts, and templates."
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:213
+#: includes/pro/php/media-library-organization.php:222
 msgid "The assignment could not be saved. Refresh and retry."
 msgstr ""
 
@@ -5095,7 +4980,7 @@ msgstr ""
 msgid "The gallery password is incorrect."
 msgstr ""
 
-#: folioblocks.php:628
+#: folioblocks.php:625
 msgid "The Media Library scan could not continue. Please try again."
 msgstr ""
 
@@ -5107,11 +4992,11 @@ msgstr ""
 msgid "The original attachment file could not be read."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1228
+#: includes/pro/admin/global-settings.php:1239
 msgid "The values 1–8 never move. Changing a color or label only changes how that stored number appears in FolioBlocks."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:114
+#: includes/pro/php/block-defaults.php:92
 msgid "Theme"
 msgstr ""
 
@@ -5119,19 +5004,23 @@ msgstr ""
 msgid "Theme Default"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:604
+#: includes/pro/admin/global-settings.php:605
 msgid "There is no Media Library scan to resume."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1249
+#: includes/pro/admin/global-settings.php:1260
 msgid "These defaults can be overridden on each page or post and do not change existing FolioBlocks content."
+msgstr ""
+
+#: src/fbks-helpers/GalleryFilterImportControl.js:164
+msgid "These filters are already assigned."
 msgstr ""
 
 #: src/fbks-helpers/overlayTypographyControls.js:44
 msgid "Thin"
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:142 includes/pro/php/media-library-organization.php:144 includes/pro/php/media-library-organization.php:169
+#: includes/pro/php/media-library-organization.php:151 includes/pro/php/media-library-organization.php:153 includes/pro/php/media-library-organization.php:178
 msgid "This category or tag no longer exists."
 msgstr ""
 
@@ -5139,7 +5028,7 @@ msgstr ""
 msgid "This content is password-protected. To view it, please enter the password below."
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:189
+#: includes/pro/php/media-library-organization.php:198
 msgid "This file is unavailable or cannot be edited."
 msgstr ""
 
@@ -5151,11 +5040,11 @@ msgstr ""
 msgid "Threads"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:55 src/fbks-helpers/imageClickActionPremiumControls.js:207 src/fbks-helpers/imageSizeOptions.js:3 src/fbks-helpers/videoLightboxControls.js:146 src/image-block/premium.js:523
+#: includes/pro/php/block-defaults.php:33 src/fbks-helpers/imageClickActionPremiumControls.js:207 src/fbks-helpers/imageSizeOptions.js:3 src/fbks-helpers/videoLightboxControls.js:146 src/image-block/premium.js:523
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:88
+#: includes/pro/php/block-defaults.php:66
 msgid "Thumbnail aspect ratio"
 msgstr ""
 
@@ -5171,15 +5060,15 @@ msgstr ""
 msgid "Thumbnail Position"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:87 src/video-block/edit.js:808 src/video-gallery-block/edit.js:509
+#: includes/pro/php/block-defaults.php:65 src/video-block/edit.js:808 src/video-gallery-block/edit.js:509
 msgid "Thumbnail Resolution"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:863
+#: includes/pro/admin/global-settings.php:864
 msgid "Tiled"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:36 src/video-block/premium.js:40 src/video-gallery-block/premium.js:34
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:36 src/video-block/premium.js:40 src/video-gallery-block/premium.js:34
 msgid "Tilt"
 msgstr ""
 
@@ -5191,7 +5080,7 @@ msgstr ""
 msgid "Time between automatic slide transitions."
 msgstr ""
 
-#: src/advanced-media-library/editor-picker.js:28 src/advanced-media-library/index.js:100
+#: src/advanced-media-library/editor-picker.js:29 src/advanced-media-library/index.js:100
 msgid "Title"
 msgstr ""
 
@@ -5203,11 +5092,11 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:677 includes/pro/admin/global-settings.php:1453
+#: includes/pro/admin/global-settings.php:678 includes/pro/admin/global-settings.php:1464
 msgid "Top Left"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:678 includes/pro/admin/global-settings.php:1454
+#: includes/pro/admin/global-settings.php:679 includes/pro/admin/global-settings.php:1465
 msgid "Top Right"
 msgstr ""
 
@@ -5231,7 +5120,7 @@ msgstr ""
 msgid "Typical Alt"
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:429
+#: src/fbks-helpers/filteringPremiumControls.js:413
 msgid "Typography"
 msgstr ""
 
@@ -5255,7 +5144,7 @@ msgstr ""
 msgid "Unknown page"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:331
+#: includes/pro/admin/global-settings.php:332
 msgid "Unknown settings section."
 msgstr ""
 
@@ -5267,7 +5156,7 @@ msgstr ""
 msgid "Unrated"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1174
+#: includes/pro/admin/global-settings.php:1185
 msgid "Unrated Label"
 msgstr ""
 
@@ -5303,12 +5192,8 @@ msgstr ""
 msgid "Upgrade Today"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:826
+#: includes/pro/admin/global-settings.php:827
 msgid "Upload / Select Image"
-msgstr ""
-
-#: src/background-video-block/edit.js:959
-msgid "Upload a video, select one from your media library, or insert a URL (including Vimeo)."
 msgstr ""
 
 #: src/proofing-gallery-block/edit.js:1222
@@ -5323,19 +5208,19 @@ msgstr ""
 msgid "Upload or select images to create a Filmstrip Gallery."
 msgstr ""
 
-#: src/grid-gallery-block/edit.js:924
+#: src/grid-gallery-block/edit.js:925
 msgid "Upload or select images to create a Grid Gallery."
 msgstr ""
 
-#: src/justified-gallery-block/edit.js:848
+#: src/justified-gallery-block/edit.js:849
 msgid "Upload or select images to create a Justified Gallery."
 msgstr ""
 
-#: src/masonry-gallery-block/edit.js:866
+#: src/masonry-gallery-block/edit.js:867
 msgid "Upload or select images to create a Masonry Gallery."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1636
+#: includes/pro/admin/global-settings.php:1647
 msgid "Upload or Select Watermark Image"
 msgstr ""
 
@@ -5347,7 +5232,7 @@ msgstr ""
 msgid "Upload, select from media library, or insert from URL."
 msgstr ""
 
-#: src/advanced-media-library/view-options.js:13
+#: src/advanced-media-library/view-options.js:20
 msgid "Uploaded"
 msgstr ""
 
@@ -5360,11 +5245,11 @@ msgstr ""
 msgid "Use a light or dark loupe frame."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:830
+#: includes/pro/admin/global-settings.php:831
 msgid "Use a transparent PNG or WebP where possible. Accepts the image formats allowed by your WordPress Media Library; SVG uploads are not supported by default unless your site explicitly enables them."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1020
+#: includes/pro/admin/global-settings.php:1022
 msgid "Use Advanced Media Library in FolioBlock's blocks"
 msgstr ""
 
@@ -5384,7 +5269,7 @@ msgstr ""
 msgid "Use this video"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1637
+#: includes/pro/admin/global-settings.php:1648
 msgid "Use Watermark"
 msgstr ""
 
@@ -5396,7 +5281,7 @@ msgstr ""
 msgid "Uses fonts from your theme's Global Styles."
 msgstr ""
 
-#: src/fbks-helpers/filteringPremiumControls.js:315
+#: src/fbks-helpers/filteringPremiumControls.js:299
 msgid "Uses fonts from your theme’s Global Styles."
 msgstr ""
 
@@ -5405,7 +5290,7 @@ msgstr ""
 msgid "v%s"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1204
+#: includes/pro/admin/global-settings.php:1215
 msgid "Value"
 msgstr ""
 
@@ -5413,7 +5298,7 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: includes/admin/free-pro.php:363 includes/admin/settings-page.php:459 includes/admin/system-info.php:327 includes/pro/admin/global-settings.php:974 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
+#: includes/admin/free-pro.php:363 includes/admin/settings-page.php:459 includes/admin/system-info.php:325 includes/pro/admin/global-settings.php:976 includes/pro/admin/proofing-sessions.php:685 includes/pro/admin/proofing-sessions.php:695
 #, php-format
 msgid "Version %s"
 msgstr ""
@@ -5426,7 +5311,7 @@ msgstr ""
 msgid "Vertical Padding"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:436 src/carousel-gallery-block/edit.js:722
+#: includes/pro/php/block-defaults.php:422 src/carousel-gallery-block/edit.js:722
 msgid "Vertical Priority on Mobile"
 msgstr ""
 
@@ -5442,27 +5327,27 @@ msgstr ""
 msgid "Video + Info"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:402 src/video-block/premium.js:142 src/video-gallery-block/premium.js:235
+#: includes/pro/php/block-defaults.php:388 src/video-block/premium.js:142 src/video-gallery-block/premium.js:235
 msgid "Video + Product Info"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:90
+#: includes/pro/php/block-defaults.php:68
 msgid "Video and info"
 msgstr ""
 
-#: includes/admin/free-pro.php:270 includes/admin/settings-page.php:666 includes/pro/php/block-defaults.php:82 src/video-block/block.json:6
+#: includes/admin/free-pro.php:270 includes/admin/settings-page.php:666 includes/pro/php/block-defaults.php:60 src/video-block/block.json:6
 msgid "Video Block"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:85 src/video-block/edit.js:801
+#: includes/pro/php/block-defaults.php:63 src/video-block/edit.js:801
 msgid "Video Block Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:85 src/video-block/edit.js:1072
+#: includes/pro/php/block-defaults.php:63 src/video-block/edit.js:1072
 msgid "Video Block Styles"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:85 src/video-block/edit.js:839
+#: includes/pro/php/block-defaults.php:63 src/video-block/edit.js:839
 msgid "Video Click Settings"
 msgstr ""
 
@@ -5474,7 +5359,7 @@ msgstr ""
 msgid "Video Gallery"
 msgstr ""
 
-#: includes/admin/free-pro.php:293 includes/admin/settings-page.php:689 includes/pro/php/block-defaults.php:418
+#: includes/admin/free-pro.php:293 includes/admin/settings-page.php:689 includes/pro/php/block-defaults.php:404
 msgid "Video Gallery Block"
 msgstr ""
 
@@ -5482,15 +5367,15 @@ msgstr ""
 msgid "Video Gallery Filtering"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:415 src/video-gallery-block/edit.js:484
+#: includes/pro/php/block-defaults.php:401 src/video-gallery-block/edit.js:484
 msgid "Video Gallery Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:85 src/video-block/edit.js:880 src/video-block/edit.js:900
+#: includes/pro/php/block-defaults.php:63 src/video-block/edit.js:880 src/video-block/edit.js:900
 msgid "Video Hover Settings"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:142 src/video-block/premium.js:284
+#: includes/pro/php/block-defaults.php:120 src/video-block/premium.js:284
 msgid "Video Hover Styles"
 msgstr ""
 
@@ -5510,7 +5395,7 @@ msgstr ""
 msgid "Video Lightbox controls: light/dark appearance and fullscreen playback"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:90
+#: includes/pro/php/block-defaults.php:68
 msgid "Video only"
 msgstr ""
 
@@ -5522,31 +5407,19 @@ msgstr ""
 msgid "Video preview unavailable."
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:29 src/background-video-block/edit.js:675
-msgid "Video Settings"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:31
-msgid "Video source"
-msgstr ""
-
-#: src/background-video-block/edit.js:679
-msgid "Video Source"
-msgstr ""
-
-#: includes/pro/php/block-defaults.php:415 src/video-gallery-block/edit.js:725 src/video-gallery-block/edit.js:731
+#: includes/pro/php/block-defaults.php:401 src/video-gallery-block/edit.js:725 src/video-gallery-block/edit.js:731
 msgid "Video Thumbnail Styles"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:95 src/video-block/edit.js:703 src/video-block/edit.js:932 src/video-gallery-block/edit.js:610
+#: includes/pro/php/block-defaults.php:73 src/video-block/edit.js:703 src/video-block/edit.js:932 src/video-gallery-block/edit.js:610
 msgid "Video Title"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:95 src/video-block/edit.js:936 src/video-gallery-block/edit.js:614
+#: includes/pro/php/block-defaults.php:73 src/video-block/edit.js:936 src/video-gallery-block/edit.js:614
 msgid "Video Title + Play Button"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:405 src/video-block/edit.js:942 src/video-gallery-block/edit.js:620
+#: includes/pro/php/block-defaults.php:391 src/video-block/edit.js:942 src/video-gallery-block/edit.js:620
 msgid "Video Title + Play Button + Filtering Category"
 msgstr ""
 
@@ -5587,39 +5460,27 @@ msgstr ""
 msgid "Viewing Now"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:31 src/background-video-block/edit.js:692
-msgid "Vimeo"
-msgstr ""
-
-#: src/background-video-block/edit.js:932
-msgid "Vimeo background video"
-msgstr ""
-
-#: src/background-video-block/edit.js:759
-msgid "Vimeo URL"
-msgstr ""
-
 #: src/proofing-gallery-block/edit.js:1022
 msgid "Visitors must enter this password before they can view the Proofing Gallery."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:342
+#: includes/pro/js/page-media-settings.js:340
 msgid "Visitors must enter this password to view the page."
 msgstr ""
 
-#: includes/pro/js/page-media-settings.js:347
+#: includes/pro/js/page-media-settings.js:345
 msgid "Visitors must enter this password to view the post."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:114 includes/pro/admin/global-settings.php:1519 src/fbks-helpers/watermarkOverlayControls.js:328
+#: includes/pro/admin/global-settings.php:114 includes/pro/admin/global-settings.php:1530 src/fbks-helpers/watermarkOverlayControls.js:328
 msgid "Watermark"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:823
+#: includes/pro/admin/global-settings.php:824
 msgid "Watermark Image"
 msgstr ""
 
-#: src/carousel-gallery-block/edit.js:827 src/fbks-helpers/imageProFeatureNotices.js:79 src/filmstrip-gallery-block/edit.js:1306 src/grid-gallery-block/edit.js:847 src/image-block/edit.js:1430 src/justified-gallery-block/edit.js:780 src/masonry-gallery-block/edit.js:785 src/modular-gallery-block/edit.js:1055 src/proofing-gallery-block/edit.js:1176
+#: src/carousel-gallery-block/edit.js:827 src/fbks-helpers/imageProFeatureNotices.js:79 src/filmstrip-gallery-block/edit.js:1306 src/grid-gallery-block/edit.js:848 src/image-block/edit.js:1430 src/justified-gallery-block/edit.js:781 src/masonry-gallery-block/edit.js:786 src/modular-gallery-block/edit.js:1055 src/proofing-gallery-block/edit.js:1176
 msgid "Watermark Overlay"
 msgstr ""
 
@@ -5635,20 +5496,16 @@ msgstr ""
 msgid "Watermark Overlays: Display custom watermarks on images"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1412
+#: includes/pro/admin/global-settings.php:1423
 msgid "Watermark Preview"
 msgstr ""
 
-#: folioblocks.php:622 includes/pro/admin/global-settings.php:322
+#: folioblocks.php:619 includes/pro/admin/global-settings.php:323
 msgid "Watermark saved."
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1356
+#: includes/pro/admin/global-settings.php:1367
 msgid "Watermarks"
-msgstr ""
-
-#: src/background-video-block/edit.js:776
-msgid "We could not detect a Vimeo video ID from this URL yet. The front end may fall back to the poster until a valid Vimeo URL is provided."
 msgstr ""
 
 #: includes/admin/common.php:92
@@ -5659,7 +5516,7 @@ msgstr ""
 msgid "Welcome to FolioBlocks:"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:57
+#: includes/pro/php/block-defaults.php:35
 msgid "When disabled, the download icon is always displayed."
 msgstr ""
 
@@ -5667,15 +5524,15 @@ msgstr ""
 msgid "White"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1148
+#: includes/pro/admin/global-settings.php:1159
 msgid "Who Can Edit Metadata"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:1137
+#: includes/pro/admin/global-settings.php:1148
 msgid "Who Can View Metadata"
 msgstr ""
 
-#: includes/pro/admin/global-settings.php:718
+#: includes/pro/admin/global-settings.php:719
 msgid "Wide 16:9"
 msgstr ""
 
@@ -5699,7 +5556,7 @@ msgstr ""
 msgid "WooCommerce integration for image galleries, Image Block, Video Block, and Video Gallery"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:178 includes/pro/php/block-defaults.php:222 includes/pro/php/block-defaults.php:485 src/fbks-helpers/imageClickActionPremiumControls.js:349 src/image-block/premium.js:804
+#: includes/pro/php/block-defaults.php:156 includes/pro/php/block-defaults.php:200 includes/pro/php/block-defaults.php:471 src/fbks-helpers/imageClickActionPremiumControls.js:349 src/image-block/premium.js:804
 msgid "WooCommerce Product"
 msgstr ""
 
@@ -5735,15 +5592,15 @@ msgstr ""
 msgid "You cannot access the Advanced Media Library."
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:177
+#: includes/pro/php/media-library-organization.php:186
 msgid "You cannot assign media categories or tags."
 msgstr ""
 
-#: includes/pro/php/media-library-rest.php:198
+#: includes/pro/php/media-library-rest.php:209
 msgid "You cannot delete this media file."
 msgstr ""
 
-#: includes/pro/php/media-library-organization.php:136
+#: includes/pro/php/media-library-organization.php:145
 msgid "You cannot manage media categories or tags."
 msgstr ""
 
@@ -5755,10 +5612,10 @@ msgstr ""
 msgid "YouTube"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:37 src/video-block/premium.js:41 src/video-gallery-block/premium.js:35
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:37 src/video-block/premium.js:41 src/video-gallery-block/premium.js:35
 msgid "Zoom In"
 msgstr ""
 
-#: includes/pro/php/block-defaults.php:64 includes/pro/php/block-defaults.php:93 src/fbks-helpers/imageHoverActionPremiumControls.js:38 src/video-block/premium.js:42 src/video-gallery-block/premium.js:36
+#: includes/pro/php/block-defaults.php:42 includes/pro/php/block-defaults.php:71 src/fbks-helpers/imageHoverActionPremiumControls.js:38 src/video-block/premium.js:42 src/video-gallery-block/premium.js:36
 msgid "Zoom Out"
 msgstr ""

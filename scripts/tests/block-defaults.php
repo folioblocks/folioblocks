@@ -15,7 +15,20 @@ foreach (fbks_get_block_defaults_schema() as $key => $schema) {
     }
 }
 ob_start(); fbks_render_block_defaults_panels(); $html = ob_get_clean();
-check_block_default(13 === substr_count($html, 'data-settings-section="block_'), 'Missing block settings panels.');
+$expected_panels = fbks_can_use_proofing_sessions() ? 12 : 11;
+check_block_default($expected_panels === substr_count($html, 'data-settings-section="block_'), 'Missing block settings panels.');
+$has_import = fbks_can_use_advanced_media_library() && fbks_media_library_enabled() && get_option('fbks_gallery_filter_import', true);
+check_block_default(($has_import ? 3 : 0) === substr_count($html, '[defaultFilterSource]'), 'Unexpected filter source controls.');
+foreach (['grid', 'justified', 'masonry'] as $key) {
+    if (!$has_import) { continue; }
+    foreach (['category', 'tag', 'manual', 'invalid'] as $source) {
+        $values = fbks_sanitize_block_defaults($key, ['enableFilter' => true, 'defaultFilterSource' => $source]);
+        $resolved = fbks_resolve_gallery_block_defaults($key, $values);
+        check_block_default(('invalid' === $source ? 'manual' : $source) === $resolved['defaultFilterSource'], 'Incorrect filter source for ' . $key);
+        $values['enableFilter'] = false;
+        check_block_default(!isset(fbks_resolve_gallery_block_defaults($key, $values)['defaultFilterSource']), 'Disabled filtering should not import.');
+    }
+}
 check_block_default(false !== strpos($html, 'fbks_block_defaults[loupe][magnification]'), 'Missing autosave field.');
 echo "Passed: default/schema parity, numeric/enum/boolean/color validation, supported fields and rendered autosave panels.\n";
 
@@ -23,9 +36,6 @@ check_block_default('rgba(0, 0, 0, 0.61)' === fbks_sanitize_block_defaults('befo
 foreach (['rgba(0, 0, 0, 2)', 'rgb(256, 0, 0)', 'red', 'url(javascript:alert(1))', '#fff; color:red'] as $invalid) {
     check_block_default('#ffffff' === fbks_sanitize_block_default_color($invalid, '#ffffff'), 'Invalid color accepted.');
 }
-
-$background = fbks_sanitize_block_defaults('background_video', ['overlayOpacity' => '0.55', 'heightDesktop' => 120]);
-check_block_default(0.55 === $background['overlayOpacity'] && 100 === $background['heightDesktop'], 'Background numeric validation failed.');
 
 foreach (['none', 'lightbox', 'download', 'media_file', 'custom_url', 'page_post'] as $action) {
     foreach (['icon', 'thumbnail'] as $target) {

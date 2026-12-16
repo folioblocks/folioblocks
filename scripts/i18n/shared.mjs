@@ -8,7 +8,6 @@ const __dirname = path.dirname(__filename);
 export const projectRoot = path.resolve(__dirname, "..", "..");
 export const textDomain = "folioblocks";
 export const preservedSourceStrings = new Set([
-	"Background Video Block",
 	"Before & After Block",
 	"Carousel Gallery",
 	"Carousel Gallery Block",

@@ -46,6 +46,7 @@ export function normalizePreferences(value) {
 			grid: { mediaFit: 'contain', ...normalizeLayout(source.layouts?.grid) },
 			table: normalizeLayout(source.layouts?.table),
 		},
+		showTitle: source.showTitle !== false,
 		fields: Array.isArray(source.fields)
 			? [
 					...new Set(
@@ -138,6 +139,7 @@ export function initialWorkspace(href, saved) {
 			perPage: query.perPage,
 			sort: query.sort,
 			titleField: 'title',
+			showTitle: preferences.showTitle,
 			mediaField: 'preview',
 			layout: preferences.layouts[preferences.type],
 			fields: preferences.fields,

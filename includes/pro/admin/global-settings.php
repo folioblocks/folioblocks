@@ -218,7 +218,7 @@ if (! function_exists('fbks_ajax_save_global_settings_section')) {
 		$section = isset($_POST['section']) ? sanitize_key(wp_unslash($_POST['section'])) : '';
 		$operation = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : 'save';
 
-        if (in_array($section, ['block_before_after', 'block_loupe', 'block_background_video', 'block_image', 'block_video', 'block_carousel', 'block_filmstrip', 'block_video_gallery', 'block_modular', 'block_grid', 'block_justified', 'block_masonry', 'block_proofing'], true)) {
+        if (in_array($section, ['block_before_after', 'block_loupe', 'block_image', 'block_video', 'block_carousel', 'block_filmstrip', 'block_video_gallery', 'block_modular', 'block_grid', 'block_justified', 'block_masonry', 'block_proofing'], true)) {
             if (!fbks_fs()->can_use_premium_code__premium_only()) { wp_send_json_error(['message' => __('Block defaults require a paid plan.', 'folioblocks')], 403); }
             $key = substr($section, 6);
             if ('proofing' === $key && !fbks_can_use_proofing_sessions()) { wp_send_json_error(['message' => __('Proofing defaults require a Business or Agency plan.', 'folioblocks')], 403); }
@@ -250,6 +250,7 @@ if (! function_exists('fbks_ajax_save_global_settings_section')) {
 				}
 				update_option('fbks_enable_advanced_media_library', '1' === ($_POST['fbks_enable_advanced_media_library'] ?? '0') ? '1' : '0');
 				update_option('fbks_use_advanced_editor_picker', '1' === ($_POST['fbks_use_advanced_editor_picker'] ?? '0') ? '1' : '0');
+				update_option('fbks_gallery_filter_import', '1' === ($_POST['fbks_gallery_filter_import'] ?? '0') ? '1' : '0');
 				break;
 
 			case 'media_metadata':
@@ -931,6 +932,7 @@ if (! function_exists('fbks_render_global_settings_page')) {
 			if (fbks_can_use_advanced_media_library() && isset($_POST['fbks_enable_advanced_media_library'])) {
 				update_option('fbks_enable_advanced_media_library', '1' === $_POST['fbks_enable_advanced_media_library'] ? '1' : '0');
 				update_option('fbks_use_advanced_editor_picker', '1' === ($_POST['fbks_use_advanced_editor_picker'] ?? '0') ? '1' : '0');
+				update_option('fbks_gallery_filter_import', '1' === ($_POST['fbks_gallery_filter_import'] ?? '0') ? '1' : '0');
 			}
 			$notice = __('Global settings saved.', 'folioblocks');
 		}
@@ -1019,6 +1021,15 @@ if (! function_exists('fbks_render_global_settings_page')) {
 										<span class="fbks-settings-toggle-copy">
 											<span id="fbks-advanced-editor-picker-label"><?php esc_html_e("Use Advanced Media Library in FolioBlock's blocks", 'folioblocks'); ?></span>
 											<span id="fbks-advanced-editor-picker-help" class="fbks-settings-field-help"><?php esc_html_e('Replaced the default WordPress Media Library modal with the Advanced Media Library Modal', 'folioblocks'); ?></span>
+										</span>
+									</label>
+
+									<label class="fbks-settings-toggle">
+										<input type="hidden" name="fbks_gallery_filter_import" value="0" />
+										<input type="checkbox" name="fbks_gallery_filter_import" value="1" aria-labelledby="fbks-gallery-filter-import-label" aria-describedby="fbks-gallery-filter-import-help" <?php checked((bool) get_option('fbks_gallery_filter_import', true)); ?> />
+										<span class="fbks-settings-toggle-copy">
+											<span id="fbks-gallery-filter-import-label"><?php esc_html_e('Enable Gallery Filter Integration', 'folioblocks'); ?></span>
+											<span id="fbks-gallery-filter-import-help" class="fbks-settings-field-help"><?php esc_html_e('Import image categories and tags from the Advanced Media Library into supported gallery filters.', 'folioblocks'); ?></span>
 										</span>
 									</label>
 								</div>

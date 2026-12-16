@@ -541,6 +541,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 	] );
 
 	applyFilters( 'folioBlocks.masonryGallery.filterLogic', null, {
+		innerBlocks,
 		clientId,
 		attributes,
 		setAttributes,
@@ -776,7 +777,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 						{ applyFilters(
 							'folioBlocks.masonryGallery.enableFilterToggle',
 							imageProFeatureNotice( 'filtering' ),
-							{ attributes, setAttributes }
+							{ attributes, setAttributes, clientId }
 						) }
 					</PanelBody>
 				) }

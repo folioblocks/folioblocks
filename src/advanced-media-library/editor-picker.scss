@@ -21,6 +21,18 @@
 }
 
 .fbks-editor-media-picker {
+	&__uploads {
+		flex: 0 1 auto;
+		max-height: 42vh;
+		overflow: auto;
+		overscroll-behavior: contain;
+
+		.upload-ui,
+		.post-upload-ui {
+			margin-block: 12px;
+		}
+	}
+
 	&__workspace {
 		display: flex;
 		flex-direction: column;
@@ -55,6 +67,7 @@
 	}
 
 	&__actions {
+		flex-shrink: 0;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;

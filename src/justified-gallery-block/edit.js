@@ -543,6 +543,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	}, [] );
 
 	applyFilters( 'folioBlocks.justifiedGallery.filterLogic', null, {
+		innerBlocks,
 		clientId,
 		attributes,
 		setAttributes,
@@ -771,7 +772,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{ applyFilters(
 							'folioBlocks.justifiedGallery.enableFilterToggle',
 							imageProFeatureNotice( 'filtering' ),
-							{ attributes, setAttributes }
+							{ attributes, setAttributes, clientId }
 						) }
 					</PanelBody>
 				) }

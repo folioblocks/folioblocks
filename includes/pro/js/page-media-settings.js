@@ -32,7 +32,6 @@
 		'folioblocks/video-gallery-block',
 	] );
 	const rightClickBlocks = new Set( [
-		'folioblocks/background-video-block',
 		...lazyLoadBlocks,
 		'folioblocks/pb-loupe-block',
 	] );
@@ -48,7 +47,6 @@
 			!! window.folioBlocksData?.pageMediaDefaults?.disableDragToSave,
 	} );
 	const legacyControlHooks = [
-		'folioBlocks.backgroundVideoBlock.disableRightClickToggle',
 		'folioBlocks.beforeAfter.disableRightClickToggle',
 		'folioBlocks.beforeAfter.lazyLoadToggle',
 		'folioBlocks.carouselGallery.disableRightClickToggle',

@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-11T07:44:48.823Z",
+  "translation-revision-date": "2026-12-15T13:44:36.506Z",
   "generator": "FolioBlocks custom i18n tooling",
   "domain": "messages",
   "locale_data": {
@@ -18,6 +18,9 @@
       "%d selected files": [
         "%d valda filer"
       ],
+      "%d selected in total": [
+        "Totalt %d markerade"
+      ],
       "%d stars": [
         "%d stjärnor"
       ],
@@ -35,9 +38,6 @@
       ],
       "Active Item Colors": [
         "Färger för aktivt objekt"
-      ],
-      "Add Background Video": [
-        "Lägg till bakgrundsvideo"
       ],
       "Add First Image": [
         "Lagg till forsta bilden"
@@ -71,9 +71,6 @@
       ],
       "Add category": [
         "Lägg till kategori"
-      ],
-      "Add content…": [
-        "Lägg till innehåll…"
       ],
       "Add first video. Upload, select from media library, or insert from URL.": [
         "Lägg till första videon. Ladda upp, välj från mediebiblioteket eller infoga från URL."
@@ -114,35 +111,17 @@
       "Add to Image Stack": [
         "Lägg till Image Stack"
       ],
+      "Add uploaded files to %s": [
+        "Lägg till uppladdade filer i %s"
+      ],
       "Adding assignment…": [
         "Lägger till tilldelning…"
       ],
       "Adds a soft blur overlay behind the title or product info.": [
         "Lägger till ett mjukt oskärpeöverlägg bakom titeln eller produktinformationen."
       ],
-      "Adjust horizontal focal points per device.": [
-        "Justera horisontella fokuspunkter per enhet."
-      ],
       "Adjust the default amount of columns on %s.": [
         "Justera standardantalet kolumner pa %s."
-      ],
-      "Adjust the height (%1$s) on %2$s.": [
-        "Justera hojden (%1$s) pa %2$s."
-      ],
-      "Adjust the horizontal focal point (%) for this screen size.": [
-        "Justera den horisontella fokuspunkten (%) för den här skärmstorleken."
-      ],
-      "Adjust the horizontal focal point per device.": [
-        "Justera den horisontella fokuspunkten per enhet."
-      ],
-      "Adjust the vertical focal point (%) for this screen size.": [
-        "Justera den vertikala fokuspunkten (%) för den här skärmstorleken."
-      ],
-      "Adjust the vertical focal point per device.": [
-        "Justera den vertikala fokuspunkten per enhet."
-      ],
-      "Adjust vertical focal points per device.": [
-        "Justera vertikala fokuspunkter per enhet."
       ],
       "Advanced": [
         "Avancerat"
@@ -234,9 +213,6 @@
       "Automatically advance to the next image in the gallery.": [
         "Växla automatiskt till nästa bild i galleriet."
       ],
-      "Automatically loop the video for continous play.": [
-        "Upprepa videon automatiskt för kontinuerlig uppspelning."
-      ],
       "Automatically shuffle gallery images.": [
         "Blanda automatiskt galleribilder."
       ],
@@ -254,12 +230,6 @@
       ],
       "Background & Border": [
         "Bakgrund och ram"
-      ],
-      "Background Video Block is retired in FolioBlocks 1.6.0 and will be removed completely in 1.7.0. Existing blocks continue to work in 1.6.0. Rebuild this section with the WordPress Cover block before upgrading to 1.7.0, then remove the Background Video block.": [
-        "Blocket Bakgrundsvideo har tagits ur bruk i FolioBlocks 1.6.0 och kommer att tas bort helt i 1.7.0. Befintliga block fortsätter att fungera i 1.6.0. Bygg om det här avsnittet med WordPress-blocket Omslag innan du uppgraderar till 1.7.0 och ta sedan bort blocket Bakgrundsvideo."
-      ],
-      "Background Video Overlay Styles": [
-        "Överläggsstilar för bakgrundsvideo"
       ],
       "Before": [
         "Före"
@@ -335,6 +305,9 @@
       ],
       "Category": [
         "Kategori"
+      ],
+      "Category: %1$s (%2$d failed)": [
+        "Kategori: %1$s (%2$d misslyckades)"
       ],
       "Category: %s ×": [
         "Kategori: %s ×"
@@ -573,6 +546,12 @@
       "Could not finish the assignment. Completed batches have been refreshed; retrying is safe.": [
         "Kunde inte slutföra tilldelningen. Slutförda omgångar har uppdaterats; du kan försöka igen."
       ],
+      "Could not import filters. Please try again.": [
+        "Kunde inte importera filtren. Försök igen."
+      ],
+      "Could not import gallery filters. Try again in Gallery Filtering Settings.": [
+        "Kunde inte importera gallerifiltren. Försök igen i inställningarna för gallerifiltrering."
+      ],
       "Could not load media.": [
         "Kunde inte läsa in media."
       ],
@@ -716,12 +695,6 @@
       ],
       "Disable Right-Click on Page": [
         "Inaktivera högerklick på sidan"
-      ],
-      "Disable background video is on mobile and display poster image.": [
-        "Inaktivera bakgrundsvideo på mobila enheter och visa posterbilden."
-      ],
-      "Disable on Mobile": [
-        "Inaktivera på mobil"
       ],
       "Disable right-click on compatible FolioBlocks media.": [
         "Inaktivera högerklicka på kompatibla FolioBlocks-media."
@@ -921,9 +894,6 @@
       "Enter a valid URL beginning with http:// or https://.": [
         "Ange en giltig URL som börjar med http:// eller https://."
       ],
-      "Enter a valid Vimeo URL beginning with http:// or https://.": [
-        "Ange en giltig Vimeo-URL som börjar med http:// eller https://."
-      ],
       "Enter a valid YouTube, Vimeo, or self-hosted video URL. Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress, and Wistia require FolioBlocks Pro.": [
         "Ange en giltig URL för YouTube, Vimeo eller egenhostad video. Bunny Stream, Cloudflare Stream, DailyMotion, Livid, Loom, VideoPress och Wistia kräver FolioBlocks Pro."
       ],
@@ -957,6 +927,9 @@
       "File Types": [
         "Filtyper"
       ],
+      "Files uploaded, but some assignments failed.": [
+        "Filerna laddades upp, men vissa tilldelningar misslyckades."
+      ],
       "Filmstrip Color Mode": [
         "Färgläge för filmremsor"
       ],
@@ -984,26 +957,20 @@
       "Filter by star rating": [
         "Filtrera efter stjärnbetyg"
       ],
+      "Filters imported: %1$d. Matching images: %2$d.": [
+        "Importerade filter: %1$d. Matchande bilder: %2$d."
+      ],
       "Fine-tune gallery spacing independently for every screen size.": [
         "Finjustera galleriets avstånd separat för varje skärmstorlek."
       ],
       "Fine-tune how visitors explore your before and after images.": [
         "Finjustera hur besökare utforskar dina före- och efterbilder."
       ],
-      "Fine-tune the background video composition for every screen size.": [
-        "Finjustera bakgrundsvideons komposition för varje skärmstorlek."
-      ],
       "Flag mode": [
         "Flaggläge"
       ],
       "Focal Length": [
         "Brännvidd"
-      ],
-      "Focal Point X (Left - Right)": [
-        "Fokuspunkt X (vänster - höger)"
-      ],
-      "Focal Point Y (Up - Down)": [
-        "Fokuspunkt Y (upp - ned)"
       ],
       "Folder color": [
         "Mappfärg"
@@ -1128,9 +1095,6 @@
       "Hearted": [
         "Gillad"
       ],
-      "Height": [
-        "Höjd"
-      ],
       "Help visitors quickly find the images that interest them.": [
         "Hjälp besökare att snabbt hitta bilder som intresserar dem."
       ],
@@ -1220,6 +1184,12 @@
       ],
       "Images without a selected page or post will not be linked.": [
         "Bilder utan vald sida eller valt inlägg kommer inte att länkas."
+      ],
+      "Import categories or tags assigned to the images in this gallery. Review the filters before publishing.": [
+        "Importera kategorier eller etiketter från bilderna i galleriet. Granska filtren innan du publicerar."
+      ],
+      "Import from Media Library": [
+        "Importera från mediebiblioteket"
       ],
       "Inactive Item Colors": [
         "Färger för inaktivt objekt"
@@ -1374,9 +1344,6 @@
       "Loading organization…": [
         "Läser in organiseringen…"
       ],
-      "Loop": [
-        "Loopa"
-      ],
       "Loop Carousel Slides": [
         "Loopa karusellens bilder"
       ],
@@ -1473,6 +1440,9 @@
       "Name": [
         "Namn"
       ],
+      "Names containing commas or equal to “All” were skipped.": [
+        "Namn som innehåller kommatecken eller är ”All” hoppades över."
+      ],
       "Next": [
         "Nästa"
       ],
@@ -1485,6 +1455,9 @@
       "No Thumbnail Selected": [
         "Ingen miniatyr vald"
       ],
+      "No categories found on these images.": [
+        "Inga kategorier hittades för bilderna."
+      ],
       "No categories yet.": [
         "Inga kategorier ännu."
       ],
@@ -1493,6 +1466,9 @@
       ],
       "No saved watermarks are available. Create and save a watermark in FolioBlocks Settings before enabling watermarking.": [
         "Inga sparade vattenstämplar är tillgängliga. Skapa och spara en vattenstämpel i FolioBlocks inställningar innan du aktiverar vattenstämpling."
+      ],
+      "No tags found on these images.": [
+        "Inga etiketter hittades för bilderna."
       ],
       "No tags yet.": [
         "Inga etiketter ännu."
@@ -1578,12 +1554,6 @@
       "Overlay Typography": [
         "Överläggstypografi"
       ],
-      "Overlay color": [
-        "Överläggs-färg"
-      ],
-      "Overlay opacity": [
-        "Överläggs-opacitet"
-      ],
       "Override Gallery Click Settings": [
         "Åsidosätt Galleri Klicka på Inställningar"
       ],
@@ -1635,9 +1605,6 @@
       "Password protection is managed by the Proofing Gallery block on this post.": [
         "Lösenordsskyddet hanteras av bildgranskningsblocket i det här inlägget."
       ],
-      "Paste a Vimeo URL. The block will extract the Vimeo video ID when possible.": [
-        "Klistra in en Vimeo-URL. Blocket hämtar Vimeos video-ID när det är möjligt."
-      ],
       "Pause autoplay": [
         "Pausa automatisk uppspelning"
       ],
@@ -1671,9 +1638,6 @@
       "Play video": [
         "Spela video"
       ],
-      "Playback": [
-        "Uppspelning"
-      ],
       "Playback Control Colors": [
         "Färger för uppspelningskontroller"
       ],
@@ -1682,9 +1646,6 @@
       ],
       "Post Password": [
         "Inläggslösenord"
-      ],
-      "Poster Image": [
-        "Posterbild"
       ],
       "Present images in a different order whenever the gallery loads.": [
         "Visa bilder i en annan ordning varje gång galleriet laddas."
@@ -1782,9 +1743,6 @@
       "Regular": [
         "Normal"
       ],
-      "Remove": [
-        "Ta bort"
-      ],
       "Remove Image Gap": [
         "Ta bort bildmellanrum"
       ],
@@ -1815,9 +1773,6 @@
       "Replace Image": [
         "Ersätt bild"
       ],
-      "Replace Video": [
-        "Ersätt video"
-      ],
       "Require a password before visitors can view the page.": [
         "Kräv ett lösenord innan besökare kan se sidan."
       ],
@@ -1827,14 +1782,14 @@
       "Resolution": [
         "Upplösning"
       ],
-      "Responsive Background Video Controls": [
-        "Responsiva bakgrundsvideokontroller"
-      ],
       "Responsive Gallery Gaps": [
         "Responsiva galleriluckor"
       ],
       "Retry": [
         "Försök igen"
+      ],
+      "Retry assignment": [
+        "Försök tilldela igen"
       ],
       "Right": [
         "Höger"
@@ -1890,9 +1845,6 @@
       "Select Thumbnail": [
         "Välj miniatyr"
       ],
-      "Select Video": [
-        "Välj video"
-      ],
       "Select a video": [
         "Välj en video"
       ],
@@ -1925,9 +1877,6 @@
       ],
       "Selected gallery image": [
         "Vald galleribild"
-      ],
-      "Self-Hosted": [
-        "Egenhostad"
       ],
       "Semi Bold": [
         "Halvfet"
@@ -1986,9 +1935,6 @@
       "Set flag color": [
         "Ange flaggfärg"
       ],
-      "Set independent desktop, tablet, and mobile heights.": [
-        "Ställ in oberoende höjder för stationära datorer, surfplattor och mobiler."
-      ],
       "Set starting position for slider drag handle.": [
         "Ange startposition för reglagets draghandtag."
       ],
@@ -1998,23 +1944,14 @@
       "Set the client email address and gallery password in Client Settings.": [
         "Ange kundens e-postadress och galleriets lösenord i kundinställningarna."
       ],
-      "Set the color for the Overlay.": [
-        "Ange färgen för överlägget."
-      ],
       "Set the desired strength of the magnification effect.": [
         "Ange önskad förstoringseffekt."
       ],
       "Set the destination on this Image Block.": [
         "Ange destinationen för detta bildblock."
       ],
-      "Set the height (vh) for this screen size.": [
-        "Ange höjden (vh) för den här skärmstorleken."
-      ],
       "Set the horizontal alignment of carousel controls.": [
         "Ange den horisontella justeringen för karusellkontrollerna."
-      ],
-      "Set the level of opacity for the Overlay.": [
-        "Ange överläggets opacitetsnivå."
       ],
       "Set the number of columns for this screen size.": [
         "Ange antalet kolumner för den här skärmstorleken."
@@ -2115,9 +2052,6 @@
       "Size & Spacing": [
         "Storlek och avstånd"
       ],
-      "Sizing & Focal Point": [
-        "Storlek och fokuspunkt"
-      ],
       "Slide Down": [
         "Glid nedåt"
       ],
@@ -2196,11 +2130,14 @@
       "Tablet": [
         "Surfplatta"
       ],
-      "Tablet and mobile inherit this value.": [
-        "Surfplatta och mobil ärver detta värde."
-      ],
       "Tag": [
         "Etikett"
+      ],
+      "Tag uploaded files with %s": [
+        "Ge uppladdade filer etiketten %s"
+      ],
+      "Tag: %1$s (%2$d failed)": [
+        "Etikett: %1$s (%2$d misslyckades)"
       ],
       "Tag: %s ×": [
         "Etikett: %s ×"
@@ -2213,6 +2150,9 @@
       ],
       "Text & Border": [
         "Text och ram"
+      ],
+      "These filters are already assigned.": [
+        "Dessa filter har redan tilldelats."
       ],
       "Thin": [
         "Tunn"
@@ -2273,9 +2213,6 @@
       ],
       "Untitled": [
         "Utan titel"
-      ],
-      "Upload a video, select one from your media library, or insert a URL (including Vimeo).": [
-        "Ladda upp en video, välj en från mediebiblioteket eller infoga en URL (inklusive Vimeo)."
       ],
       "Upload images or select them from the Media Library.": [
         "Ladda upp bilder eller välj dem från mediebiblioteket."
@@ -2379,12 +2316,6 @@
       "Video Only": [
         "Endast video"
       ],
-      "Video Settings": [
-        "Videoinställningar"
-      ],
-      "Video Source": [
-        "Videokälla"
-      ],
       "Video Thumbnail Styles": [
         "Stilar för videominiatyrer"
       ],
@@ -2409,15 +2340,6 @@
       "View Product": [
         "Visa produkt"
       ],
-      "Vimeo": [
-        "Vimeo"
-      ],
-      "Vimeo URL": [
-        "Vimeo-URL"
-      ],
-      "Vimeo background video": [
-        "Vimeo-bakgrundsvideo"
-      ],
       "Visitors must enter this password before they can view the Proofing Gallery.": [
         "Besökare måste ange detta lösenord innan de kan se bildgranskningsgalleriet."
       ],
@@ -2432,9 +2354,6 @@
       ],
       "Watermark Overlay": [
         "Vattenstämpelöverlägg"
-      ],
-      "We could not detect a Vimeo video ID from this URL yet. The front end may fall back to the poster until a valid Vimeo URL is provided.": [
-        "Vi kunde ännu inte hitta ett Vimeo-video-ID i denna URL. På webbplatsen kan posterbilden visas tills en giltig Vimeo-URL anges."
       ],
       "WooCommerce Integration": [
         "WooCommerce-integration"
@@ -2453,9 +2372,6 @@
       ],
       "Zoom Out": [
         "Zooma ut"
-      ],
-      "https://vimeo.com/12345678": [
-        "https://vimeo.com/12345678"
       ],
       "self-hosted videos": [
         "egenhostade videor"

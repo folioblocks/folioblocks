@@ -259,6 +259,7 @@
 			"type": "boolean",
 			"default": false
 		},
+		"defaultFilterSource": { "type": "string", "default": "manual" },
 		"enableFilter": {
 			"type": "boolean",
 			"default": false

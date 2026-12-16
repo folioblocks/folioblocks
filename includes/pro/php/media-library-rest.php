@@ -34,6 +34,17 @@ add_action( 'rest_api_init', function () {
 		'callback' => 'fbks_media_library_delete_item',
 		'args' => array( 'force' => array( 'type' => 'boolean', 'default' => false ) ),
 	) );
+	register_rest_route( 'folioblocks/v1', '/media-library/gallery-filters', array(
+		'methods' => WP_REST_Server::CREATABLE,
+		'permission_callback' => static function () {
+			return get_option( 'fbks_gallery_filter_import', true ) ? fbks_media_library_permission_check() : false;
+		},
+		'callback' => 'fbks_media_library_gallery_filters',
+		'args' => array(
+			'kind' => array( 'type' => 'string', 'enum' => array( 'category', 'tag' ), 'required' => true ),
+			'ids' => array( 'type' => 'array', 'required' => true, 'minItems' => 1, 'maxItems' => 100, 'uniqueItems' => true, 'items' => array( 'type' => 'integer', 'minimum' => 1 ) ),
+		),
+	) );
 	register_rest_route( 'folioblocks/v1', '/media-library/organization', array(
 		'methods' => WP_REST_Server::READABLE, 'permission_callback' => 'fbks_media_library_permission_check', 'callback' => 'fbks_media_library_organization',
 	) );
@@ -215,4 +226,18 @@ function fbks_media_library_delete_item( $request ) {
 	if ( $response->is_error() ) { return $response; }
 	fbks_media_library_reset_visibility();
 	return rest_ensure_response( array( 'id' => $id, 'permanent' => $force ) );
+}
+
+
+/** Return only direct assignments for gallery attachments visible in the library. */
+function fbks_media_library_gallery_filters( $request ) {
+	$ids = fbks_media_library_visible_ids( $request['ids'] );
+	if ( is_wp_error( $ids ) || ! $ids ) { return $ids; }
+	$terms = wp_get_object_terms( $ids, fbks_media_library_taxonomy( $request['kind'] ), array( 'fields' => 'all_with_object_id' ) );
+	if ( is_wp_error( $terms ) ) { return $terms; }
+	$labels = array();
+	foreach ( $terms as $term ) {
+		$labels[ $term->object_id ][] = wp_specialchars_decode( $term->name, ENT_QUOTES );
+	}
+	return $labels;
 }

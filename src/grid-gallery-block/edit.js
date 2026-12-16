@@ -417,6 +417,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	// Inserts filtering logic
 	applyFilters( 'folioBlocks.gridGallery.filterLogic', null, {
+		innerBlocks,
 		clientId,
 		attributes,
 		setAttributes,
@@ -838,7 +839,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{ applyFilters(
 							'folioBlocks.gridGallery.enableFilterToggle',
 							imageProFeatureNotice( 'filtering' ),
-							{ attributes, setAttributes }
+							{ attributes, setAttributes, clientId }
 						) }
 					</PanelBody>
 				) }

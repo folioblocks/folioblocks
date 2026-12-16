@@ -15,7 +15,7 @@
  *
  * @package FolioBlocks
  * 
- * @fs_premium_only /build/advanced-media-library/, /languages/, /includes/pro/, /build/modular-gallery-block/, /build/image-row, /build/image-stack/, /build/proofing-gallery-block/, /build/background-video-block/premium-view.asset.php, /build/background-video-block/premium-view.js, /build/background-video-block/premium.asset.php, /build/background-video-block/premium.js, /build/carousel-gallery-block/premium-view.asset.php, /build/carousel-gallery-block/premium-view.js, /build/carousel-gallery-block/premium.asset.php, /build/carousel-gallery-block/premium.js, /build/filmstrip-gallery-block/premium-view.asset.php, /build/filmstrip-gallery-block/premium-view.js, /build/filmstrip-gallery-block/premium.asset.php, /build/filmstrip-gallery-block/premium.js, /build/grid-gallery-block/premium-view.asset.php, /build/grid-gallery-block/premium-view.js, /build/grid-gallery-block/premium.asset.php, /build/grid-gallery-block/premium.js, /build/justified-gallery-block/premium-view.asset.php, /build/justified-gallery-block/premium-view.js, /build/justified-gallery-block/premium.asset.php, /build/justified-gallery-block/premium.js, /build/masonry-gallery-block/premium-view.asset.php, /build/masonry-gallery-block/premium-view.js, /build/masonry-gallery-block/premium.asset.php, /build/masonry-gallery-block/premium.js, /build/modular-gallery-block/premium-view.asset.php, /build/modular-gallery-block/premium-view.js, /build/modular-gallery-block/premium.asset.php, /build/modular-gallery-block/premium.js, /build/before-after-block/premium-view.asset.php, /build/before-after-block/premium-view.js, /build/before-after-block/premium.asset.php, /build/before-after-block/premium.js, /build/image-block/premium-rtl.css, /build/image-block/premium.css, /build/image-block/premium-view.asset.php, /build/image-block/premium-view.js, /build/image-block/premium.asset.php, /build/image-block/premium.js, /build/loupe-block/premium-view.asset.php, /build/loupe-block/premium-view.js, /build/loupe-block/premium.asset.php, /build/loupe-block/premium.js, /build/video-block/premium-view.asset.php, /build/video-block/premium-view.js, /build/video-block/premium.asset.php, /build/video-block/premium.js, /build/video-gallery-block/premium-view.asset.php, /build/video-gallery-block/premium-view.js, /build/video-gallery-block/premium.asset.php, /build/video-gallery-block/premium.js
+ * @fs_premium_only /build/advanced-media-library/, /languages/, /includes/pro/, /build/modular-gallery-block/, /build/image-row, /build/image-stack/, /build/proofing-gallery-block/, /build/carousel-gallery-block/premium-view.asset.php, /build/carousel-gallery-block/premium-view.js, /build/carousel-gallery-block/premium.asset.php, /build/carousel-gallery-block/premium.js, /build/filmstrip-gallery-block/premium-view.asset.php, /build/filmstrip-gallery-block/premium-view.js, /build/filmstrip-gallery-block/premium.asset.php, /build/filmstrip-gallery-block/premium.js, /build/grid-gallery-block/premium-view.asset.php, /build/grid-gallery-block/premium-view.js, /build/grid-gallery-block/premium.asset.php, /build/grid-gallery-block/premium.js, /build/justified-gallery-block/premium-view.asset.php, /build/justified-gallery-block/premium-view.js, /build/justified-gallery-block/premium.asset.php, /build/justified-gallery-block/premium.js, /build/masonry-gallery-block/premium-view.asset.php, /build/masonry-gallery-block/premium-view.js, /build/masonry-gallery-block/premium.asset.php, /build/masonry-gallery-block/premium.js, /build/modular-gallery-block/premium-view.asset.php, /build/modular-gallery-block/premium-view.js, /build/modular-gallery-block/premium.asset.php, /build/modular-gallery-block/premium.js, /build/before-after-block/premium-view.asset.php, /build/before-after-block/premium-view.js, /build/before-after-block/premium.asset.php, /build/before-after-block/premium.js, /build/image-block/premium-rtl.css, /build/image-block/premium.css, /build/image-block/premium-view.asset.php, /build/image-block/premium-view.js, /build/image-block/premium.asset.php, /build/image-block/premium.js, /build/loupe-block/premium-view.asset.php, /build/loupe-block/premium-view.js, /build/loupe-block/premium.asset.php, /build/loupe-block/premium.js, /build/video-block/premium-view.asset.php, /build/video-block/premium-view.js, /build/video-block/premium.asset.php, /build/video-block/premium.js, /build/video-gallery-block/premium-view.asset.php, /build/video-gallery-block/premium-view.js, /build/video-gallery-block/premium.asset.php, /build/video-gallery-block/premium.js
  */
 
 if (! defined('ABSPATH')) {
@@ -236,7 +236,6 @@ if (function_exists('fbks_fs')) {
         fbks_register_i18n_loader_script();
 
         $block_directories = array(
-            __DIR__ . '/build/background-video-block',
             __DIR__ . '/build/before-after-block',
             __DIR__ . '/build/carousel-gallery-block',
             __DIR__ . '/build/filmstrip-gallery-block',
@@ -314,7 +313,6 @@ if (function_exists('fbks_fs')) {
             'folioblocks/video-gallery-block',
         );
         $right_click_blocks = array(
-            'folioblocks/background-video-block',
             'folioblocks/before-after-block',
             'folioblocks/carousel-gallery-block',
             'folioblocks/filmstrip-gallery-block',
@@ -395,7 +393,6 @@ if (function_exists('fbks_fs')) {
             'folioblocks/video-gallery-block',
         );
         $right_click_blocks = array(
-            'folioblocks/background-video-block',
             'folioblocks/before-after-block',
             'folioblocks/carousel-gallery-block',
             'folioblocks/filmstrip-gallery-block',

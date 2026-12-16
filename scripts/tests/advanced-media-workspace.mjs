@@ -125,3 +125,11 @@ test('legacy 40-item preferences and links migrate to 50', () => {
 		);
 	}
 });
+
+test('dashboard titles default to visible and can be hidden without losing previews', () => {
+	assert.equal(initialWorkspace(base, { version: 1 }).view.showTitle, true);
+	const saved = normalizePreferences({ version: 1, showTitle: false, fields: [] });
+	const { view } = initialWorkspace(base, saved);
+	assert.equal(view.showTitle, false);
+	assert.equal(view.mediaField, 'preview');
+});

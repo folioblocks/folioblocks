@@ -26,7 +26,7 @@ import { useMediaDrag } from './use-media-drag';
 import { VideoPreview } from './video-preview';
 import { useWorkspace } from './use-workspace';
 import { selectedFormats, formatFilters, formatOptions } from './formats.mjs';
-import { mediaViewConfig, uploadedField, formatField } from './view-options';
+import { previewField, mediaViewConfig, uploadedField, formatField } from './view-options';
 import './style.scss';
 
 const fileTypes = [
@@ -106,12 +106,9 @@ const fields = [
 					__('Untitled', 'folioblocks')}
 			</a>
 		),
-		enableHiding: false,
 	},
 	{
-		id: 'preview',
-		label: __('Preview', 'folioblocks'),
-		enableHiding: false,
+		...previewField,
 		enableSorting: false,
 		enableGlobalSearch: false,
 		render: DraggableMediaPreview,
@@ -158,10 +155,10 @@ function App() {
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState('');
 	const [refresh, setRefresh] = useState(0);
-	const refreshAfterUpload = useCallback(() => {
+	const refreshAfterUpload = useCallback((failed) => {
 		setRefresh((value) => value + 1);
 		setOrganizationRefresh((value) => value + 1);
-		setNotice({ status: 'success', text: __('Media uploaded.', 'folioblocks') });
+		setNotice(failed ? null : { status: 'success', text: __('Media uploaded.', 'folioblocks') });
 	}, []);
 	useEffect(() => {
 		const controller = new AbortController();
@@ -576,6 +573,9 @@ function App() {
 				<InlineUploader
 					open={uploadOpen}
 					onUploaded={refreshAfterUpload}
+					organization={organization}
+					category={category}
+					activeTag={activeTag}
 					onClose={() => {
 						setUploadOpen(false);
 						uploadToggleRef.current?.focus();

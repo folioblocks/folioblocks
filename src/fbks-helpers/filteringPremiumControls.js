@@ -33,31 +33,8 @@ import {
 	normalizeFontSizes,
 } from './getThemeSettings';
 
-export const getBlockFilterCategories = ( blockAttributes = {} ) => {
-	const assignedCategories = Array.isArray( blockAttributes.filterCategories )
-		? blockAttributes.filterCategories
-				.map( ( category ) =>
-					typeof category === 'string' ? category.trim() : ''
-				)
-				.filter( Boolean )
-		: [];
-
-	if ( assignedCategories.length > 0 ) {
-		return [ ...new Set( assignedCategories ) ];
-	}
-
-	const legacyCategory =
-		typeof blockAttributes.filterCategory === 'string'
-			? blockAttributes.filterCategory.trim()
-			: '';
-	return legacyCategory ? [ legacyCategory ] : [];
-};
-
-const parseFilterInput = ( filtersInput = '' ) =>
-	filtersInput
-		.split( ',' )
-		.map( ( item ) => item.trim() )
-		.filter( Boolean );
+import { getBlockFilterCategories, parseFilterInput } from './galleryFilterImport.mjs';
+import GalleryFilterImport, { useInitialGalleryFilters } from './GalleryFilterImportControl';
 
 export const registerFilteringPremiumControls = ( {
 	hookPrefix,
@@ -73,7 +50,8 @@ export const registerFilteringPremiumControls = ( {
 	addFilter(
 		`${ hookPrefix }.filterLogic`,
 		`${ namespace }-premium-filter-logic`,
-		( _, { attributes = {}, setAttributes, selectedBlock } = {} ) => {
+		( _, { clientId, innerBlocks, attributes = {}, setAttributes, selectedBlock } = {} ) => {
+			useInitialGalleryFilters( clientId, attributes, setAttributes, innerBlocks );
 			const {
 				enableFilter = false,
 				filterAlign = 'center',
@@ -83,7 +61,9 @@ export const registerFilteringPremiumControls = ( {
 			const filterCategories = parseFilterInput( filtersInput );
 
 			useEffect( () => {
-				setAttributes( { filterCategories } );
+				if ( JSON.stringify( attributes.filterCategories ) !== JSON.stringify( filterCategories ) ) {
+					setAttributes( { filterCategories } );
+				}
 			}, [ filtersInput ] );
 
 			useEffect( () => {
@@ -126,7 +106,7 @@ export const registerFilteringPremiumControls = ( {
 	addFilter(
 		`${ hookPrefix }.enableFilterToggle`,
 		`${ namespace }-premium-filter-toggle`,
-		( defaultContent, { attributes = {}, setAttributes } = {} ) => {
+		( defaultContent, { attributes = {}, setAttributes, clientId } = {} ) => {
 			const { enableFilter, filterAlign = 'center' } = attributes;
 			const filtersInput = attributes.filtersInput || '';
 
@@ -195,6 +175,10 @@ export const registerFilteringPremiumControls = ( {
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
 							/>
+							{ clientId && childBlockName === 'folioblocks/pb-image-block' &&
+								window.fbksGalleryFilterImport && (
+									<GalleryFilterImport clientId={ clientId } filtersInput={ filtersInput } />
+								) }
 						</>
 					) }
 				</>

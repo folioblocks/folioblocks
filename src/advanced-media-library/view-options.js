@@ -7,6 +7,13 @@ export const mediaViewConfig = {
 	mediaFitControl: true,
 };
 
+// DataViews lists locked media fields in Properties. Mark only our preview row.
+export const previewField = {
+	id: 'preview',
+	label: <span className="fbks-fixed-preview">{__('Preview', 'folioblocks')}</span>,
+	enableHiding: false,
+};
+
 export const uploadedField = {
 	id: 'date',
 	type: 'datetime',

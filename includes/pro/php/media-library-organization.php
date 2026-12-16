@@ -4,10 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/media-library-palette.php';
 
 /** Request-local index, shared by counts and collection queries; never cached across users. */
-function fbks_media_library_visible_ids() {
+function fbks_media_library_visible_ids( $requested = null ) {
 	$user_id = get_current_user_id();
 	if ( isset( $GLOBALS['fbks_media_library_visible_ids'][ $user_id ] ) ) {
-		return $GLOBALS['fbks_media_library_visible_ids'][ $user_id ];
+		$cached = $GLOBALS['fbks_media_library_visible_ids'][ $user_id ];
+		return null === $requested ? $cached : array_intersect( $requested, $cached );
 	}
 	$controller = new WP_REST_Attachments_Controller( 'attachment' );
 	$request = new WP_REST_Request( 'GET', '/wp/v2/media' );
@@ -27,6 +28,13 @@ function fbks_media_library_visible_ids() {
 		'fields' => '', 'orderby' => array( 'ID' => 'ASC' ),
 		'update_post_meta_cache' => false, 'update_post_term_cache' => false,
 	) );
+	// Limit gallery imports to the requested batch without losing native restrictions.
+	if ( null !== $requested ) {
+		$allowed = empty( $args['post__in'] ) ? $requested : array_intersect( $requested, $args['post__in'] );
+		$allowed = array_diff( $allowed, $args['post__not_in'] ?? array() );
+		if ( ! $allowed ) { return array(); }
+		$args['post__in'] = array_values( $allowed );
+	}
 	$initial_offset = isset( $args['offset'] ) ? max( 0, (int) $args['offset'] ) : 0;
 	$ids = array();
 	do {
@@ -39,6 +47,7 @@ function fbks_media_library_visible_ids() {
 		}
 		$args['paged']++;
 	} while ( count( $query->posts ) === 500 );
+	if ( null !== $requested ) { return array_intersect( $requested, $ids ); }
 	$GLOBALS['fbks_media_library_visible_ids'][ $user_id ] = array_values( array_unique( $ids ) );
 	return $GLOBALS['fbks_media_library_visible_ids'][ $user_id ];
 }

@@ -31,6 +31,7 @@ export function useWorkspace() {
 		type: view.type,
 		perPage: view.perPage,
 		sort: view.sort,
+		showTitle: view.showTitle,
 		fields: view.fields,
 		layouts: { ...layouts, [view.type]: view.layout },
 		collapsed: [...collapsed],

@@ -22,28 +22,6 @@ function fbks_get_block_defaults_schema() {
                 'labelBackgroundColor' => ['group' => 'labels', 'label' => __('Label background color', 'folioblocks'), 'help' => __('Set the background color and opacity for Before & After labels.', 'folioblocks'), 'default' => 'rgba(0, 0, 0, 0.6)', 'color' => true],
             ],
         ],
-        'background_video' => [
-            'title' => __('Background Video Block', 'folioblocks'),
-            'icon' => 'pb-background-video.svg',
-            'block' => 'folioblocks/background-video-block',
-            'groups' => ['video' => __('Video Settings', 'folioblocks'), 'sizing' => __('Sizing & Focal Point', 'folioblocks'), 'overlay' => __('Background Video Overlay Styles', 'folioblocks')],
-            'fields' => [
-                'sourceProvider' => ['group' => 'video', 'label' => __('Video source', 'folioblocks'), 'help' => __('Choose a self-hosted video or a Vimeo video.', 'folioblocks'), 'default' => 'self', 'choices' => ['self' => __('Self-hosted', 'folioblocks'), 'vimeo' => __('Vimeo', 'folioblocks')]],
-                'loop' => ['group' => 'video', 'label' => __('Loop', 'folioblocks'), 'help' => __('Automatically loop the video for continuous play.', 'folioblocks'), 'default' => true],
-                'disableMobile' => ['group' => 'video', 'label' => __('Disable on mobile', 'folioblocks'), 'help' => __('Disable background video on mobile and display the poster image.', 'folioblocks'), 'default' => false],
-                'heightDesktop' => ['group' => 'sizing', 'label' => __('Desktop height (vh)', 'folioblocks'), 'help' => __('Set the height (vh) for this screen size.', 'folioblocks'), 'default' => 70, 'min' => 1, 'max' => 100],
-                'heightTablet' => ['group' => 'sizing', 'label' => __('Tablet height (vh)', 'folioblocks'), 'help' => __('Set the height (vh) for this screen size.', 'folioblocks'), 'default' => 60, 'min' => 1, 'max' => 100],
-                'heightMobile' => ['group' => 'sizing', 'label' => __('Mobile height (vh)', 'folioblocks'), 'help' => __('Set the height (vh) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 1, 'max' => 100],
-                'objectPositionXDesktop' => ['group' => 'sizing', 'label' => __('Desktop focal point X (%)', 'folioblocks'), 'help' => __('Adjust the horizontal focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'objectPositionXTablet' => ['group' => 'sizing', 'label' => __('Tablet focal point X (%)', 'folioblocks'), 'help' => __('Adjust the horizontal focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'objectPositionXMobile' => ['group' => 'sizing', 'label' => __('Mobile focal point X (%)', 'folioblocks'), 'help' => __('Adjust the horizontal focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'objectPositionYDesktop' => ['group' => 'sizing', 'label' => __('Desktop focal point Y (%)', 'folioblocks'), 'help' => __('Adjust the vertical focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'objectPositionYTablet' => ['group' => 'sizing', 'label' => __('Tablet focal point Y (%)', 'folioblocks'), 'help' => __('Adjust the vertical focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'objectPositionYMobile' => ['group' => 'sizing', 'label' => __('Mobile focal point Y (%)', 'folioblocks'), 'help' => __('Adjust the vertical focal point (%) for this screen size.', 'folioblocks'), 'default' => 50, 'min' => 0, 'max' => 100],
-                'overlayColor' => ['group' => 'overlay', 'label' => __('Overlay color', 'folioblocks'), 'help' => __('Set the color for the Overlay.', 'folioblocks'), 'default' => '#000000', 'color' => true],
-                'overlayOpacity' => ['group' => 'overlay', 'label' => __('Overlay opacity', 'folioblocks'), 'help' => __('Set the level of opacity for the Overlay.', 'folioblocks'), 'default' => 0.35, 'min' => 0, 'max' => 1, 'step' => 0.05],
-            ],
-        ],
         'image' => [
             'title' => __('Image Block', 'folioblocks'),
             'icon' => 'pb-image-block.svg',
@@ -352,6 +330,14 @@ function fbks_get_grid_defaults_schema($carousel, $video_gallery) {
     }
     $fields['enableFilter']['label'] = __('Enable Gallery Filtering', 'folioblocks');
     $fields['enableFilter']['help'] = __('Enable image filtering with categories.', 'folioblocks');
+    if (fbks_can_use_advanced_media_library() && fbks_media_library_enabled() && get_option('fbks_gallery_filter_import', true)) {
+        $fields['defaultFilterSource'] = [
+            'group' => 'filter', 'condition' => 'filter', 'default' => 'manual',
+            'label' => __('Default Filter Source', 'folioblocks'),
+            'help' => __('Import filters once when you first add images to a new gallery. You can edit the filters afterwards.', 'folioblocks'),
+            'choices' => ['manual' => __('Manual', 'folioblocks'), 'category' => __('Image Categories', 'folioblocks'), 'tag' => __('Image Tags', 'folioblocks')],
+        ];
+    }
     $groups = ['gallery' => __('Grid Gallery Settings', 'folioblocks'), 'click' => __('Gallery Click Settings', 'folioblocks'), 'hover' => __('Gallery Hover Settings', 'folioblocks'), 'filter' => __('Gallery Filtering Settings', 'folioblocks'), 'styles' => __('Gallery Image Styles', 'folioblocks'), 'filter_styles' => __('Gallery Filtering Styles', 'folioblocks')];
     $ordered = [];
     foreach ($groups as $group => $label) { foreach ($fields as $name => $definition) { if ($group === $definition['group']) { $ordered[$name] = $definition; } } }
@@ -508,6 +494,7 @@ function fbks_get_gallery_defaults_schema($key, $image) {
 }
 
 function fbks_resolve_gallery_block_defaults($key, $values) {
+    if (empty($values['enableFilter'])) { unset($values['defaultFilterSource']); }
     $carousel = 'carousel' === $key;
     $has_image_styles = in_array($key, ['carousel', 'modular', 'grid', 'justified', 'masonry'], true);
     $values['downloadOnHover'] = 'hover' === $values['downloadDisplay'];
@@ -717,8 +704,6 @@ function fbks_render_block_defaults_panels() {
         return strnatcasecmp($first['title'], $second['title']);
     });
     foreach ($panels as $key => $schema) {
-        // Retired in 1.6.0; retain the schema and stored defaults for compatibility.
-        if ('background_video' === $key) { continue; }
         if ('proofing' === $key && !fbks_can_use_proofing_sessions()) { continue; }
         $values = fbks_sanitize_block_defaults($key, $saved[$key] ?? []);
         ?>
@@ -748,7 +733,7 @@ function fbks_render_block_defaults_panels() {
                                 <span class="fbks-block-color-opacity"><span><?php esc_html_e('Opacity', 'folioblocks'); ?></span><input type="range" min="0" max="100" step="1" value="60" aria-label="<?php echo esc_attr(sprintf(__('%s opacity', 'folioblocks'), $field['label'])); ?>" data-block-color-alpha /><output data-block-color-opacity>60%</output></span>
                             <?php endif; ?>
                         </span>
-                    <?php elseif (isset($field['min']) && ('background_video' === $key || 'magnification' === $name || !empty($field['range']))) : ?>
+                    <?php elseif (isset($field['min']) && ('magnification' === $name || !empty($field['range']))) : ?>
                         <span class="fbks-block-default-range">
                             <input type="range" id="<?php echo esc_attr($id); ?>" aria-describedby="<?php echo esc_attr($id . '-help'); ?>" name="<?php echo esc_attr($input_name); ?>" min="<?php echo esc_attr($field['min']); ?>" max="<?php echo esc_attr($field['max']); ?>" step="<?php echo esc_attr($field['step'] ?? 1); ?>" value="<?php echo esc_attr($values[$name]); ?>" data-block-default-range />
                             <output for="<?php echo esc_attr($id); ?>"><?php echo esc_html($values[$name]); ?></output>

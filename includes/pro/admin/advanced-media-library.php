@@ -26,7 +26,11 @@ function fbks_render_advanced_media_library() {
 }
 
 add_action( 'enqueue_block_editor_assets', function () {
-	if ( ! get_option( 'fbks_use_advanced_editor_picker', false ) || true !== fbks_media_library_permission_check() ) { return; }
+	if ( true !== fbks_media_library_permission_check() ) { return; }
+	if ( get_option( 'fbks_gallery_filter_import', true ) ) {
+		wp_add_inline_script( 'wp-block-editor', 'window.fbksGalleryFilterImport = true;', 'before' );
+	}
+	if ( ! get_option( 'fbks_use_advanced_editor_picker', false ) ) { return; }
 	$base = 'build/advanced-media-library/editor-picker';
 	if ( ! is_readable( FBKS_PLUGIN_DIR . $base . '.asset.php' ) ) { return; }
 	$asset = require FBKS_PLUGIN_DIR . $base . '.asset.php';
@@ -35,12 +39,13 @@ add_action( 'enqueue_block_editor_assets', function () {
 	foreach ( $paths as $path ) {
 		if ( ! is_readable( FBKS_PLUGIN_DIR . $path ) ) { return; }
 	}
+	wp_enqueue_media();
 	$handle = 'fbks-editor-media-picker-loader';
 	$loader = 'includes/pro/js/media-picker-loader.js';
 	wp_enqueue_script(
 		$handle,
 		FBKS_PLUGIN_URL . $loader,
-		array_merge( $asset['dependencies'], array( 'wp-block-editor', 'wp-notices' ) ),
+		array_merge( $asset['dependencies'], array( 'wp-block-editor', 'wp-notices', 'media-editor' ) ),
 		filemtime( FBKS_PLUGIN_DIR . $loader ),
 		true
 	);
@@ -48,6 +53,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 		return add_query_arg( 'ver', $asset['version'], FBKS_PLUGIN_URL . $path );
 	}, $paths );
 	wp_add_inline_script( $handle, 'window.fbksMediaPickerAssets = ' . wp_json_encode( array(
+		'mimeTypes' => get_allowed_mime_types(),
 		'script' => $urls[0],
 		'styles' => array_slice( $urls, 1 ),
 	), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
