@@ -53,18 +53,54 @@ function fbks_format_exif_seconds_value($seconds)
     return rtrim(rtrim($formatted, '0'), '.');
 }
 
+/**
+ * Post meta key caching the shutter speed read from an attachment's file.
+ *
+ * REST responses for attachments include this value, so without a cache every
+ * /wp/v2/media request opened the original upload with exif_read_data().
+ */
+define('FBKS_EXIF_SHUTTER_SPEED_CACHE_META_KEY', '_fbks_exif_shutter_speed');
+
 function fbks_get_attachment_shutter_speed_from_exif($attachment_id)
 {
     if (! function_exists('exif_read_data')) {
         return '';
     }
 
-    $file = get_attached_file($attachment_id);
+    $attachment_id = absint($attachment_id);
+    $file = $attachment_id ? get_attached_file($attachment_id) : '';
 
     if (! $file || ! file_exists($file)) {
         return '';
     }
 
+    // Tie the cached value to the file so a replaced or edited upload is re-read.
+    $signature = $file . '|' . (int) @filemtime($file);
+    $cached = get_post_meta($attachment_id, FBKS_EXIF_SHUTTER_SPEED_CACHE_META_KEY, true);
+    $is_cache_hit = is_array($cached)
+        && isset($cached['signature'], $cached['value'])
+        && $cached['signature'] === $signature;
+
+    if ($is_cache_hit) {
+        return (string) $cached['value'];
+    }
+
+    // An empty result is cached too: files without EXIF are the common repeat case.
+    $shutter_speed = fbks_read_shutter_speed_from_exif_file($file);
+    update_post_meta(
+        $attachment_id,
+        FBKS_EXIF_SHUTTER_SPEED_CACHE_META_KEY,
+        array(
+            'signature' => $signature,
+            'value'     => $shutter_speed,
+        )
+    );
+
+    return $shutter_speed;
+}
+
+function fbks_read_shutter_speed_from_exif_file($file)
+{
     $exif = @exif_read_data($file, null, true);
 
     if (! is_array($exif)) {

@@ -6,28 +6,19 @@ export const EXIF_ATTRIBUTE_KEYS = [
 	'exifIso',
 ];
 
-const isStoredExifValue = ( value, unknownValue ) => {
-	if ( ! value ) {
-		return false;
-	}
-
-	const normalizedValue = String( value ).trim().toLowerCase();
-	const normalizedUnknownValue = String( unknownValue || 'unknown' )
-		.trim()
-		.toLowerCase();
-
-	return (
-		normalizedValue !== 'unknown' &&
-		normalizedValue !== normalizedUnknownValue
+/**
+ * True once every EXIF field holds a value, including the "Unknown" placeholder
+ * written after a Media Library lookup found nothing. Used to avoid re-fetching
+ * attachments whose files simply carry no EXIF data.
+ */
+export const hasCheckedExifAttributes = ( attributes = {} ) =>
+	EXIF_ATTRIBUTE_KEYS.every(
+		( key ) => String( attributes[ key ] ?? '' ).trim() !== ''
 	);
-};
 
-export const hasStoredExifAttributes = (
-	attributes = {},
-	unknownValue = 'Unknown'
-) =>
-	EXIF_ATTRIBUTE_KEYS.every( ( key ) =>
-		isStoredExifValue( attributes[ key ], unknownValue )
+export const getUnknownExifAttributes = ( unknownValue = 'Unknown' ) =>
+	Object.fromEntries(
+		EXIF_ATTRIBUTE_KEYS.map( ( key ) => [ key, unknownValue ] )
 	);
 
 export const getEmptyExifAttributes = () => ( {
