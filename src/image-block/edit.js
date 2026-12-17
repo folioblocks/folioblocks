@@ -37,7 +37,8 @@ import {
 import {
 	getEmptyExifAttributes,
 	getExifAttributesFromMedia,
-	hasStoredExifAttributes,
+	getUnknownExifAttributes,
+	hasCheckedExifAttributes,
 } from '../fbks-helpers/exifMetadata';
 import { getImageSizeOptions } from '../fbks-helpers/imageSizeOptions';
 import { imageProFeatureNotice } from '../fbks-helpers/imageProFeatureNotices';
@@ -504,6 +505,7 @@ export default function Edit( {
 	setAttributes,
 	context,
 	clientId,
+	isSelected,
 } ) {
     useGlobalBlockDefaults(clientId, blockMetadata.name, attributes, setAttributes, blockMetadata.attributes, Object.keys(context || {}).some(key => key.startsWith('folioBlocks/')));
 	const {
@@ -536,20 +538,30 @@ export default function Edit( {
 		'7.0'
 	);
 	const unknownExifValue = __( 'Unknown', 'folioblocks' );
-	const hasStoredExif = hasStoredExifAttributes(
-		attributes,
-		unknownExifValue
-	);
+	const hasCheckedExif = hasCheckedExifAttributes( attributes );
+	const overlayMayShowExif =
+		context?.[ 'folioBlocks/overlayContent' ] === 'exif' ||
+		attributes.overlayContent === 'exif';
+	// Look up EXIF lazily: only when it is visible (selected block's inspector or
+	// an EXIF overlay) and never checked before. Fetching on mount for every
+	// image block fired one REST request per image at once, which exhausted
+	// shared-hosting PHP limits (HTTP 508) on large galleries.
+	const shouldFetchExif =
+		!! id &&
+		shouldUseContentInspector &&
+		! attributes.exifRefreshedFromMedia &&
+		! hasCheckedExif &&
+		( isSelected || overlayMayShowExif );
 	const selectedMedia = useSelect(
 		( select ) =>
-			id && shouldUseContentInspector && ! hasStoredExif
+			shouldFetchExif
 				? select( 'core' )?.getEntityRecord(
 						'postType',
 						'attachment',
 						id
 				  )
 				: null,
-		[ id, shouldUseContentInspector, hasStoredExif ]
+		[ id, shouldFetchExif ]
 	);
 	const imageSizeOptions = getImageSizeOptions( availableImageSizes, __ );
 	const {
@@ -982,19 +994,22 @@ export default function Edit( {
 	}, [ effectiveResolution, sizes, src, setAttributes ] );
 
 	useEffect( () => {
-		if ( attributes.exifRefreshedFromMedia || hasStoredExif || ! selectedMedia ) {
+		if ( attributes.exifRefreshedFromMedia || hasCheckedExif || ! selectedMedia ) {
 			return;
 		}
 
-		const exifAttributes = getExifAttributesFromMedia(
-			selectedMedia,
-			unknownExifValue
+		// Always store a result, "Unknown" included, so the lookup runs once.
+		setAttributes(
+			getExifAttributesFromMedia( selectedMedia, unknownExifValue ) ||
+				getUnknownExifAttributes( unknownExifValue )
 		);
-
-		if ( exifAttributes ) {
-			setAttributes( exifAttributes );
-		}
-	}, [ attributes.exifRefreshedFromMedia, hasStoredExif, selectedMedia, setAttributes ] );
+	}, [
+		attributes.exifRefreshedFromMedia,
+		hasCheckedExif,
+		selectedMedia,
+		setAttributes,
+		unknownExifValue,
+	] );
 
 	const onSelectImage = ( media ) => {
 		if ( ! media?.id ) {
